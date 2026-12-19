@@ -1,0 +1,82 @@
+.calendar-quick-nav-anchor {
+  min-width: 0;
+  width: 100%;
+}
+
+.calendar-quick-nav {
+  position: fixed;
+  z-index: 3000;
+  box-sizing: border-box;
+  padding: 8px;
+  border-radius: 14px;
+  background: var(--chronos-surface, #fff);
+  color: var(--chronos-ink, #303030);
+  box-shadow: 0 8px 32px #30303020;
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  scrollbar-width: none;
+  font-size: 14px;
+}
+
+.calendar-quick-nav header {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 10px 7px;
+}
+
+.calendar-quick-nav p {
+  padding: 8px 10px;
+  margin: 0;
+  font-size: 12px;
+  color: var(--chronos-muted);
+}
+
+.calendar-quick-nav-list {
+  display: grid;
+  gap: 2px;
+}
+
+.calendar-quick-nav :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.calendar-quick-nav :is(a, button):hover,
+.calendar-quick-nav-item.active {
+  background: var(--chronos-background, #E8EFF6);
+}
+
+.calendar-quick-nav :is(a, button):focus-visible {
+  outline: 2px solid var(--chronos-focus);
+  outline-offset: -2px;
+}
+
+.calendar-quick-nav-item span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.calendar-quick-nav-symbol {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  border-radius: 4px;
+}
+
+.calendar-quick-nav-manage {
+  margin-top: 4px;
+  font-size: 12px !important;
+  justify-content: space-between;
+}
