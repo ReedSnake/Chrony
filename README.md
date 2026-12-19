@@ -7,7 +7,7 @@
 
 ### About the project
 
-Chronos is a web application designed to simplify time management, organize daily activities, and improve collaboration.
+Chrony is a web application designed to simplify time management, organize daily activities, and improve collaboration.
 
 The platform combines calendars, meetings, tasks, reminders, and notifications within a single workspace, allowing users to manage personal schedules and collaborate through shared calendars.
 
