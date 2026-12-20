@@ -96,18 +96,37 @@
   color: var(--chronos-muted);
 }
 
-.event-attachment-row button {
-  display: grid;
-  place-items: center;
+.event-attachments .event-attachment-row > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
   width: 29px;
   height: 29px;
-  flex: none;
+  min-width: 29px;
+  min-height: 29px;
+  flex: 0 0 29px;
   border: 0;
   background: transparent;
   color: #747b83;
   border-radius: 7px;
+  margin: 0;
   padding: 0;
+  line-height: 0;
   cursor: pointer;
+}
+
+/* Keep the outlined buttons in read-only event details; only reset their alignment. */
+.event-details .event-attachments .event-attachment-row > button {
+  border: 1px solid var(--chronos-border-strong);
+  background: var(--chronos-surface);
+  color: var(--chronos-ink);
+}
+
+.event-attachments .event-attachment-row > button > svg {
+  display: block;
+  flex: none;
+  margin: 0;
 }
 
 .event-attachments button:disabled {
@@ -115,7 +134,8 @@
   cursor: not-allowed;
 }
 
-.event-attachments button:not(:disabled):hover {
+.event-attachments button:not(:disabled):hover,
+.event-details .event-attachments .event-attachment-row > button:not(:disabled):hover {
   background: #dde6ef;
 }
 

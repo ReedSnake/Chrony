@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
-import { TablerIcon } from '../layout/TablerIcon';
 import { useLocale } from '../../i18n/LocaleProvider';
 import { clamp, hexToHsv, hsvToHex, normalizeHex } from './colorPickerModel';
 import { useFormPopover } from './useFormPopover';
@@ -22,7 +21,9 @@ export function ColorField({ value, onChange, disabled, label }) {
   }
   function update(next) {
     setHsv(next);
-    setHex(hsvToHex(next));
+    const nextHex = hsvToHex(next);
+    setHex(nextHex);
+    if (nextHex !== currentColor) onChange(nextHex);
   }
   function editHex(raw) {
     setHex(raw);
@@ -30,6 +31,7 @@ export function ColorField({ value, onChange, disabled, label }) {
     if (next) {
       const color = hexToHsv(next);
       setHsv(color.s === 0 ? { ...color, h: hsv.h } : color);
+      if (next !== currentColor) onChange(next);
     }
   }
   function pickArea(event) {
@@ -44,13 +46,6 @@ export function ColorField({ value, onChange, disabled, label }) {
     event.preventDefault();
     update({ ...hsv, s: clamp(hsv.s + delta[0]), v: clamp(hsv.v + delta[1]) });
   }
-  function apply() {
-    const valid = normalizeHex(hex);
-    if (!valid) return;
-    onChange(valid);
-    popup.close(true);
-  }
-
   return <>
     <button className="chronos-custom-color-trigger" type="button" ref={popup.trigger}
       disabled={disabled} aria-label={tr('custom-color') + ': ' + currentColor} title={tr('custom-color')}
@@ -82,10 +77,7 @@ export function ColorField({ value, onChange, disabled, label }) {
       <div className="chronos-color-footer">
         <label className="chronos-color-hex-label"><span>HEX</span><input type="text" value={hex} aria-label="HEX" spellCheck={false} autoComplete="off"
           maxLength={7} aria-invalid={!normalizeHex(hex)} onChange={event => editHex(event.target.value)}
-          onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); apply(); } }}/></label>
-        <button type="button" className="chronos-color-apply" disabled={!normalizeHex(hex)} onClick={apply}>
-          {t('ui.inline.components.forms.dateField.apply')}
-        </button>
+          onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); if (normalizeHex(hex)) popup.close(true); } }}/></label>
       </div>
     </div>, popup.host)}
   </>;
