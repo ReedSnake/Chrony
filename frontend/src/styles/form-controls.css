@@ -608,8 +608,7 @@ select {
 }
 
 .chronos-status-trigger:disabled,
-.chronos-custom-color-trigger:disabled,
-.chronos-color-apply:disabled {
+.chronos-custom-color-trigger:disabled {
   opacity: .55;
   cursor: not-allowed;
 }
@@ -726,9 +725,6 @@ select {
 }
 
 .chronos-color-footer {
-  display: flex;
-  align-items: end;
-  gap: 8px;
   padding-top: 10px;
   border-top: 1px solid var(--chronos-border);
 }
@@ -758,19 +754,4 @@ select {
 
 .chronos-color-hex-label input[aria-invalid="true"] {
   border-color: var(--chronos-danger);
-}
-
-.chronos-color-apply {
-  min-height: 34px;
-  padding: 7px 12px;
-  border: 0;
-  border-radius: 8px;
-  background: var(--chronos-accent);
-  color: var(--chronos-ink);
-  font: 650 12px/1.4 Inter, ui-sans-serif, system-ui, sans-serif;
-  cursor: pointer;
-}
-
-.chronos-color-apply:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--chronos-accent) 87%, var(--chronos-ink));
 }
