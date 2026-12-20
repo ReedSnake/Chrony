@@ -1,5 +1,4 @@
-import { DateField } from '../../components/forms/DateField';
-import { ClockField } from './ClockField';
+import { DateTimeField } from '../../components/forms/DateTimeField';
 import { useState } from 'react';
 import { useLocale } from '../../i18n/LocaleProvider';
 import { TablerIcon as Icon } from '../../components/layout/TablerIcon';
@@ -26,7 +25,7 @@ export function EventQuickMenu({event,zone,timeFormat,busy,onClose,onOpen,onPatc
       {quick?<form onSubmit={e=>{e.preventDefault();onPatch({title:title.trim(),time,duration:Number(duration),status});}}>
         <label>{t('ui.inline.features.events.eventQuickMenu.title-350010')}<input value={title} onChange={e=>setTitle(e.target.value)} required maxLength={200}/></label>
         {event.type==='task'&&<label>{t('calendarView.event.status')}<select value={status} onChange={e=>setStatus(e.target.value)}>{['todo','in_progress','done'].map(s=><option key={s} value={s}>{t('statuses.'+s)}</option>)}</select></label>}
-        {canMoveEvent(event)&&<label>{t('ui.inline.features.events.eventQuickMenu.date-and-time-a608f5')}<DateField aria-label={t('ui.inline.features.events.eventQuickMenu.date-4d64e3')} value={time.slice(0,10)} onChange={e=>setTime(e.target.value+'T'+time.slice(11,16))} required/><ClockField value={time.slice(11,16)} timeFormat={timeFormat} label={t('ui.inline.features.events.eventQuickMenu.time-b39586')} disabled={busy} onChange={value=>setTime(time.slice(0,10)+'T'+value)}/></label>}
+        {canMoveEvent(event)&&<label>{t('ui.inline.features.events.eventQuickMenu.date-and-time-a608f5')}<DateTimeField label={t('ui.inline.features.events.eventQuickMenu.date-and-time-a608f5')} value={time} timeFormat={timeFormat} timeZone={zone} disabled={busy} onChange={setTime}/></label>}
         {canMoveEvent(event)&&event.type==='arrangement'&&<label>{t('ui.inline.features.events.eventQuickMenu.duration-min-493627')}<input type="number" min="15" max="10080" value={duration} onChange={e=>setDuration(e.target.value)} required/></label>}
         <div className="ux-menu-form-actions"><button type="button" onClick={()=>setQuick(false)} disabled={busy}>{t('calendarView.event.cancel')}</button><button className="ux-primary" type="submit" disabled={busy||!title.trim()}><Icon name="check" size={16}/>{t('ui.inline.features.events.eventQuickMenu.save-957488')}</button></div>
       </form>:<div className="ux-menu-actions">
