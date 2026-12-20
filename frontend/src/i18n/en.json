@@ -747,7 +747,17 @@
           }
         },
         "forms": {
+          "colorField": {
+            "custom-color": "Custom color",
+            "color-area": "Saturation and brightness. Use arrow keys to adjust.",
+            "hue": "Hue"
+          },
           "dateField": {
+            "choose-date-time": "Choose date and time",
+            "time": "Time",
+            "hours": "Hours",
+            "minutes": "Minutes",
+            "apply": "Apply",
             "choose-date-53d4fd": "Choose date",
             "previous-month-ea0ace": "Previous month",
             "month-183643": "Month",

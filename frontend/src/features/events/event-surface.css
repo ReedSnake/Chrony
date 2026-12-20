@@ -1681,3 +1681,41 @@
   width: 155px;
   max-width: 100%;
 }
+
+.event-editor-refined.structured-composer .chronos-datetime-trigger {
+  border: 0 !important;
+  border-radius: 9px !important;
+  padding: 7px 9px !important;
+  background: #E8EFF6 !important;
+  color: #303030;
+  font-size: 12px !important;
+  font-weight: 550;
+  min-height: 34px;
+}
+
+.event-editor-refined.structured-composer .chronos-datetime-trigger.is-today {
+  background: #FFF0D5 !important;
+  color: #805A21;
+}
+
+.event-editor-refined.structured-composer .chronos-datetime-trigger[aria-expanded="true"] {
+  outline: 1px solid var(--chronos-focus);
+}
+
+.ux-quick-menu .chronos-datetime-trigger {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.ux-quick-menu .chronos-datetime-trigger > svg {
+  margin-inline-start: auto;
+}
+
+
+.event-editor-refined .event-color-options .chronos-custom-color-trigger {
+  width: 23px;
+  height: 23px;
+  border: 1px dashed var(--chronos-border-strong) !important;
+  border-radius: 7px !important;
+  background: var(--chronos-subtle);
+}

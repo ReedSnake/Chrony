@@ -239,3 +239,538 @@ select {
     transition: none;
   }
 }
+
+/* Shared date and time picker */
+.chronos-datetime-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--chronos-background);
+  color: var(--chronos-ink);
+  font: 550 12px/1.4 Inter, ui-sans-serif, system-ui, sans-serif;
+  cursor: pointer;
+  text-align: start;
+}
+
+.chronos-datetime-trigger.is-today {
+  background: var(--chronos-hover);
+}
+
+.chronos-datetime-trigger-time {
+  flex: none;
+  padding-inline-start: 8px;
+  border-inline-start: 1px solid var(--chronos-border-strong);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.chronos-datetime-trigger > svg {
+  flex: none;
+  color: var(--chronos-muted);
+}
+
+.chronos-datetime-trigger:focus-visible,
+.chronos-time-wheel:focus-visible {
+  outline: 2px solid var(--chronos-focus);
+  outline-offset: 2px;
+}
+
+.chronos-datetime-trigger:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.chronos-datetime-popup {
+  width: min(462px, calc(100vw - 16px));
+  overscroll-behavior: contain;
+}
+
+.chronos-datetime-popup .chronos-date-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 124px;
+  gap: 12px;
+}
+
+.chronos-datetime-popup .chronos-date-calendar {
+  min-width: 0;
+}
+
+.chronos-time-picker {
+  min-width: 0;
+  border-inline-start: 1px solid var(--chronos-border);
+  padding-inline-start: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 10px;
+}
+
+.chronos-time-title {
+  font-size: 14px;
+  font-weight: 650;
+  text-align: center;
+}
+
+.chronos-time-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 3px;
+}
+
+.chronos-time-column {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chronos-time-label {
+  text-align: center;
+  color: var(--chronos-muted);
+  font-size: 11px;
+}
+
+.chronos-time-colon {
+  align-self: center;
+  margin-top: 21px;
+  color: var(--chronos-muted);
+  font-weight: 600;
+}
+
+.chronos-time-wheel {
+  --wheel-row: 34px;
+  --wheel-padding: calc(var(--wheel-row) * 2);
+  height: calc(var(--wheel-row) * 5);
+  padding-block: var(--wheel-padding);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--chronos-subtle) 60%, var(--chronos-surface));
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.chronos-time-wheel::-webkit-scrollbar {
+  display: none;
+}
+
+.chronos-time-wheel [role="option"] {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  height: var(--wheel-row);
+  scroll-snap-align: center;
+  margin-inline: 3px;
+  border-radius: 7px;
+  color: var(--chronos-muted);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.chronos-time-wheel [role="option"]:hover {
+  background: var(--chronos-background);
+}
+
+.chronos-time-wheel [role="option"][aria-selected="true"] {
+  background: color-mix(in srgb, var(--chronos-accent) 68%, var(--chronos-surface));
+  color: var(--chronos-ink);
+  font-weight: 650;
+}
+
+.chronos-time-period {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--chronos-subtle) 60%, var(--chronos-surface));
+}
+
+.chronos-datetime-popup .chronos-time-period button {
+  flex: 1;
+  height: 28px;
+  font-size: 12px;
+}
+
+.chronos-datetime-popup .chronos-time-period button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--chronos-accent) 68%, var(--chronos-surface));
+  font-weight: 600;
+}
+
+.chronos-datetime-popup .chronos-date-footer {
+  position: sticky;
+  bottom: -12px;
+  background: var(--chronos-surface);
+  padding-bottom: 2px;
+}
+
+.chronos-datetime-popup .chronos-date-footer .chronos-datetime-apply {
+  margin-inline-start: auto;
+  padding-inline: 14px;
+  background: var(--chronos-accent);
+  color: var(--chronos-ink);
+  font-weight: 650;
+}
+
+.chronos-datetime-popup .chronos-date-footer .chronos-datetime-apply:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--chronos-accent) 87%, var(--chronos-ink));
+}
+
+@media (max-width: 490px) {
+  .chronos-datetime-popup {
+    width: min(344px, calc(100vw - 16px));
+  }
+  .chronos-datetime-popup .chronos-date-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .chronos-time-picker {
+    border-inline-start: 0;
+    border-top: 1px solid var(--chronos-border);
+    padding-inline-start: 0;
+    padding-top: 10px;
+    gap: 6px;
+  }
+  .chronos-time-columns {
+    width: min(160px, 100%);
+    align-self: center;
+  }
+  .chronos-time-wheel {
+    --wheel-padding: var(--wheel-row);
+    height: calc(var(--wheel-row) * 3);
+  }
+  .chronos-time-period {
+    width: min(160px, 100%);
+    align-self: center;
+  }
+}
+
+
+/* Custom popovers for the event composer (the same surfaces as the date picker). */
+.chronos-form-popup {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  z-index: 10000;
+  box-sizing: border-box;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  border: 1px solid var(--chronos-border);
+  border-radius: 13px;
+  background: var(--chronos-surface);
+  color: var(--chronos-ink);
+  box-shadow: 0 12px 38px #30303026;
+  font: 400 13px/1.4 Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.chronos-form-popup :is(button, input, [tabindex]):focus-visible,
+.chronos-status-trigger:focus-visible,
+.chronos-custom-color-trigger:focus-visible {
+  outline: 2px solid var(--chronos-focus);
+  outline-offset: 2px;
+}
+
+.chronos-status-trigger,
+.chronos-status-option {
+  --status-bg: #E8EFF6;
+  --status-ink: #435363;
+}
+
+:is(.chronos-status-trigger,.chronos-status-option).status-scheduled {
+  --status-ink: #405971;
+}
+
+:is(.chronos-status-trigger,.chronos-status-option).status-canceled {
+  --status-bg: #F9E8E6;
+  --status-ink: #984441;
+}
+
+:is(.chronos-status-trigger,.chronos-status-option).status-in_progress {
+  --status-bg: #FFF0D5;
+  --status-ink: #805A21;
+}
+
+:is(.chronos-status-trigger,.chronos-status-option).status-done {
+  --status-bg: #E3F2E9;
+  --status-ink: #316b47;
+}
+
+.chronos-status-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  min-height: 32px;
+  padding: 6px 9px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--status-bg);
+  color: var(--status-ink);
+  font: 550 12px/1.4 Inter, ui-sans-serif, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.chronos-status-trigger > span:nth-child(2) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.chronos-status-trigger > svg {
+  margin-inline-start: 2px;
+  color: currentColor;
+  flex: none;
+}
+
+.chronos-status-trigger[aria-expanded="true"] {
+  outline: 1px solid var(--chronos-focus);
+}
+
+.chronos-status-trigger[aria-expanded="true"] > svg {
+  transform: rotate(180deg);
+}
+
+.chronos-status-glyph {
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  color: var(--status-ink);
+  flex: none;
+}
+
+.chronos-status-glyph > i {
+  width: 12px;
+  height: 12px;
+  border: 1.5px dashed currentColor;
+  border-radius: 50%;
+}
+
+.chronos-status-popup {
+  width: max-content;
+  min-width: 160px;
+  display: none;
+}
+
+.chronos-status-popup:popover-open,
+.chronos-status-popup:not([popover]) {
+  display: grid;
+  gap: 2px;
+}
+
+@supports not selector(:popover-open) {
+  .chronos-status-popup { display: grid; gap: 2px; }
+}
+
+.chronos-status-popup .chronos-status-option {
+  display: grid;
+  grid-template-columns: 15px minmax(0, 1fr) 14px;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  width: 100%;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--chronos-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.chronos-status-popup .chronos-status-option:hover,
+.chronos-status-popup .chronos-status-option:focus-visible {
+  background: var(--chronos-subtle);
+}
+
+.chronos-status-popup .chronos-status-option[aria-selected="true"] {
+  background: var(--status-bg);
+  color: var(--status-ink);
+  font-weight: 600;
+}
+
+.chronos-status-popup .chronos-status-option > svg {
+  color: var(--status-ink);
+}
+
+.chronos-status-trigger:disabled,
+.chronos-custom-color-trigger:disabled,
+.chronos-color-apply:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.chronos-custom-color-trigger {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  padding: 0;
+  border: 1px dashed var(--chronos-border-strong);
+  border-radius: 7px;
+  background: var(--chronos-subtle);
+  cursor: pointer;
+  flex: none;
+}
+
+.chronos-custom-color-trigger > span {
+  display: block;
+  width: 13px;
+  height: 13px;
+  border-radius: 4px;
+  border: 1px solid #30303018;
+}
+
+.chronos-custom-color-trigger[aria-expanded="true"] {
+  outline: 1px solid var(--chronos-focus);
+  outline-offset: 2px;
+}
+
+.chronos-color-popup {
+  width: min(260px, calc(100vw - 16px));
+  padding: 12px;
+}
+
+.chronos-color-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.chronos-color-heading strong {
+  font-weight: 600;
+}
+
+.chronos-color-heading > span {
+  width: 21px;
+  height: 21px;
+  border: 1px solid #30303018;
+  border-radius: 50%;
+}
+
+.chronos-color-plane {
+  position: relative;
+  width: 100%;
+  height: 140px;
+  border-radius: 9px;
+  background:
+    linear-gradient(to top, #000, transparent),
+    linear-gradient(to right, white, transparent),
+    var(--picker-hue);
+  box-shadow: inset 0 0 0 1px #30303012;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+.chronos-color-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 13px;
+  height: 13px;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #30303099;
+  border-radius: 50%;
+  background: var(--picker-color);
+  pointer-events: none;
+}
+
+.chronos-color-hue {
+  display: block;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 10px;
+  margin: 16px 0 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  cursor: pointer;
+}
+
+.chronos-color-hue::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px #30303040;
+  background: var(--picker-hue);
+}
+
+.chronos-color-hue::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px #30303040;
+  background: var(--picker-hue);
+}
+
+.chronos-color-footer {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--chronos-border);
+}
+
+.chronos-color-hex-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+  color: var(--chronos-muted);
+  font-size: 11px;
+}
+
+.chronos-color-hex-label input {
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  padding: 7px 9px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--chronos-subtle);
+  color: var(--chronos-ink);
+  font: 550 12px/1.4 Inter, ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.chronos-color-hex-label input[aria-invalid="true"] {
+  border-color: var(--chronos-danger);
+}
+
+.chronos-color-apply {
+  min-height: 34px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--chronos-accent);
+  color: var(--chronos-ink);
+  font: 650 12px/1.4 Inter, ui-sans-serif, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.chronos-color-apply:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--chronos-accent) 87%, var(--chronos-ink));
+}
