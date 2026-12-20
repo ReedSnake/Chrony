@@ -755,3 +755,65 @@ select {
 .chronos-color-hex-label input[aria-invalid="true"] {
   border-color: var(--chronos-danger);
 }
+
+
+.chronos-calendar-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: 32px;
+  max-width: 170px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--chronos-subtle);
+  color: var(--chronos-ink);
+  font: 550 12px/1.4 Inter, ui-sans-serif, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.chronos-calendar-trigger > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.chronos-calendar-trigger > svg {
+  flex: none;
+  color: var(--chronos-muted);
+}
+
+.chronos-calendar-trigger[aria-expanded="true"] {
+  outline: 1px solid var(--chronos-focus);
+}
+
+.chronos-calendar-trigger[aria-expanded="true"] > svg {
+  transform: rotate(180deg);
+}
+
+.chronos-calendar-trigger:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.chronos-calendar-popup {
+  max-width: min(280px, calc(100vw - 16px));
+}
+
+.chronos-calendar-popup .chronos-calendar-option > span:nth-child(2) {
+  overflow-wrap: anywhere;
+}
+
+.chronos-calendar-popup .chronos-calendar-option[aria-selected="true"] {
+  background: var(--chronos-hover);
+  color: var(--chronos-ink);
+}
+
+.chronos-calendar-option-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  justify-self: center;
+}

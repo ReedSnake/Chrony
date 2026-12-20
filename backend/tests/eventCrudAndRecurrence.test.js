@@ -447,3 +447,42 @@ test('date-only recurrence end is inclusive of the requested time zone day', () 
     '2026-11-30T07:30:00.000Z', '2026-12-01T07:30:00.000Z',
   ]);
 });
+
+
+test('web event creation and update queue only newly added attendees after persistence', async () => {
+  const calls = [];
+  const stored = {
+    _id: EVENT_ID, calendarId: CALENDAR, type: 'task', title: 'Draft', attendees: [],
+    set(values) { Object.assign(this, values); }, isModified: () => true,
+    save: async () => { calls.push('save'); },
+  };
+  const service = loadWithMocks('../src/services/eventService.js', {
+    './eventInvitationService': { queueAutomaticInvitations: (...args) => { calls.push(['queue', ...args]); } },
+    './notificationService': { notifyCalendarChange: async () => {} },
+    '../models/Event': {
+      create: async values => { calls.push('create'); Object.assign(stored, values); return stored; },
+      findOne: () => ({select: async () => stored}),
+    },
+    './calendarService': { getUserCalendarAccess: async () => ({calendar:{},role:'owner'}) },
+  });
+  const incoming = validateEventCreate({type:'task', title:'Draft', deadline:'2026-12-20T12:00:00Z', attendees:['first@example.test']});
+  const created = await service.createCalendarEvent('owner', CALENDAR, incoming, 'uk');
+  assert.equal(created.attendees[0].invitationDeliveryStatus, 'queued');
+  assert.deepEqual(calls, ['create', ['queue','owner',CALENDAR,EVENT_ID,['first@example.test'],'uk']]);
+  calls.length = 0;
+  await service.updateCalendarEvent('owner', CALENDAR, EVENT_ID, () => ({
+    attendees: [
+      {email:'first@example.test',inviteStatus:'pending'},
+      {email:'second@example.test',inviteStatus:'pending'},
+    ],
+  }), null, null, 'uk');
+  assert.deepEqual(calls, ['save', ['queue','owner',CALENDAR,EVENT_ID,['second@example.test'],'uk']]);
+  calls.length = 0;
+  await service.updateCalendarEvent('owner', CALENDAR, EVENT_ID, () => ({
+    attendees: [
+      {email:'first@example.test',inviteStatus:'pending'},
+      {email:'second@example.test',inviteStatus:'pending'},
+    ],
+  }), null, null, 'uk');
+  assert.deepEqual(calls, ['save']);
+});

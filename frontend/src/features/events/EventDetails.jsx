@@ -1,7 +1,8 @@
 import { EventAttachments } from './EventAttachments';
 import { useAuth } from '../auth/AuthContext';
 import { TaskCompletion, EventSymbol } from './CalendarEventActions';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { applicationContainer } from '../../app/applicationContainer';
 import { TablerIcon } from '../../components/layout/TablerIcon';
 import './event-surface.css';
 import { getLocalizedApiError } from '../../i18n/apiErrors';
@@ -15,6 +16,27 @@ export function EventDetails({ event, calendar, onClose, onEdit, onEditSeries, o
   const timeZone = displayZone || getUserTimeZone(user);
   const format=timeFormat||user?.settings?.timeFormat||'24h';
   const [tab,setTab]=useState('info');
+  const [attendees,setAttendees]=useState(event.attendees || []);
+  useEffect(() => { setAttendees(event.attendees || []); }, [event.attendees, event.id, event.occurrenceId]);
+  const deliveryPending = attendee => attendee.inviteStatus === 'pending' && ['queued','sending'].includes(attendee.invitationDeliveryStatus);
+  const hasPendingDelivery = attendees.some(deliveryPending);
+  useEffect(() => {
+    if (!canInvite || !hasPendingDelivery) return;
+    let active = true;
+    let timer;
+    async function refreshDelivery() {
+      try {
+        const response = await applicationContainer.calendarService.getEvent(event.calendarId, event.id, event.occurrenceId);
+        if (!active) return;
+        const updated = response.event?.attendees || [];
+        setAttendees(updated);
+        if (!updated.some(deliveryPending)) return;
+      } catch { if (!active) return; }
+      timer = setTimeout(refreshDelivery, 2000);
+    }
+    timer = setTimeout(refreshDelivery, 1500);
+    return () => { active = false; clearTimeout(timer); };
+  }, [canInvite, hasPendingDelivery, event.calendarId, event.id, event.occurrenceId]);
 
   const stages=event.type==='task'?['todo','in_progress','done']:[];
   const [sending, setSending] = useState(null);
@@ -43,8 +65,8 @@ export function EventDetails({ event, calendar, onClose, onEdit, onEditSeries, o
     </dl>
     {!!event.attachments?.length&&<EventAttachments items={event.attachments} event={event} readOnly/>}
 
-    <div><strong>{t('calendarView.event.attendees')}</strong>{event.attendees?.length ? <ul className="event-participants">{event.attendees.map((attendee) => <li key={attendee.email}><span className="event-participant-avatar" aria-hidden="true">{attendee.email.slice(0,1).toUpperCase()}</span><span className="event-participant-text">{attendee.email}<small>{t(`statuses.${attendee.inviteStatus || 'pending'}`)}</small></span>
-      {canInvite && onInvite && attendee.inviteStatus !== 'accepted' && attendee.inviteStatus !== 'declined' && <button type="button" disabled={busy || Boolean(sending)} onClick={() => void invite(attendee.email)}>{t(sending === attendee.email ? 'eventInvitations.sending' : attendee.invitationSentAt ? 'eventInvitations.resend' : 'eventInvitations.send')}</button>}</li>)}</ul> : <p>{t('calendarView.event.noAttendees')}</p>}</div>
+    <div><strong>{t('calendarView.event.attendees')}</strong>{attendees.length ? <ul className="event-participants">{attendees.map((attendee) => <li key={attendee.email}><span className="event-participant-avatar" aria-hidden="true">{attendee.email.slice(0,1).toUpperCase()}</span><span className="event-participant-text">{attendee.email}<small>{t(`statuses.${attendee.inviteStatus || 'pending'}`)}{attendee.invitationDeliveryStatus==='failed' && attendee.inviteStatus==='pending' && ' · '+t('eventInvitations.deliveryFailed')}</small></span>
+      {canInvite && onInvite && (!event.isOccurrence || attendee.invitationDeliveryStatus || attendee.invitationSentAt) && attendee.inviteStatus !== 'accepted' && attendee.inviteStatus !== 'declined' && <button type="button" disabled={busy || Boolean(sending) || deliveryPending(attendee)} onClick={() => void invite(attendee.email)}>{t(sending === attendee.email || deliveryPending(attendee) ? 'eventInvitations.sending' : attendee.invitationSentAt ? 'eventInvitations.resend' : 'eventInvitations.send')}</button>}</li>)}</ul> : <p>{t('calendarView.event.noAttendees')}</p>}</div>
     {message && <p role="status">{message}</p>}{error && <p role="alert">{error}</p>}
     </div><div className="event-surface-body" hidden={tab!=='notes'}><p className="event-notes">{event.description||(t('ui.inline.features.events.eventDetails.no-notes-yet-f9e4ba'))}</p></div>
     {(canEdit || canDelete) && <div className="button-row event-surface-footer">

@@ -21,6 +21,8 @@ const attendeeSchema = new Schema({
   },
   expiresAt: { type: Date, default: null },
   invitationSentAt: { type: Date, default: null },
+  invitationDeliveryStatus: { type: String, enum: ['queued', 'sending', 'sent', 'failed', null], default: null },
+  invitationDeliveryUpdatedAt: { type: Date, default: null },
   lastInviteAttemptAt: { type: Date, default: null, select: false },
   inviteStatus: {
     type: String,

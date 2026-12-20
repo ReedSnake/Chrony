@@ -13,13 +13,23 @@ const {
   syncLinkedEventCopies, syncLinkedEventExceptions, removeLinkedEventCopies,
 } = require('./linkedEventService');
 const { hasCalendarRole } = require('../constants/calendarRoles');
+const { prepareAutomaticInvitations, deliveryStatus } = require('./eventInvitationDeliveryModel');
+const { queueAutomaticInvitations } = require('./eventInvitationService');
+
+function dispatchAutomaticInvitations(userId, calendarId, eventId, emails, locale) {
+  if (!emails.length) return;
+  // The event is already persisted. Delivery must never block or roll back its save.
+  void queueAutomaticInvitations(userId, calendarId, eventId, emails, locale);
+}
 
 function attendeeResponse(attendee) {
+  const status = deliveryStatus(attendee);
   return {
     email: attendee.email,
     expiresAt: attendee.expiresAt || null,
     inviteStatus: attendee.inviteStatus,
     invitationSentAt: attendee.invitationSentAt || null,
+    ...(status ? { invitationDeliveryStatus: status } : {}),
   };
 }
 
@@ -216,23 +226,26 @@ function validateRecurrenceBound(event) {
   }
 }
 
-async function createCalendarEvent(userId, calendarId, values) {
+async function createCalendarEvent(userId, calendarId, values, autoInviteLocale = null) {
   const { calendar, holidayHidden } = await getUserCalendarAccess(userId, calendarId, 'editor');
   assertCalendarActive(calendar, holidayHidden);
   if (Object.hasOwn(values,'attachments')) Object.assign(values,resolveAttachments(values.attachments));
   validateRecurrenceBound(values);
+  const emails = autoInviteLocale && values.attendees
+    ? prepareAutomaticInvitations(values.attendees) : [];
   try {
     const event = await Event.create({
       ...values,
       calendarId,
       createdByUserId: userId,
     });
+    dispatchAutomaticInvitations(userId, calendarId, event._id, emails, autoInviteLocale);
     await notifyCalendarChange(calendar, userId, 'event_created', event);
     return eventResponse(event);
   } catch (error) { handleEventValidationError(error); }
 }
 
-async function updateCalendarEvent(userId, calendarId, eventId, validateValues, occurrence = null, applyTo = null) {
+async function updateCalendarEvent(userId, calendarId, eventId, validateValues, occurrence = null, applyTo = null, autoInviteLocale = null) {
   const { calendar, role, holidayHidden } = await getUserCalendarAccess(userId, calendarId);
   assertCalendarActive(calendar, holidayHidden);
   if (calendar.isHolidayCalendar) {
@@ -296,12 +309,15 @@ async function updateCalendarEvent(userId, calendarId, eventId, validateValues, 
   if (Object.hasOwn(values,'attachments')) Object.assign(values,resolveAttachments(values.attachments,event.attachments,event.attachmentData));
   const previousAttendeeEmails = new Set(event.attendees.map((attendee) => attendee.email));
   const previousStatus = event.status;
+  const emails = autoInviteLocale && values.attendees
+    ? prepareAutomaticInvitations(values.attendees, previousAttendeeEmails) : [];
   event.set(values);
   const changed = event.isModified();
   validateRecurrenceBound(event);
   try {
     await event.save(); // Full Mongoose document validation, not findOneAndUpdate bypass.
   } catch (error) { handleEventValidationError(error); }
+  dispatchAutomaticInvitations(userId, calendarId, eventId, emails, autoInviteLocale);
   if (changed) {
     const currentAttendeeEmails = new Set(event.attendees.map((attendee) => attendee.email));
     const removedEmails = [...previousAttendeeEmails].filter((email) => !currentAttendeeEmails.has(email));
