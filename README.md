@@ -1,5 +1,5 @@
 <div align="center">
-  <h3><img src="frontend/public/chronos-logo.png" alt="" width="56" height="56" align="absmiddle" /> chronos.</h3>
+  <h3><img src="frontend/public/chronos-logo.png" alt="" width="56" height="56" align="absmiddle" /> chrony.</h3>
   <p><strong>Make time for what matters.</strong></p>
   <p>A full-stack time management and productivity platform for personal planning and team collaboration.</p>
   <p>React · Node.js · Express · MongoDB · Docker</p>
@@ -52,25 +52,25 @@ The platform combines calendars, meetings, tasks, reminders, and notifications w
 
 An overview of upcoming events, tasks, and daily activities.
 
-![Chronos dashboard](docs/screenshots/dashboard.png)
+![Chrony dashboard](docs/screenshots/dashboard.png)
 
 #### Calendar
 
 An interactive workspace for planning and managing events.
 
-![Chronos calendar](docs/screenshots/calendar.png)
+![Chrony calendar](docs/screenshots/calendar.png)
 
 #### Event management
 
 Create and customize meetings, tasks, and reminders.
 
-![Chronos event editor](docs/screenshots/event-editor.png)
+![Chrony event editor](docs/screenshots/event-editor.png)
 
 #### Task board
 
 Organize tasks and track their progress.
 
-![Chronos task board](docs/screenshots/tasks.png)
+![Chrony task board](docs/screenshots/tasks.png)
 
 ### Technology stack
 
@@ -88,7 +88,7 @@ Organize tasks and track their progress.
 
 ### System architecture
 
-Chronos follows a client-server architecture with separate frontend, backend, and database services.
+Chrony follows a client-server architecture with separate frontend, backend, and database services.
 
 The frontend handles user interactions, while the backend implements business logic, authentication, access control, and data management.
 
@@ -96,17 +96,17 @@ The application is containerized using Docker, providing a consistent developmen
 
 #### Use Case Diagrams
 
-![Chronos use case diagram](docs/diagrams/use-case-diagram.png)
+![Chrony use case diagram](docs/diagrams/use-case-diagram.png)
 
-![Chronos use case diagram roles](docs/diagrams/use-case-diagram-roles.png)
+![Chrony use case diagram roles](docs/diagrams/use-case-diagram-roles.png)
 
 #### Deployment Diagram
 
-![Chronos deployment diagram](docs/diagrams/deployment-diagram.png)
+![Chrony deployment diagram](docs/diagrams/deployment-diagram.png)
 
 #### Database Diagram
 
-![Chronos database diagram](docs/diagrams/database-diagram.png)
+![Chrony database diagram](docs/diagrams/database-diagram.png)
 
 ### Getting started
 
@@ -122,8 +122,8 @@ Before running the application, make sure you have:
 #### 1. Clone the repository
 
 ```bash
-git clone ssh://git@git.green-lms.app:22022/challenge-668/aloshakova-12536.git
-cd aloshakova-12536
+git clone https://github.com/ReedSnake/Chrony.git
+cd Chrony
 ```
 
 #### 2. Configure environment variables
@@ -159,7 +159,7 @@ docker compose up --build -d
 | Swagger | [http://localhost:3000/api-docs](http://localhost:3000/api-docs) |
 | Health check | [http://localhost:3000/api/health](http://localhost:3000/api/health) |
 
-Register an account, verify your email, and start planning with Chronos.
+Register an account, verify your email, and start planning with Chrony.
 
 #### Stop the application
 
@@ -170,7 +170,7 @@ docker compose down
 ### Project structure
 
 ```text
-aloshakova-12536/
+Chrony/
 ├── frontend/
 │   ├── public/
 │   ├── src/
@@ -187,14 +187,6 @@ aloshakova-12536/
 
 ### API documentation
 
-Chronos provides a REST API for managing users, calendars, events, tasks, notifications, and integrations.
+Chrony provides a REST API for managing users, calendars, events, tasks, notifications, and integrations.
 
 Interactive API documentation is available through [Swagger UI](http://localhost:3000/api-docs) while the backend is running.
-
-### CBL
-
-| Stage | Our approach |
-| :--- | :--- |
-| **01 · Engage** | Identified the main challenge of personal time management and team collaboration. Defined the project goals and the core functionality of Chronos. |
-| **02 · Investigate** | Analyzed the requirements, selected the technology stack, designed the application architecture and database structure, and distributed team responsibilities. |
-| **03 · Act** | Implemented core and creative features, addressed technical challenges, tested the application, and refined the user experience throughout development. |
