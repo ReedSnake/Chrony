@@ -11,6 +11,7 @@ import { applicationContainer } from '../../app/applicationContainer';
 import { useLocale } from '../../i18n/LocaleProvider';
 import { TablerIcon as Icon } from '../../components/layout/TablerIcon';
 import { EventEditor } from '../events/EventEditor';
+import { CalendarField } from '../../components/forms/CalendarField';
 import { EventDetails } from '../events/EventDetails';
 import { EventDialog } from '../events/EventDialog';
 import { getLocalizedApiError } from '../../i18n/apiErrors';
@@ -204,7 +205,7 @@ export function Dashboard({ user }) {
       {({requestClose})=><>
       {actionError&&<p role="alert" className="dash-error">{actionError}</p>}
       {mode==='details'&&selection?<EventDetails key={eventKey(selection)} event={selection} calendar={activeCalendar} displayZone={zone} timeFormat={timeFormat} busy={busy} canEdit={eventCanEdit} canDelete={eventCanDelete} canInvite={eventCanEdit} onClose={close} onEdit={startEdit} onEditSeries={()=>startEdit(false)} onDelete={remove} onDeleteSeries={()=>remove(false)} onInvite={invite}/>:<>
-        <EventEditor key={mode==='create'?'create:'+createType:'edit:'+activeCalendar.id} calendarSelector={mode==='create'?<select aria-label={c.selectCalendar} value={activeCalendar.id} disabled={busy} onChange={e=>setCalendarId(e.target.value)}>{editable.map(cal=><option value={cal.id} key={cal.id}>{cal.name}</option>)}</select>:null} calendar={activeCalendar} displayZone={zone} timeFormat={timeFormat} event={editing} initialType={createType} initialDay={activeDay} saving={busy} onSave={save} onCancel={close}/>
+        <EventEditor key={mode==='create'?'create:'+createType:'edit:'+activeCalendar.id} calendarSelector={mode==='create'?<CalendarField label={c.selectCalendar} value={activeCalendar.id} options={editable} disabled={busy} onChange={setCalendarId}/>:null} calendar={activeCalendar} displayZone={zone} timeFormat={timeFormat} event={editing} initialType={createType} initialDay={activeDay} saving={busy} onSave={save} onCancel={close}/>
       </>}
       </>}
     </EventDialog>}

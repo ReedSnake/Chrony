@@ -30,6 +30,6 @@ export async function inviteEventAttendee(calendarService, calendarId, eventId, 
 export function markInvitationSent(attendees = [], email) {
   const invitationSentAt = new Date().toISOString();
   return attendees.map((attendee) => attendee.email === email
-    ? { ...attendee, invitationSentAt }
+    ? { ...attendee, invitationSentAt, invitationDeliveryStatus: 'sent' }
     : attendee);
 }

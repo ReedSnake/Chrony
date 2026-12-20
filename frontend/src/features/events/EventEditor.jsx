@@ -105,7 +105,7 @@ export function EventEditor({ event = null, calendar, saving, onSave, onCancel, 
     <div className="event-surface-body">
     {!isEditing&&initialType!=='task'&&<div className="composer-type-options" role="group" aria-label={t('calendarView.event.type')}>{typeOptions.map(({type,label})=><button type="button" key={type} aria-pressed={draft.type===type} disabled={saving} onClick={()=>changeType(type)}>{label}</button>)}</div>}
     {!task&&<div className="task-composer-properties task-structured-properties event-composer-properties">
-      <div className="task-property-row"><span className="task-property-label"><TablerIcon name="calendar" size={17}/>{t('ui.dashboard.selectCalendar')}</span><div className="task-property-value task-calendar-value"><i className="task-calendar-dot" style={{background:calendarColor}} aria-hidden="true"/>{calendarSelector||<span className="task-calendar-name">{calendar.name}</span>}{calendarSelector&&<TablerIcon name="chevron-down" size={15}/>}</div></div>
+      <div className="task-property-row"><span className="task-property-label"><TablerIcon name="calendar" size={17}/>{t('ui.dashboard.selectCalendar')}</span><div className="task-property-value task-calendar-value"><i className="task-calendar-dot" style={{background:calendarColor}} aria-hidden="true"/>{calendarSelector||<span className="task-calendar-name">{calendar.name}</span>}</div></div>
     {draft.type === 'arrangement' && <>
       {dateTimeField('startsAt',t('calendarView.event.startsAt'))}
       {dateTimeField('endsAt',t('calendarView.event.endsAt'))}
@@ -130,7 +130,7 @@ export function EventEditor({ event = null, calendar, saving, onSave, onCancel, 
         <div className="task-property-value task-calendar-value">
           <i className="task-calendar-dot" style={{background:calendarColor}} aria-hidden="true"/>
           {calendarSelector||<span className="task-calendar-name">{calendar.name}</span>}
-          {calendarSelector&&<TablerIcon name="chevron-down" size={15}/>}
+          
         </div>
       </div>
       <div className="task-property-row">
@@ -142,7 +142,7 @@ export function EventEditor({ event = null, calendar, saving, onSave, onCancel, 
     <details className="event-advanced" open={advancedOpen} onToggle={e=>setAdvancedOpen(e.currentTarget.open)}><summary><TablerIcon name="settings" size={16}/>{t('ui.inline.features.events.eventEditor.more-options-73a3f4')}<TablerIcon name="chevron-down" size={15}/></summary>
         <div className="event-color-field"><span>{t('calendarView.event.color')}</span><span className="event-color-options">{['#F5BC5A','#303030','#8EB1D7','#65A982','#D68B85','#A69BC8'].map(color=><button key={color} type="button" style={{background:color}} aria-label={color} aria-pressed={draft.color?.toUpperCase()===color} disabled={saving} onClick={()=>copy('color',color)}>{draft.color?.toUpperCase()===color&&<TablerIcon name="check" size={13}/>}</button>)}<ColorField label={t('calendarView.event.color')} value={draft.color} disabled={saving} onChange={value=>copy('color',value)}/></span></div>
     <div className="event-attendee-group"><label className="event-field-label" htmlFor="event-attendee-input">{t('calendarView.event.attendees')}</label><div className="event-attendee-box"><div className="event-attendee-input"><TablerIcon name="users" size={19}/><textarea id="event-attendee-input" value={draft.attendeesText} onChange={e=>copy('attendeesText',e.target.value)} rows={2} placeholder={t('calendarView.event.attendeesHint')}/></div>{emails.length>0&&<div className="event-attendee-chips">{emails.map(email=><span className="event-email-chip" key={email}><i>{email.slice(0,1).toUpperCase()}</i><span>{email}</span><button type="button" aria-label={(t('ui.inline.features.events.eventEditor.remove-10c95f'))+email} onClick={()=>copy('attendeesText',emails.filter(item=>item!==email).join(', '))}><TablerIcon name="x" size={13}/></button></span>)}</div>}</div></div>
-    <p className="field-note">{t('calendarView.event.attendeesNote')}</p>
+    <p className="field-note">{t(event?.isOccurrence ? 'calendarView.event.attendeesNoteOccurrence' : 'calendarView.event.attendeesNote')}</p>
     <label className="event-property"><span>{t('calendarView.categories')}</span><input value={draft.categoriesText} onChange={(e) => copy('categoriesText', e.target.value)} placeholder={t('calendarView.categoriesPlaceholder')} /></label>
     <label className="event-checkbox"><input type="checkbox" checked={draft.isRecurring} onChange={(e) => copy('isRecurring', e.target.checked)} />{task?t('chronosUx.repeatTask'):t('calendarView.event.isRecurring')}</label>
     {draft.isRecurring && <>

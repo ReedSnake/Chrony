@@ -363,3 +363,49 @@ test('shared calendar settings notify only after a real successful change', asyn
   await service.updateCalendarForUser('editor', 'team', { name: 'Work' });
   assert.deepEqual(changes, [['Work','editor','calendar_updated']]);
 });
+
+
+test('automatic invitation uses the queued-recipient claim and records successful delivery', async () => {
+  const sent = [], updates = [];
+  let queued = true;
+  const service = loadWithMocks('../src/services/eventInvitationService.js', {
+    '../models/Calendar': { findById: async () => ({ isArchived: false }) },
+    '../models/Event': {
+      findOne: () => ({ select: async () => ({createdByUserId:'owner'}) }),
+      findOneAndUpdate: async (filter, update) => {
+        assert.equal(filter.attendees.$elemMatch.invitationDeliveryStatus, 'queued');
+        assert.equal(update.$set['attendees.$.invitationDeliveryStatus'], 'sending');
+        if (!queued) return null;
+        queued = false;
+        return { title:'Team sync' };
+      },
+      exists: async () => true,
+      updateOne: async (filter, update) => updates.push(update.$set),
+    },
+    './calendarService': { getUserCalendarAccess: async () => ({calendar:{},role:'owner'}) },
+    '../config/mail': { ensureMailConfigured: () => {}, sendEventInvitationEmail: async (email, payload, locale) => sent.push([email,locale]) },
+    './emailDeliveryQueue': { enqueueEmailDelivery: deliver => deliver() },
+    '../config/logger': { warn() {} },
+  });
+  await service.queueAutomaticInvitations('owner','calendar','event',['a@example.test'],'uk');
+  assert.deepEqual(sent, [['a@example.test','uk']]);
+  assert.equal(updates[0]['attendees.$.invitationDeliveryStatus'], 'sent');
+  await service.queueAutomaticInvitations('owner','calendar','event',['a@example.test'],'uk');
+  assert.equal(sent.length,1);
+});
+
+test('automatic invitation failure before SMTP marks a queued recipient as retryable', async () => {
+  const updates = [];
+  const service = loadWithMocks('../src/services/eventInvitationService.js', {
+    '../models/Event': {
+      findOne: () => ({ select: async () => ({createdByUserId:'owner'}) }),
+      updateOne: async (filter,update) => updates.push([filter,update]),
+    },
+    './calendarService': { getUserCalendarAccess: async () => ({calendar:{},role:'owner'}) },
+    '../config/mail': { ensureMailConfigured: () => { throw new Error('not configured'); } },
+    '../config/logger': { warn() {} },
+  });
+  await service.queueAutomaticInvitations('owner','calendar','event',['a@example.test'],'en');
+  assert.equal(updates[0][0].attendees.$elemMatch.invitationDeliveryStatus,'queued');
+  assert.equal(updates[0][1].$set['attendees.$.invitationDeliveryStatus'],'failed');
+});

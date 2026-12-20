@@ -7,6 +7,7 @@ const { getUserCalendarAccess } = require('./calendarService');
 const { ensureMailConfigured, sendEventInvitationEmail } = require('../config/mail');
 const { enqueueEmailDelivery } = require('./emailDeliveryQueue');
 const { ensureLinkedEvent } = require('./linkedEventService');
+const logger = require('../config/logger');
 
 const EXPIRY = 7 * 86400000;
 const COOLDOWN = 60000;
@@ -34,7 +35,7 @@ function recipientEmail(value) {
   return email;
 }
 
-async function sendInvitation(userId, calendarId, eventId, recipient, locale) {
+async function sendInvitation(userId, calendarId, eventId, recipient, locale, { automatic = false } = {}) {
   const { calendar, role } = await getUserCalendarAccess(userId, calendarId, 'editor');
   assertCalendarActive(calendar);
   const existingEvent = await Event.findOne({ _id: eventId, calendarId }).select('createdByUserId');
@@ -50,9 +51,10 @@ async function sendInvitation(userId, calendarId, eventId, recipient, locale) {
   const digest = hash(token);
   const expiresAt = new Date(now.getTime() + EXPIRY);
   const event = await Event.findOneAndUpdate({ _id: eventId, calendarId, attendees: { $elemMatch: {
-    email, inviteStatus: 'pending', $or: [{ lastInviteAttemptAt: null }, { lastInviteAttemptAt: { $lte: new Date(now.getTime() - COOLDOWN) } }],
+    email, inviteStatus: 'pending', ...(automatic ? { invitationDeliveryStatus: 'queued' } : {}), $or: [{ lastInviteAttemptAt: null }, { lastInviteAttemptAt: { $lte: new Date(now.getTime() - COOLDOWN) } }],
   } } }, { $set: { 'attendees.$.inviteToken': digest, 'attendees.$.expiresAt': expiresAt,
-    'attendees.$.lastInviteAttemptAt': now, 'attendees.$.invitationSentAt': null }, $inc: { __v: 1 } }, { new: true });
+    'attendees.$.lastInviteAttemptAt': now, 'attendees.$.invitationSentAt': null,
+    'attendees.$.invitationDeliveryStatus': 'sending', 'attendees.$.invitationDeliveryUpdatedAt': now }, $inc: { __v: 1 } }, { new: true });
   if (!event) throw new AppError('Event attendee is missing, already answered or recently invited', 409, 'EVENT_INVITATION_NOT_SENDABLE');
   const current = { _id: eventId, calendarId, attendees: { $elemMatch: { email, inviteToken: digest, inviteStatus: 'pending' } } };
   try {
@@ -73,11 +75,34 @@ async function sendInvitation(userId, calendarId, eventId, recipient, locale) {
       }, locale);
     });
   } catch {
-    await Event.updateOne(current, { $set: { 'attendees.$.inviteToken': null, 'attendees.$.expiresAt': null }, $inc: { __v: 1 } });
+    await Event.updateOne(current, { $set: { 'attendees.$.inviteToken': null, 'attendees.$.expiresAt': null,
+      'attendees.$.invitationDeliveryStatus': 'failed', 'attendees.$.invitationDeliveryUpdatedAt': new Date() }, $inc: { __v: 1 } });
     throw new AppError('Unable to deliver event invitation', 503, 'EMAIL_DELIVERY_FAILED');
   }
-  await Event.updateOne(current, { $set: { 'attendees.$.invitationSentAt': new Date() }, $inc: { __v: 1 } });
+  await Event.updateOne(current, { $set: { 'attendees.$.invitationSentAt': new Date(),
+    'attendees.$.invitationDeliveryStatus': 'sent', 'attendees.$.invitationDeliveryUpdatedAt': new Date() }, $inc: { __v: 1 } });
   return { messageCode: 'EVENT_INVITATION_SENT' };
+}
+
+// Use the existing per-user rate limit, cooldown, permission checks and SMTP queue.
+function queueAutomaticInvitations(userId, calendarId, eventId, emails, locale) {
+  return Promise.all(emails.map(async email => {
+    try {
+      await sendInvitation(userId, calendarId, eventId, email, locale, { automatic: true });
+    } catch (error) {
+      // Pre-delivery failures (permission, SMTP config, rate limit) leave the record queued.
+      // Update only still-queued recipients so a simultaneous manual send is never overwritten.
+      try {
+        await Event.updateOne({ _id: eventId, calendarId, attendees: { $elemMatch: {
+          email, inviteStatus: 'pending', invitationDeliveryStatus: 'queued',
+        } } }, { $set: { 'attendees.$.invitationDeliveryStatus': 'failed',
+          'attendees.$.invitationDeliveryUpdatedAt': new Date() }, $inc: { __v: 1 } });
+      } catch (updateError) {
+        logger.warn({ code: updateError?.code, eventId: String(eventId) }, 'Unable to record automatic event invitation failure');
+      }
+      logger.warn({ code: error?.code, eventId: String(eventId) }, 'Automatic event invitation failed');
+    }
+  }));
 }
 
 function activeFilter(digest) {
@@ -169,4 +194,4 @@ async function respondInvitation(token, response, user = null) {
   }
   return { status: response, linked: Boolean(user) };
 }
-module.exports = { sendInvitation, previewInvitation, respondInvitation };
+module.exports = { sendInvitation, queueAutomaticInvitations, previewInvitation, respondInvitation };

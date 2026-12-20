@@ -1,5 +1,6 @@
 const { getApiTarget } = require('../services/calendarApiAccessService');
 const eventService = require('../services/eventService');
+const { requestLocale } = require('../utils/requestLocale');
 const { validateCalendarId } = require('../validators/calendarValidators');
 const {
   validateEventCreate,
@@ -34,6 +35,7 @@ async function create(req, res) {
   const values = validateEventCreate(req.body);
   res.status(201).json({ event: await eventService.createCalendarEvent(
     await target(req, 'calendar:write'), validateCalendarId(req.params.id), values,
+    req.authUser ? requestLocale(req) : null,
   ) });
 }
 
@@ -47,6 +49,7 @@ async function update(req, res) {
       : validateEventUpdate(values, type),
     occurrence,
     applyTo,
+    req.authUser ? requestLocale(req) : null,
   ) });
 }
 
