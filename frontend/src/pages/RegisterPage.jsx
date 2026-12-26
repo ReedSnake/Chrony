@@ -101,7 +101,7 @@ export function RegisterPage() {
           <input id="register-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} required maxLength={254} autoComplete="email" />
           <label htmlFor="register-password">{t('register.password')}</label>
           <PasswordField id="register-password" visible={visible} setVisible={setVisible} setFocus={setFocus} value={password} onChange={(event) => setPassword(event.target.value)} required minLength={10} autoComplete="new-password" aria-describedby="register-password-hint" />
-          <small className="register-password-hint" id="register-password-hint">{t('chronosUx.registerPasswordHint')}</small>
+          <small className="register-password-hint" id="register-password-hint">{t('chronyUx.registerPasswordHint')}</small>
           <div className="register-location-fields">
             <div>
               <label htmlFor="register-country">{t('account.country.title')}</label>
@@ -124,7 +124,7 @@ export function RegisterPage() {
         {status && <p className="auth-message auth-message-success" role="status">{status}</p>}
         {error && <p className="auth-message auth-message-error" role="alert">{error}</p>}
         {showResend && <ResendVerificationForm initialEmail={email} />}
-        <p className="register-sign-in">{t('chronosUx.registerAlready')} <Link to={localizedPath('/login')} state={location.state}>{t('common.signIn')}</Link></p>
+        <p className="register-sign-in">{t('chronyUx.registerAlready')} <Link to={localizedPath('/login')} state={location.state}>{t('common.signIn')}</Link></p>
     </>}
     </InteractiveAuth>
   );

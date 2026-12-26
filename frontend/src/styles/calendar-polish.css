@@ -1,8 +1,8 @@
 calendar-editor-shell {
   min-width: 0;
   width: 100%;
-  background: var(--chronos-surface);
-  color: var(--chronos-ink);
+  background: var(--chrony-surface);
+  color: var(--chrony-ink);
 }
 
 .calendar-editor-shell .event-editor-refined {
@@ -56,7 +56,7 @@ calendar-editor-shell {
 }
 
 .calendar-editor-shell .event-surface-footer button[type=submit] {
-  background: var(--chronos-accent) !important;
+  background: var(--chrony-accent) !important;
 }
 
 .event-dialog:has(.calendar-editor-shell) {
@@ -69,7 +69,7 @@ calendar-editor-shell {
   margin: 0 auto;
   display: grid;
   gap: 4px;
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
 }
 
 .create-event-back {
@@ -83,7 +83,7 @@ calendar-editor-shell {
 }
 
 .create-event-surface {
-  border-radius: var(--chronos-dialog-radius, 18px);
+  border-radius: var(--chrony-dialog-radius, 18px);
   overflow: hidden;
 }
 
@@ -106,7 +106,7 @@ calendar-editor-shell {
 }
 
 .chrono-calendar .chrono-mini-grid .chrono-week-number {
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   opacity: .75;
   font-size: 12px;
   font-variant-numeric: tabular-nums;
@@ -121,7 +121,7 @@ calendar-editor-shell {
   display: grid;
   place-items: center;
   align-self: stretch;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
@@ -251,7 +251,7 @@ calendar-editor-shell {
 }
 
 .year-month h3 small {
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   font-size: 12px;
   font-weight: 400;
 }
@@ -288,14 +288,14 @@ calendar-editor-shell {
 }
 
 .chrono-calendar .year-day.today {
-  background: var(--chronos-accent);
+  background: var(--chrony-accent);
   box-shadow: none;
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
   font-weight: 650;
 }
 
 .chrono-calendar .year-day.selected:not(.today) {
-  background: var(--chronos-ink);
+  background: var(--chrony-ink);
   color: white;
 }
 
@@ -419,10 +419,10 @@ calendar-editor-shell {
 
 .chrono-week-label {
   font-size: 12px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   white-space: nowrap;
   padding: 3px 6px;
-  background: var(--chronos-background);
+  background: var(--chrony-background);
   border-radius: 5px;
 }
 
@@ -510,7 +510,7 @@ calendar-editor-shell {
 }
 
 .workspace-main:has(.chrono-mode-overview) {
-  background: var(--chronos-background);
+  background: var(--chrony-background);
 }
 
 .chrono-calendar .planner-block,
@@ -521,8 +521,8 @@ calendar-editor-shell {
 .chrono-calendar .month-event,
 .chrono-calendar .ux-mobile-events .ux-mobile-event,
 .chrono-calendar .ux-mobile-events .calendar-event-wrap {
-  background: color-mix(in srgb, var(--event-color, var(--chronos-accent)) var(--chronos-event-color-share), transparent);
-  color: var(--chronos-ink);
+  background: color-mix(in srgb, var(--event-color, var(--chrony-accent)) var(--chrony-event-color-share), transparent);
+  color: var(--chrony-ink);
 }
 
 .chrono-calendar .planner-block,
@@ -537,12 +537,12 @@ calendar-editor-shell {
 
 .chrono-calendar .fitted-agenda-list .chrono-agenda-event,
 .chrono-calendar .fitted-agenda-list .calendar-event-wrap {
-  background: color-mix(in srgb, var(--event-color, var(--chronos-accent)) var(--chronos-event-color-share), transparent);
+  background: color-mix(in srgb, var(--event-color, var(--chrony-accent)) var(--chrony-event-color-share), transparent);
   border-radius: 8px;
 }
 
 .chrono-calendar .fitted-agenda-list .chrono-agenda-event:hover {
-  background: color-mix(in srgb, var(--event-color, var(--chronos-accent)) var(--chronos-event-color-share), transparent);
+  background: color-mix(in srgb, var(--event-color, var(--chrony-accent)) var(--chrony-event-color-share), transparent);
 }
 
 .chrono-calendar .fitted-agenda-list .calendar-event-wrap > .calendar-event-open {
@@ -550,8 +550,8 @@ calendar-editor-shell {
 }
 
 .chrono-calendar :is(.month-day-list, .day-event-list, .fitted-agenda-list, .ux-mobile-events) .calendar-event-symbol {
-  background: color-mix(in srgb, var(--event-color, var(--chronos-accent)) 22%, white);
-  color: color-mix(in srgb, var(--event-color, var(--chronos-accent)) 55%, black);
+  background: color-mix(in srgb, var(--event-color, var(--chrony-accent)) 22%, white);
+  color: color-mix(in srgb, var(--event-color, var(--chrony-accent)) 55%, black);
 }
 
 /* A stable view switcher and horizontally scrollable timeline on small screens. */
@@ -578,7 +578,7 @@ calendar-editor-shell {
 .chrono-calendar .day-planner-side { min-height:max-content; align-content:start; }
 .chrono-calendar .day-side-card { height:auto; min-height:max-content; flex-shrink:0; }
 .chrono-calendar .day-event.reminder::before { display:none; }
-.chrono-calendar .day-event.reminder { border-left:3px solid var(--calendar-color,var(--chronos-accent)); padding-left:8px; }
+.chrono-calendar .day-event.reminder { border-left:3px solid var(--calendar-color,var(--chrony-accent)); padding-left:8px; }
 @media(max-width:1050px) {
  .workspace-main.has-topbar>.chrono-calendar.chrono-mode-horizontal { height:auto; min-height:0; }
  .chrono-calendar.chrono-mode-horizontal .chrono-layout,.chrono-calendar.chrono-mode-horizontal .chrono-board { height:auto; min-height:0; }
@@ -592,18 +592,18 @@ calendar-editor-shell {
 
 /* The tint is painted once on the event surface; nested buttons remain transparent. */
 .chrono-calendar :is(.planner-block,.day-event,.month-event,.ux-mobile-event,.chrono-agenda-event) {
-  color:var(--chronos-ink);
+  color:var(--chrony-ink);
 }
 .chrono-calendar :is(.planner-block,.day-event,.month-event,.ux-mobile-event,.chrono-agenda-event) :is(strong,small) {
-  color:var(--chronos-ink); opacity:1;
+  color:var(--chrony-ink); opacity:1;
 }
 .chrono-calendar :is(.calendar-event-positioned,.calendar-event-grid) {
-  background:color-mix(in srgb,var(--event-color,var(--chronos-accent)) var(--chronos-event-color-share),transparent);
+  background:color-mix(in srgb,var(--event-color,var(--chrony-accent)) var(--chrony-event-color-share),transparent);
   border-radius:8px;
 }
 .chrono-calendar :is(.calendar-event-positioned,.calendar-event-grid,.ux-mobile-events .calendar-event-wrap,.fitted-agenda-list .calendar-event-wrap) > .calendar-event-open {
   background:transparent;
-  color:var(--chronos-ink);
+  color:var(--chrony-ink);
 }
 
 .chrono-calendar .fitted-agenda-list {overflow:auto;min-height:0;max-height:none;}

@@ -25,8 +25,8 @@
   display: inline-flex;
   gap: 8px;
   align-items: center;
-  background: var(--chronos-accent);
-  color: var(--chronos-ink);
+  background: var(--chrony-accent);
+  color: var(--chrony-ink);
   border: 0;
   border-radius: 10px;
   padding: 11px 16px;
@@ -51,15 +51,15 @@
   display: grid;
   gap: 5px;
   font-size: 12px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .planner-filters input,
 .planner-filters select,
 .task-calendar-choice select {
-  border: 1px solid var(--chronos-border);
+  border: 1px solid var(--chrony-border);
   background: white;
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
   padding: 9px 11px;
   border-radius: 8px;
   min-width: 0;
@@ -111,12 +111,12 @@
 
 .task-column > header span {
   font-size: 12px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .task-tile {
-  border: 1px solid var(--chronos-border);
-  border-left: 3px solid var(--chronos-accent);
+  border: 1px solid var(--chrony-border);
+  border-left: 3px solid var(--chrony-accent);
   background: white;
   border-radius: 11px;
   padding: 12px;
@@ -148,7 +148,7 @@
 .task-tile-open span,
 .task-tile-open p {
   font-size: 12px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   margin: 0;
 }
 
@@ -164,7 +164,7 @@
   align-items: center;
   gap: 6px;
   justify-content: space-between;
-  border-top: 1px solid var(--chronos-border);
+  border-top: 1px solid var(--chrony-border);
   margin-top: 12px;
   padding-top: 9px;
 }
@@ -173,7 +173,7 @@
   max-width: 100%;
   min-width: 0;
   border: 0;
-  background: var(--chronos-background);
+  background: var(--chrony-background);
   border-radius: 6px;
   padding: 5px;
   font-size: 12px !important;
@@ -200,7 +200,7 @@
   width: min(150px, 100%);
   margin: auto;
   border-radius: 50%;
-  background: conic-gradient(var(--chronos-accent) var(--progress), var(--chronos-background) 0);
+  background: conic-gradient(var(--chrony-accent) var(--progress), var(--chrony-background) 0);
   padding: 9px;
 }
 
@@ -220,19 +220,19 @@
   justify-content: space-between;
   gap: 8px;
   font-size: 13px;
-  border-top: 1px solid var(--chronos-border);
+  border-top: 1px solid var(--chrony-border);
   padding-top: 10px;
 }
 
 .task-empty {
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   font-size: 12px;
   padding: 12px 3px;
 }
 
 .planner-viewport {
   overflow: auto;
-  border: 1px solid var(--chronos-border);
+  border: 1px solid var(--chrony-border);
   border-radius: 12px;
   background: white;
   max-height: 65dvh;
@@ -247,7 +247,7 @@
 .planner-axis,
 .planner-lane {
   position: relative;
-  background-image: repeating-linear-gradient(to right, transparent 0, transparent calc(100% / 24 - 1px), var(--chronos-border) calc(100% / 24 - 1px), var(--chronos-border) calc(100% / 24));
+  background-image: repeating-linear-gradient(to right, transparent 0, transparent calc(100% / 24 - 1px), var(--chrony-border) calc(100% / 24 - 1px), var(--chrony-border) calc(100% / 24));
 }
 
 .planner-axis {
@@ -262,7 +262,7 @@
   position: absolute;
   top: 10px;
   font-size: 12px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   white-space: nowrap;
 }
 
@@ -271,7 +271,7 @@
   align-items: flex-start;
   gap: 7px;
   padding: 13px 10px;
-  border-bottom: 1px solid var(--chronos-border);
+  border-bottom: 1px solid var(--chrony-border);
   font-size: 12px;
   overflow-wrap: anywhere;
   background: white;
@@ -289,16 +289,16 @@
 }
 
 .planner-lane {
-  border-bottom: 1px solid var(--chronos-border);
+  border-bottom: 1px solid var(--chrony-border);
   min-height: 54px;
 }
 
 .planner-block {
   position: absolute;
   border: 0;
-  border-left: 3px solid var(--event-color, var(--chronos-accent));
-  background: var(--chronos-background);
-  color: var(--chronos-ink);
+  border-left: 3px solid var(--event-color, var(--chrony-accent));
+  background: var(--chrony-background);
+  color: var(--chrony-ink);
   text-align: left;
   border-radius: 7px;
   padding: 4px 7px;
@@ -319,7 +319,7 @@
 
 .planner-block small {
   font-size: 12px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .planner-block:hover {
@@ -329,7 +329,7 @@
 .planner-block.point {
   border-radius: 99px;
   border-left: 0;
-  background: var(--chronos-accent);
+  background: var(--chrony-accent);
   padding: 3px 7px;
 }
 
@@ -357,7 +357,7 @@
   top: 0;
   z-index: 4;
   background: white;
-  border-bottom: 1px solid var(--chronos-border);
+  border-bottom: 1px solid var(--chrony-border);
   padding: 8px 4px;
   text-align: center;
   font-size: 12px;
@@ -375,13 +375,13 @@
   position: absolute;
   right: 7px;
   font-size: 12px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .planner-day-lane {
   position: relative;
-  border-left: 1px solid var(--chronos-border);
-  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 47px, var(--chronos-border) 47px, var(--chronos-border) 48px);
+  border-left: 1px solid var(--chrony-border);
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 47px, var(--chrony-border) 47px, var(--chrony-border) 48px);
 }
 
 .planner-day-lane .planner-now {
@@ -393,8 +393,8 @@
 .planner-all-day {
   min-height: 32px;
   padding: 4px;
-  border-bottom: 1px solid var(--chronos-border);
-  border-left: 1px solid var(--chronos-border);
+  border-bottom: 1px solid var(--chrony-border);
+  border-left: 1px solid var(--chrony-border);
   font-size: 12px;
 }
 
@@ -402,7 +402,7 @@
   display: block;
   width: 100%;
   border: 0;
-  background: var(--chronos-background);
+  background: var(--chrony-background);
   border-radius: 5px;
   padding: 4px;
   text-align: left;
@@ -435,9 +435,9 @@
 }
 
 .planner-view-controls button[aria-pressed=true] {
-  background: var(--chronos-ink);
+  background: var(--chrony-ink);
   color: white;
-  border-color: var(--chronos-ink);
+  border-color: var(--chrony-ink);
 }
 
 .calendar-view-page .calendar-events-panel {
@@ -446,7 +446,7 @@
 
 .calendar-view-page .calendar-day {
   min-height: 100px;
-  border-color: var(--chronos-border);
+  border-color: var(--chrony-border);
 }
 
 .calendar-view-page .calendar-event {
@@ -505,7 +505,7 @@
 }
 
 .calendar-view-page .calendar-view-header p {
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   font-size: 13px;
   margin-top: 5px;
 }
@@ -518,20 +518,20 @@
 .calendar-view-page .calendar-picker button,
 .calendar-view-page .calendar-tabs button {
   background: white;
-  border-color: var(--chronos-border);
+  border-color: var(--chrony-border);
   border-radius: 9px;
   font-size: 13px;
 }
 
 .calendar-view-page .calendar-picker button.active-calendar-button,
 .calendar-view-page .calendar-tabs button.active-calendar-tab {
-  background: var(--chronos-ink);
+  background: var(--chrony-ink);
   color: white;
-  border-color: var(--chronos-ink);
+  border-color: var(--chrony-ink);
 }
 
 .calendar-view-page .calendar-toolbar > button {
-  background: var(--chronos-accent);
+  background: var(--chrony-accent);
   border-color: transparent;
   border-radius: 9px;
   font-weight: 600;
@@ -540,7 +540,7 @@
 
 .calendar-view-page .planner-view-controls {
   padding: 4px;
-  background: var(--chronos-background);
+  background: var(--chrony-background);
   border-radius: 11px;
 }
 
@@ -552,7 +552,7 @@
 }
 
 .calendar-view-page .planner-view-controls button[aria-pressed=true] {
-  background: var(--chronos-ink);
+  background: var(--chrony-ink);
   color: white;
 }
 
@@ -565,7 +565,7 @@
 
 .calendar-view-page .planner-date-nav button {
   background: white;
-  border-color: var(--chronos-border);
+  border-color: var(--chrony-border);
   font-size: 12px;
   padding: 7px 10px;
 }
@@ -574,7 +574,7 @@
   border: 0;
   padding: 0;
   font-size: 12px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   gap: 10px;
 }
 
@@ -584,22 +584,22 @@
 
 .calendar-view-page .event-category-filters input {
   width: auto;
-  accent-color: var(--chronos-ink);
+  accent-color: var(--chrony-ink);
 }
 
 .calendar-view-page .planner-block {
   position: absolute;
   padding: 4px 7px;
   border: 0;
-  border-left: 3px solid var(--event-color, var(--chronos-accent));
-  background: var(--chronos-background);
+  border-left: 3px solid var(--event-color, var(--chrony-accent));
+  background: var(--chrony-background);
   border-radius: 7px;
   font-size: 12px !important;
   text-align: left;
 }
 
 .calendar-view-page .planner-block.point {
-  background: var(--chronos-accent);
+  background: var(--chrony-accent);
   border: 0;
   border-radius: 99px;
 }
@@ -614,7 +614,7 @@
 
 .calendar-view-page .calendar-grid {
   gap: 0;
-  border: 1px solid var(--chronos-border);
+  border: 1px solid var(--chrony-border);
   border-radius: 12px;
   overflow: hidden;
 }
@@ -622,19 +622,19 @@
 .calendar-view-page .calendar-day {
   background: white;
   border: 0;
-  border-right: 1px solid var(--chronos-border);
-  border-bottom: 1px solid var(--chronos-border);
+  border-right: 1px solid var(--chrony-border);
+  border-bottom: 1px solid var(--chrony-border);
   border-radius: 0;
   padding: 9px;
 }
 
 .calendar-view-page .calendar-day-empty {
-  background: var(--chronos-background);
+  background: var(--chrony-background);
   opacity: 0.55;
 }
 
 .calendar-view-page .calendar-event {
-  background: var(--chronos-background);
+  background: var(--chrony-background);
   border-radius: 6px;
 }
 

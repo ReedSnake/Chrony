@@ -36,7 +36,7 @@ export function LanguagePicker({className='',compact=false}) {
     return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',key);};
   },[open]);
   function choose(code){setOpen(false);if(code!==locale)navigate(locationForLocale(code),{replace:true});trigger.current?.focus();}
-  return <div ref={root} className={'chronos-language '+className+(compact?' is-compact':'')}>
+  return <div ref={root} className={'chrony-language '+className+(compact?' is-compact':'')}>
     <button ref={trigger} type="button" className="language-trigger" aria-label={t('languageSwitcher.label')+': '+selected.label} aria-expanded={open} onClick={()=>{setPosition(null);setOpen(v=>!v);}}>
       <span>{compact?selected.short:selected.label}</span><TablerIcon name="chevron-down" size={15}/>
     </button>

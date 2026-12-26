@@ -63,11 +63,11 @@
 }
 
 .workspace :is(.tb-card, .dash-card, .cm-card, .ig-card, .year-month) {
-  transition: box-shadow var(--chronos-motion-fast) ease, background-color var(--chronos-motion-fast) ease, border-color var(--chronos-motion-fast) ease;
+  transition: box-shadow var(--chrony-motion-fast) ease, background-color var(--chrony-motion-fast) ease, border-color var(--chrony-motion-fast) ease;
 }
 
 .workspace :is(.tb-primary, .cm-primary, .ig-primary, .chrono-primary, .dash-action, .ux-primary) {
-  transition: background-color var(--chronos-motion-fast) ease, box-shadow var(--chronos-motion-fast) ease;
+  transition: background-color var(--chrony-motion-fast) ease, box-shadow var(--chrony-motion-fast) ease;
 }
 
 .workspace :is(.tb-primary, .cm-primary, .ig-primary, .chrono-primary, .dash-action, .ux-primary):active:not(:disabled) {
@@ -78,7 +78,7 @@
 .ux-toast,
 .event-dialog[open],
 .dash-modal[open] {
-  animation: ux-pop var(--chronos-motion-fast) var(--chronos-motion-ease) both;
+  animation: ux-pop var(--chrony-motion-fast) var(--chrony-motion-ease) both;
 }
 
 .chrono-view>.day-planner,
@@ -86,7 +86,7 @@
 .chrono-view>.year-planner,
 .chrono-view>.fitted-agenda,
 .chrono-view>.planner-viewport {
-  animation: ux-enter var(--chronos-motion-normal) var(--chronos-motion-ease) both;
+  animation: ux-enter var(--chrony-motion-normal) var(--chrony-motion-ease) both;
 }
 
 .ux-dragging :is(.day-row-lane, .planner-day-lane, .month-tile) {
@@ -152,8 +152,8 @@
 .ux-primary {
   border: 0;
   border-radius: 8px;
-  background: var(--chronos-accent);
-  color: var(--chronos-ink);
+  background: var(--chrony-accent);
+  color: var(--chrony-ink);
   padding: 8px 12px;
   font: inherit;
   font-size: 12px;
@@ -169,7 +169,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  background: var(--chronos-ink);
+  background: var(--chrony-ink);
   color: white;
   border-radius: 11px;
   padding: 12px 14px;
@@ -185,7 +185,7 @@
 .ux-toast button {
   border: 0;
   background: transparent;
-  color: var(--chronos-accent);
+  color: var(--chrony-accent);
   font: inherit;
   cursor: pointer;
   white-space: nowrap;
@@ -208,7 +208,7 @@
   display: grid;
   gap: 14px;
   padding: 18px;
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
   background: white;
   min-width: 0;
 }
@@ -228,7 +228,7 @@
 }
 
 .ux-quick-menu header small {
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   font-size: 12px;
 }
 
@@ -242,8 +242,8 @@
   display: grid;
   place-items: center;
   border: 0;
-  background: var(--chronos-background);
-  color: var(--chronos-ink);
+  background: var(--chrony-background);
+  color: var(--chrony-ink);
   border-radius: 8px;
   padding: 6px;
   font: inherit;
@@ -263,9 +263,9 @@
   gap: 9px;
   width: 100%;
   min-height: 42px;
-  border: 1px solid var(--chronos-border);
-  background: var(--chronos-surface);
-  color: var(--chronos-ink);
+  border: 1px solid var(--chrony-border);
+  background: var(--chrony-surface);
+  color: var(--chrony-ink);
   border-radius: 9px;
   padding: 9px 10px;
   font: inherit;
@@ -280,18 +280,18 @@
 }
 
 .ux-menu-action>svg:last-child {
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .ux-menu-action:hover:not(:disabled) {
-  background: var(--chronos-background);
-  border-color: var(--chronos-border-strong);
+  background: var(--chrony-background);
+  border-color: var(--chrony-border-strong);
 }
 
 .ux-menu-action.ux-danger {
   border-color: #a32e3626;
-  color: var(--chronos-danger);
-  background: var(--chronos-danger-soft);
+  color: var(--chrony-danger);
+  background: var(--chrony-danger-soft);
 }
 
 .ux-quick-menu form label {
@@ -299,19 +299,19 @@
   gap: 5px;
   font-size: 12px;
   padding: 2px 0;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .ux-quick-menu :is(input, select) {
   width: 100%;
   min-width: 0;
-  border: 1px solid var(--chronos-border);
+  border: 1px solid var(--chrony-border);
   border-radius: 8px;
   padding: 9px;
   font: inherit;
   font-size: 13px;
-  color: var(--chronos-ink);
-  background: var(--chronos-surface);
+  color: var(--chrony-ink);
+  background: var(--chrony-surface);
 }
 
 .ux-menu-form-actions {
@@ -326,10 +326,10 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  border: 1px solid var(--chronos-border);
+  border: 1px solid var(--chrony-border);
   border-radius: 8px;
-  background: var(--chronos-surface);
-  color: var(--chronos-ink);
+  background: var(--chrony-surface);
+  color: var(--chrony-ink);
   padding: 9px 12px;
   font: inherit;
   font-size: 12px;
@@ -348,7 +348,7 @@
   height: 10px;
   width: 85%;
   border-radius: 5px;
-  background: var(--chronos-background);
+  background: var(--chrony-background);
   animation: ux-skeleton 1.4s ease infinite;
 }
 
@@ -368,7 +368,7 @@
   background: white;
   border: 1px solid #30303015;
   border-radius: 7px;
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
   font: inherit;
   font-size: 12px;
   padding: 7px 9px;
@@ -376,11 +376,11 @@
 
 .ux-task-tools button[aria-pressed=true] {
   background: #F5BC5A50;
-  border-color: var(--chronos-accent);
+  border-color: var(--chrony-accent);
 }
 
 .ux-overdue {
-  color: var(--chronos-danger) !important;
+  color: var(--chrony-danger) !important;
 }
 
 .ux-quick-add {
@@ -400,7 +400,7 @@
   font: inherit;
   font-size: 12px;
   padding: 6px;
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
 }
 
 .ux-quick-add small {
@@ -419,7 +419,7 @@
   gap: 8px;
   flex-wrap: wrap;
   padding: 8px 14px;
-  background: var(--chronos-background);
+  background: var(--chrony-background);
   font-size: 12px;
 }
 
@@ -431,11 +431,11 @@
   background: white;
   padding: 6px;
   font: inherit;
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
 }
 
 .ux-task-select {
-  accent-color: var(--chronos-ink);
+  accent-color: var(--chrony-ink);
   margin: 0;
   flex: none;
 }
@@ -467,7 +467,7 @@
 }
 
 .ux-widget-controls input {
-  accent-color: var(--chronos-ink);
+  accent-color: var(--chrony-ink);
 }
 
 .ux-dashboard-widgets {
@@ -498,7 +498,7 @@
 
 .ux-dashboard-widgets .ux-widget-value {
   font-size: 21px;
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
   font-weight: 620;
   letter-spacing: -0.025em;
 }
@@ -508,18 +508,18 @@
   min-width: 0;
   resize: vertical;
   border: 0;
-  background: var(--chronos-background);
+  background: var(--chrony-background);
   border-radius: 8px;
   padding: 8px;
   font: inherit;
   font-size: 12px;
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
 }
 
 .ux-widget-link {
   border: 0;
   background: none;
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
   padding: 3px 0;
   text-align: left;
   font: inherit;
@@ -582,9 +582,9 @@
 
 .ux-widget-choice button {
   border: 0;
-  background: var(--chronos-background);
+  background: var(--chrony-background);
   border-radius: 5px;
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
   padding: 4px 8px;
   cursor: pointer;
 }
@@ -603,7 +603,7 @@
   gap: 12px;
   background: white;
   padding: 18px;
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
 }
 
 .ux-activity header {
@@ -636,7 +636,7 @@
 .ux-activity button {
   border: 0;
   background: none;
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
   font: inherit;
   cursor: pointer;
   border-radius: 8px;
@@ -679,7 +679,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  background: var(--chronos-background);
+  background: var(--chrony-background);
   padding: 8px 12px;
   font-size: 12px;
 }

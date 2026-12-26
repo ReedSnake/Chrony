@@ -188,7 +188,7 @@ export function Dashboard({ user }) {
       <div className="home-week home-schedule-week">
         <header><h3>{new Date(activeDay+'T12:00:00Z').toLocaleDateString(locale,{month:'long',year:'numeric',timeZone:'UTC'})}</h3><div className="home-week-arrows"><button className="overview-arrow" type="button" aria-label={c.previous} onClick={()=>setOffset(n=>n-1)}><Icon name="chevron-left" size={17}/></button><button className="overview-arrow" type="button" aria-label={c.next} onClick={()=>setOffset(n=>n+1)}><Icon name="chevron-right" size={17}/></button></div></header>
         <OverviewWeek days={range.days} day={activeDay} today={actualToday} onDaySelect={setSelected}/>
-        {(offset!==0||activeDay!==actualToday)&&<div className="home-week-footer"><button type="button" className="home-completed" onClick={()=>{setOffset(0);setSelected(null)}}>{t('chronosUx.backToToday')}</button></div>}
+        {(offset!==0||activeDay!==actualToday)&&<div className="home-week-footer"><button type="button" className="home-completed" onClick={()=>{setOffset(0);setSelected(null)}}>{t('chronyUx.backToToday')}</button></div>}
       </div>
         <OverviewScheduleList schedule={schedule} onSelect={openEvent} loading={loading} error={error?c.error:''} timeFormat={timeFormat}/>
       </section>

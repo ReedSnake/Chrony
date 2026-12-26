@@ -17,7 +17,7 @@
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
 }
 
 .event-attachments-heading > span > svg {
@@ -27,7 +27,7 @@
 
 .event-attachments-heading small {
   font-size: 12px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .event-attachments button.event-attachment-add {
@@ -38,7 +38,7 @@
   border: 0;
   border-radius: 8px;
   padding: 7px 9px;
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
   font-size: 12px;
   cursor: pointer;
   white-space: nowrap;
@@ -93,7 +93,7 @@
 .event-attachment-name small,
 .event-attachment-hint {
   font-size: 12px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .event-attachment-row button {
@@ -121,12 +121,12 @@
 
 .event-attachment-error {
   font-size: 12px;
-  color: var(--chronos-danger);
-  background: var(--chronos-danger-soft);
+  color: var(--chrony-danger);
+  background: var(--chrony-danger-soft);
   border-radius: 8px;
   padding: 8px;
 }
-.attachment-preview-dialog{width:min(760px,calc(100vw - 24px));max-height:90dvh;border:0;border-radius:16px;padding:16px;background:white;color:var(--chronos-ink);}
+.attachment-preview-dialog{width:min(760px,calc(100vw - 24px));max-height:90dvh;border:0;border-radius:16px;padding:16px;background:white;color:var(--chrony-ink);}
 .attachment-preview-dialog::backdrop{background:#30303080;}
 .attachment-preview-dialog header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;}
 .attachment-preview-dialog header strong{overflow-wrap:anywhere;}

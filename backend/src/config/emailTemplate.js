@@ -13,7 +13,7 @@ function buildBrandedEmail(url, locale, copy) {
   const safeLink = escapeHtml(link);
   // Use the existing public frontend asset; never include invitation tokens or tracking parameters.
   const actionUrl = new URL(link);
-  const logoUrl = actionUrl.protocol === 'https:' ? new URL('/chronos-logo.png', actionUrl.origin).href : null;
+  const logoUrl = actionUrl.protocol === 'https:' ? new URL('/chrony-logo.png', actionUrl.origin).href : null;
   const logoHtml = logoUrl
     ? `<img src="${escapeHtml(logoUrl)}" width="76" height="76" alt="" style="display:block;width:76px;height:76px;border:0;margin:0 auto 5px;">`
     : '';
@@ -35,7 +35,7 @@ ${details.map(({ label, value, href }) => `<tr><td style="padding:12px 16px;word
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px;">
 <tr><td align="center" style="padding:0 0 20px;">
 ${logoHtml}
-<span style="font-size:24px;font-weight:700;letter-spacing:-0.8px;color:#303030;">Chronos</span>
+<span style="font-size:24px;font-weight:700;letter-spacing:-0.8px;color:#303030;">Chrony</span>
 </td></tr>
 <tr><td bgcolor="#FFFFFF" style="background-color:#FFFFFF;border-radius:20px;padding:34px 28px;">
 <h1 style="font-size:27px;line-height:1.2;letter-spacing:-0.6px;margin:0 0 14px;text-align:center;color:#303030;">${escapeHtml(copy.heading)}</h1>

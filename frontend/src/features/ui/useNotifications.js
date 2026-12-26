@@ -24,7 +24,7 @@ export function useNotifications(userId) {
         fresh.forEach(n => seen.current.add(n.id));
         // One preview per new batch; all notifications remain in the inbox.
         setToast(fresh.find(n => n.kind === 'system' && n.title === 'welcome') || fresh[0]);
-        try { localStorage.setItem(`chronos:notification-previews:${userId}`, JSON.stringify([...seen.current].slice(-200))); } catch { /* storage can be disabled */ }
+        try { localStorage.setItem(`chrony:notification-previews:${userId}`, JSON.stringify([...seen.current].slice(-200))); } catch { /* storage can be disabled */ }
       }
     } catch (error) {
       if (currentUser.current === userId && version === sequence.current) setState(old => ({ ...old, loading: false, error: true, errorStatus: error.statusCode || null }));
@@ -34,7 +34,7 @@ export function useNotifications(userId) {
     sequence.current += 1;
     setState(EMPTY); setToast(null); seen.current = new Set(); setLoadedUser(userId);
     if (!userId) return undefined;
-    try { const saved = JSON.parse(localStorage.getItem(`chronos:notification-previews:${userId}`) || '[]'); if (Array.isArray(saved)) seen.current = new Set(saved); } catch { /* optional */ }
+    try { const saved = JSON.parse(localStorage.getItem(`chrony:notification-previews:${userId}`) || '[]'); if (Array.isArray(saved)) seen.current = new Set(saved); } catch { /* optional */ }
     void refresh();
     const interval = setInterval(()=>{if(document.visibilityState==='visible')void refresh();}, 15000);
     const onFocus = () => { if (document.visibilityState === 'visible') void refresh(); };

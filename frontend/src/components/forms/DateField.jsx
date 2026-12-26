@@ -50,7 +50,7 @@ export function DateField({ value = '', onChange, onValueChange, min, max, requi
     place();
     window.addEventListener('resize', place);
     document.addEventListener('scroll', place, true);
-    const first = popup.querySelector('[aria-pressed="true"]:not(:disabled)') || popup.querySelector('.chronos-date-day:not(:disabled)');
+    const first = popup.querySelector('[aria-pressed="true"]:not(:disabled)') || popup.querySelector('.chrony-date-day:not(:disabled)');
     first?.focus({ preventScroll: true });
     return () => {
       window.removeEventListener('resize', place);
@@ -87,7 +87,7 @@ export function DateField({ value = '', onChange, onValueChange, min, max, requi
   function navigateDays(event) {
     const delta = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[event.key];
     if (!delta) return;
-    const buttons = [...panel.current.querySelectorAll('.chronos-date-day')];
+    const buttons = [...panel.current.querySelectorAll('.chrony-date-day')];
     const index = buttons.indexOf(event.target);
     if (index < 0) return;
     event.preventDefault();
@@ -109,25 +109,25 @@ export function DateField({ value = '', onChange, onValueChange, min, max, requi
     }
   }
   return <>
-    {displayText!==undefined?<button {...props} ref={input} type="button" disabled={disabled||readOnly} className={`chronos-date-trigger ${className}`} aria-haspopup="dialog" aria-expanded={!!host} aria-controls={host?id:undefined} onKeyDown={keyboard} onClick={event=>{onClick?.(event);if(!event.defaultPrevented)open();}}>{displayText}</button>:
-    <input {...props} ref={input} type="date" value={value} onChange={event => { if (onValueChange) onValueChange(event.currentTarget.value); else onChange?.(event); }} min={min} max={max} required={required} disabled={disabled} readOnly={readOnly} className={`chronos-date-field ${className}`} aria-haspopup="dialog" aria-expanded={!!host} aria-controls={host ? id : undefined} onKeyDown={keyboard} onClick={event => { onClick?.(event); if (!event.defaultPrevented) { event.preventDefault(); open(); } }}/>}
-    {host && createPortal(<div ref={panel} id={id} className="chronos-date-popup" popover="manual" role="dialog" aria-label={label} style={position} onClick={event => event.stopPropagation()} onKeyDown={event => { event.stopPropagation(); navigateDays(event); }}>
-      <div className="chronos-date-heading">
+    {displayText!==undefined?<button {...props} ref={input} type="button" disabled={disabled||readOnly} className={`chrony-date-trigger ${className}`} aria-haspopup="dialog" aria-expanded={!!host} aria-controls={host?id:undefined} onKeyDown={keyboard} onClick={event=>{onClick?.(event);if(!event.defaultPrevented)open();}}>{displayText}</button>:
+    <input {...props} ref={input} type="date" value={value} onChange={event => { if (onValueChange) onValueChange(event.currentTarget.value); else onChange?.(event); }} min={min} max={max} required={required} disabled={disabled} readOnly={readOnly} className={`chrony-date-field ${className}`} aria-haspopup="dialog" aria-expanded={!!host} aria-controls={host ? id : undefined} onKeyDown={keyboard} onClick={event => { onClick?.(event); if (!event.defaultPrevented) { event.preventDefault(); open(); } }}/>}
+    {host && createPortal(<div ref={panel} id={id} className="chrony-date-popup" popover="manual" role="dialog" aria-label={label} style={position} onClick={event => event.stopPropagation()} onKeyDown={event => { event.stopPropagation(); navigateDays(event); }}>
+      <div className="chrony-date-heading">
         <button type="button" aria-label={t('ui.inline.components.forms.dateField.previous-month-ea0ace')} disabled={!monthAvailable(previous, min, max)} onClick={() => setMonth(previous)}>‹</button>
-        <div className="chronos-date-month">
+        <div className="chrony-date-month">
           <select aria-label={t('ui.inline.components.forms.dateField.month-183643')} value={monthIndex} onChange={event => setMonth(makeDay(year, Number(event.target.value)))}>{Array.from({ length: 12 }, (_, index) => <option key={index} value={index} disabled={!monthAvailable(makeDay(year, index), min, max)}>{new Intl.DateTimeFormat(locale, { month: 'long', timeZone: 'UTC' }).format(makeDay(year, index))}</option>)}</select>
           <select aria-label={t('ui.inline.components.forms.dateField.year-a230df')} value={year} onChange={event => jumpYear(Number(event.target.value))}>{Array.from({ length: Math.max(0, end - start + 1) }, (_, index) => start + index).map(item => <option key={item} value={item}>{item}</option>)}</select>
         </div>
         <button type="button" aria-label={t('ui.inline.components.forms.dateField.next-month-6d9176')} disabled={!monthAvailable(next, min, max)} onClick={() => setMonth(next)}>›</button>
       </div>
-      <div className="chronos-date-grid" aria-label={monthFormat.format(month)}>
-        {Array.from({ length: 7 }, (_, index) => <span key={index} className="chronos-date-weekday">{weekFormat.format(makeDay(2024, 0, index + (sunday ? 0 : 1)))}</span>)}
+      <div className="chrony-date-grid" aria-label={monthFormat.format(month)}>
+        {Array.from({ length: 7 }, (_, index) => <span key={index} className="chrony-date-weekday">{weekFormat.format(makeDay(2024, 0, index + (sunday ? 0 : 1)))}</span>)}
         {monthDays(month, sunday).map(date => {
           const key = dayKey(date);
-          return <button type="button" key={key} className={'chronos-date-day' + (date.getUTCMonth() !== monthIndex ? ' outside' : '') + (key === today ? ' today' : '')} aria-label={fullFormat.format(date)} aria-pressed={key === value} aria-current={key === today ? 'date' : undefined} disabled={!allowedDay(key, min, max)} onClick={() => choose(key)}>{date.getUTCDate()}</button>;
+          return <button type="button" key={key} className={'chrony-date-day' + (date.getUTCMonth() !== monthIndex ? ' outside' : '') + (key === today ? ' today' : '')} aria-label={fullFormat.format(date)} aria-pressed={key === value} aria-current={key === today ? 'date' : undefined} disabled={!allowedDay(key, min, max)} onClick={() => choose(key)}>{date.getUTCDate()}</button>;
         })}
       </div>
-      <div className="chronos-date-footer"><button type="button" disabled={!allowedDay(today, min, max)} onClick={() => choose(today)}>{t('ui.inline.components.forms.dateField.today-efec34')}</button>{!required && <button type="button" onClick={() => choose('')}>{t('ui.inline.components.forms.dateField.clear-28561e')}</button>}<button type="button" onClick={() => close(true)}>{t('ui.inline.components.forms.dateField.close-58a3d3')}</button></div>
+      <div className="chrony-date-footer"><button type="button" disabled={!allowedDay(today, min, max)} onClick={() => choose(today)}>{t('ui.inline.components.forms.dateField.today-efec34')}</button>{!required && <button type="button" onClick={() => choose('')}>{t('ui.inline.components.forms.dateField.clear-28561e')}</button>}<button type="button" onClick={() => close(true)}>{t('ui.inline.components.forms.dateField.close-58a3d3')}</button></div>
     </div>, host)}
   </>;
 }

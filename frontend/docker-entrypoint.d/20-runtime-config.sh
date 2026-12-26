@@ -11,5 +11,5 @@ case "$api_url" in
 esac
 
 escaped_api_url=$(printf '%s' "$api_url" | sed 's/\\/\\\\/g; s/"/\\"/g')
-printf 'window.__CHRONOS_CONFIG__ = { apiUrl: "%s" };\n' "$escaped_api_url" > /usr/share/nginx/html/config.js
+printf 'window.__CHRONY_CONFIG__ = { apiUrl: "%s" };\n' "$escaped_api_url" > /usr/share/nginx/html/config.js
 echo "Deployment stage: frontend runtime configuration applied"

@@ -8,7 +8,7 @@ test('calendar accent preserves a valid calendar color and uses readable text', 
   assert.deepEqual(calendarAccentStyle('#777777'), {'--calendar-color':'#777777','--calendar-accent-ink':'#000000'});
   assert.equal(calendarAccentStyle('#8EB1D7')['--calendar-color'], '#8EB1D7');
 });
-test('missing or invalid calendar colors fall back to the Chronos accent', () => {
+test('missing or invalid calendar colors fall back to the Chrony accent', () => {
   for (const color of [undefined, null, '', 'red', '#123', 'url(x)']) {
     assert.deepEqual(calendarAccentStyle(color), {'--calendar-color':'#F5BC5A','--calendar-accent-ink':'#303030'});
   }

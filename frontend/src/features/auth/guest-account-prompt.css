@@ -25,12 +25,12 @@
 
 .event-dialog.guest-account-dialog {
   width: min(390px, calc(100% - 28px));
-  border-radius: var(--chronos-dialog-radius);
-  box-shadow: var(--chronos-dialog-shadow);
+  border-radius: var(--chrony-dialog-radius);
+  box-shadow: var(--chrony-dialog-shadow);
 }
 
 .guest-account-dialog::backdrop {
-  background: var(--chronos-dialog-backdrop);
+  background: var(--chrony-dialog-backdrop);
   backdrop-filter: blur(3px);
 }
 
@@ -51,7 +51,7 @@
 }
 
 .guest-account-content p {
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   font-size: 14px;
   line-height: 1.55;
   margin: 0;
@@ -64,7 +64,7 @@
   height: 52px;
   border-radius: 15px;
   background: #f5bc5a40;
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
 }
 
 .guest-account-close {
@@ -75,8 +75,8 @@
   border-radius: 9px;
   width: 34px;
   height: 34px;
-  background: var(--chronos-background);
-  color: var(--chronos-ink);
+  background: var(--chrony-background);
+  color: var(--chrony-ink);
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -101,22 +101,22 @@
   font-size: 14px;
   font-weight: 550;
   padding: 10px 14px;
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
   cursor: pointer;
   text-decoration: none;
 }
 
 .guest-account-primary {
-  background: var(--chronos-accent);
+  background: var(--chrony-accent);
 }
 
 .guest-account-secondary {
-  background: var(--chronos-background);
+  background: var(--chrony-background);
 }
 
 .guest-account-actions .guest-account-continue {
   background: transparent;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .guest-account-actions :is(a, button):hover {
@@ -125,7 +125,7 @@
 
 .guest-account-dialog :is(a, button):focus-visible,
 .workspace .workspace-guest-action:focus-visible {
-  outline: 2px solid var(--chronos-ink);
+  outline: 2px solid var(--chrony-ink);
   outline-offset: 2px;
 }
 

@@ -118,7 +118,7 @@ const config = Object.freeze({
     serverUrl: publicApiUrl,
   },
   database: {
-    uri: validateMongoUri(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/chronos'),
+    uri: validateMongoUri(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/chrony'),
     databaseName: process.env.MONGODB_DATABASE || undefined,
     username: mongodbUsername,
     password: mongodbPassword,

@@ -1,37 +1,37 @@
 :root {
-  --chronos-ink: #303030;
-  --chronos-accent: #F5BC5A;
-  --chronos-background: #E8EFF6;
-  --chronos-surface: #ffffff;
-  --chronos-muted: color-mix(in srgb, var(--chronos-ink) 75%, var(--chronos-background));
-  --chronos-border: color-mix(in srgb, var(--chronos-ink) 14%, var(--chronos-background));
-  --chronos-border-strong: color-mix(in srgb, var(--chronos-ink) 28%, var(--chronos-background));
-  --chronos-hover: color-mix(in srgb, var(--chronos-accent) 24%, var(--chronos-surface));
-  --chronos-danger-soft: #f9e5e3;
-  --chronos-danger: #a32e36;
-  --chronos-success: #24634c;
-  --chronos-radius-field: 9px;
-  --chronos-radius-surface: 20px;
-  --chronos-dialog-radius: 18px;
-  --chronos-dialog-shadow: 0 18px 60px #30303022;
-  --chronos-dialog-backdrop: #30303040;
-  --chronos-focus: #5477a3;
-  --chronos-subtle: #f5f8fb;
-  --chronos-space-xs: 4px;
-  --chronos-space-sm: 8px;
-  --chronos-space-md: 12px;
-  --chronos-space-lg: 16px;
-  --chronos-space-xl: 24px;
-  --chronos-motion-fast: 160ms;
-  --chronos-motion-normal: 240ms;
-  --chronos-motion-page: 320ms;
-  --chronos-motion-ease: cubic-bezier(.22,1,.36,1);
-  --chronos-font-small: 12px;
-  --chronos-font-body: 14px;
-  --chronos-font-section: 16px;
+  --chrony-ink: #303030;
+  --chrony-accent: #F5BC5A;
+  --chrony-background: #E8EFF6;
+  --chrony-surface: #ffffff;
+  --chrony-muted: color-mix(in srgb, var(--chrony-ink) 75%, var(--chrony-background));
+  --chrony-border: color-mix(in srgb, var(--chrony-ink) 14%, var(--chrony-background));
+  --chrony-border-strong: color-mix(in srgb, var(--chrony-ink) 28%, var(--chrony-background));
+  --chrony-hover: color-mix(in srgb, var(--chrony-accent) 24%, var(--chrony-surface));
+  --chrony-danger-soft: #f9e5e3;
+  --chrony-danger: #a32e36;
+  --chrony-success: #24634c;
+  --chrony-radius-field: 9px;
+  --chrony-radius-surface: 20px;
+  --chrony-dialog-radius: 18px;
+  --chrony-dialog-shadow: 0 18px 60px #30303022;
+  --chrony-dialog-backdrop: #30303040;
+  --chrony-focus: #5477a3;
+  --chrony-subtle: #f5f8fb;
+  --chrony-space-xs: 4px;
+  --chrony-space-sm: 8px;
+  --chrony-space-md: 12px;
+  --chrony-space-lg: 16px;
+  --chrony-space-xl: 24px;
+  --chrony-motion-fast: 160ms;
+  --chrony-motion-normal: 240ms;
+  --chrony-motion-page: 320ms;
+  --chrony-motion-ease: cubic-bezier(.22,1,.36,1);
+  --chrony-font-small: 12px;
+  --chrony-font-body: 14px;
+  --chrony-font-section: 16px;
   color-scheme: light;
-  color: var(--chronos-ink);
-  background: var(--chronos-background);
+  color: var(--chrony-ink);
+  background: var(--chrony-background);
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -82,9 +82,9 @@ body {
 .locale-switcher select {
   font: inherit;
   padding: 8px;
-  color: var(--chronos-ink);
-  background: var(--chronos-background);
-  border: 1px solid var(--chronos-border-strong);
+  color: var(--chrony-ink);
+  background: var(--chrony-background);
+  border: 1px solid var(--chrony-border-strong);
   border-radius: 8px;
 }
 
@@ -107,14 +107,14 @@ body {
 }
 
 .navigation-link {
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .navigation-link:hover,
 .navigation-link.active,
 .back-link:hover {
-  color: var(--chronos-ink);
-  background: var(--chronos-hover);
+  color: var(--chrony-ink);
+  background: var(--chrony-hover);
 }
 
 .page-content {
@@ -125,7 +125,7 @@ body {
 
 .not-found-code {
   margin: 0;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -139,8 +139,8 @@ body {
   width: min(100%, 460px);
   padding: 48px 32px;
   text-align: left;
-  background: var(--chronos-surface);
-  border: 1px solid var(--chronos-border);
+  background: var(--chrony-surface);
+  border: 1px solid var(--chrony-border);
   border-radius: 18px;
   box-shadow: 0 20px 60px rgb(0 0 0 / 25%);
 }
@@ -155,7 +155,7 @@ body {
 }
 
 .not-found-card p {
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .account-section {
@@ -176,8 +176,8 @@ body {
 .account-card {
   display: grid;
   gap: 12px;
-  background: var(--chronos-surface);
-  border: 1px solid var(--chronos-border);
+  background: var(--chrony-surface);
+  border: 1px solid var(--chrony-border);
   padding: 20px;
   border-radius: 12px;
 }
@@ -194,10 +194,10 @@ body {
   font: inherit;
   width: 100%;
   padding: 9px;
-  border: 1px solid var(--chronos-border-strong);
+  border: 1px solid var(--chrony-border-strong);
   border-radius: 6px;
-  color: var(--chronos-ink);
-  background: var(--chronos-background);
+  color: var(--chrony-ink);
+  background: var(--chrony-background);
 }
 
 .account-form input[type="checkbox"] {
@@ -208,9 +208,9 @@ body {
 .account-section button {
   font: inherit;
   width: fit-content;
-  color: var(--chronos-ink);
-  background: var(--chronos-surface);
-  border: 1px solid var(--chronos-border-strong);
+  color: var(--chrony-ink);
+  background: var(--chrony-surface);
+  border: 1px solid var(--chrony-border-strong);
   border-radius: 8px;
   padding: 10px 14px;
   cursor: pointer;
@@ -222,8 +222,8 @@ body {
 }
 
 .account-section button.danger-button {
-  background: var(--chronos-danger-soft);
-  color: var(--chronos-danger);
+  background: var(--chrony-danger-soft);
+  color: var(--chrony-danger);
 }
 
 .account-section h3 {
@@ -253,9 +253,9 @@ body {
 .calendar-view-page button,
 .calendar-view-page input {
   font: inherit;
-  color: var(--chronos-ink);
-  background: var(--chronos-background);
-  border: 1px solid var(--chronos-border-strong);
+  color: var(--chrony-ink);
+  background: var(--chrony-background);
+  border: 1px solid var(--chrony-border-strong);
   border-radius: 6px;
 }
 
@@ -302,8 +302,8 @@ body {
 
 .active-calendar-button,
 .active-calendar-tab {
-  background: var(--chronos-accent) !important;
-  border-color: var(--chronos-accent) !important;
+  background: var(--chrony-accent) !important;
+  border-color: var(--chrony-accent) !important;
 }
 
 .calendar-events-panel {
@@ -327,7 +327,7 @@ body {
   flex-wrap: wrap;
   gap: 12px;
   margin: 0;
-  border-color: var(--chronos-border-strong);
+  border-color: var(--chrony-border-strong);
   border-radius: 6px;
 }
 
@@ -344,7 +344,7 @@ body {
 }
 
 .calendar-weekdays {
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   text-align: center;
   font-size: .8rem;
 }
@@ -353,8 +353,8 @@ body {
   min-height: 110px;
   padding: 6px;
   overflow: hidden;
-  background: var(--chronos-background);
-  border: 1px solid var(--chronos-border);
+  background: var(--chrony-background);
+  border: 1px solid var(--chrony-border);
   border-radius: 6px;
 }
 
@@ -372,13 +372,13 @@ body {
   overflow: hidden;
   border-left: 3px solid;
   border-radius: 3px;
-  background: var(--chronos-surface);
+  background: var(--chrony-surface);
   font-size: .75rem;
 }
 
 .calendar-event span,
 .event-list-item span {
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   font-size: .75rem;
 }
 
@@ -392,7 +392,7 @@ body {
   gap: 6px;
   padding: 10px;
   border-left: 4px solid;
-  background: var(--chronos-background);
+  background: var(--chrony-background);
   border-radius: 4px;
 }
 
@@ -414,7 +414,7 @@ body {
 }
 
 .calendar-info-panel dt {
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .profile-avatar {
@@ -422,7 +422,7 @@ body {
   height: 110px;
   border-radius: 50%;
   object-fit: cover;
-  background: var(--chronos-surface);
+  background: var(--chrony-surface);
 }
 
 .auth-page {
@@ -434,8 +434,8 @@ body {
   gap: 16px;
   width: min(100%, 460px);
   padding: 28px;
-  background: var(--chronos-surface);
-  border: 1px solid var(--chronos-border);
+  background: var(--chrony-surface);
+  border: 1px solid var(--chrony-border);
   border-radius: 12px;
 }
 
@@ -458,18 +458,18 @@ body {
   font: inherit;
   width: 100%;
   padding: 9px;
-  border: 1px solid var(--chronos-border-strong);
+  border: 1px solid var(--chrony-border-strong);
   border-radius: 6px;
-  color: var(--chronos-ink);
-  background: var(--chronos-background);
+  color: var(--chrony-ink);
+  background: var(--chrony-background);
 }
 
 .auth-form button {
   font: inherit;
   width: fit-content;
-  color: var(--chronos-ink);
-  background: var(--chronos-surface);
-  border: 1px solid var(--chronos-border-strong);
+  color: var(--chrony-ink);
+  background: var(--chrony-surface);
+  border: 1px solid var(--chrony-border-strong);
   border-radius: 8px;
   padding: 10px 14px;
   cursor: pointer;
@@ -530,10 +530,10 @@ body {
 .event-details button {
   font: inherit;
   padding: 8px 12px;
-  border: 1px solid var(--chronos-border-strong);
+  border: 1px solid var(--chrony-border-strong);
   border-radius: 7px;
-  color: var(--chronos-ink);
-  background: var(--chronos-surface);
+  color: var(--chrony-ink);
+  background: var(--chrony-surface);
   cursor: pointer;
 }
 
@@ -557,7 +557,7 @@ body {
 
 .event-editor .field-note,
 .event-details .field-note {
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   font-size: .85rem;
 }
 
@@ -571,9 +571,9 @@ body {
   font: inherit;
   width: 100%;
   padding: 9px;
-  color: var(--chronos-ink);
-  background: var(--chronos-background);
-  border: 1px solid var(--chronos-border-strong);
+  color: var(--chrony-ink);
+  background: var(--chrony-background);
+  border: 1px solid var(--chrony-border-strong);
   border-radius: 6px;
 }
 
@@ -593,7 +593,7 @@ body {
   padding: 5px;
   margin-top: 5px;
   font-size: .75rem;
-  background: var(--chronos-surface);
+  background: var(--chrony-surface);
   border: 0;
   border-left: 3px solid;
   overflow-wrap: anywhere;
@@ -601,7 +601,7 @@ body {
 
 .calendar-view-page .calendar-event:hover,
 .calendar-view-page .event-list-button:hover {
-  background: var(--chronos-hover);
+  background: var(--chrony-hover);
 }
 
 .event-list-button {
@@ -622,7 +622,7 @@ body {
 }
 
 .event-details dt {
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .event-details dd {
@@ -631,7 +631,7 @@ body {
 }
 
 .event-details a {
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
 }
 
 .event-details ul {
@@ -649,26 +649,26 @@ body {
 }
 
 .page:not(.public-home):not(.auth-screen) a:not(.brand):not(.navigation-link) {
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
   text-underline-offset: 3px;
 }
 
 .page:not(.public-home):not(.auth-screen) .account-form button[type="submit"],
 .page:not(.public-home):not(.auth-screen) .auth-form button[type="submit"] {
-  background: var(--chronos-accent);
-  color: var(--chronos-ink);
-  border-color: var(--chronos-accent);
+  background: var(--chrony-accent);
+  color: var(--chrony-ink);
+  border-color: var(--chrony-accent);
   font-weight: 600;
 }
 
 :where(button,input,textarea,select,a,summary):focus-visible {
-  outline: 2px solid var(--chronos-ink);
+  outline: 2px solid var(--chrony-ink);
   outline-offset: 3px;
 }
 
 input[type="checkbox"],
 input[type="radio"] {
-  accent-color: var(--chronos-ink);
+  accent-color: var(--chrony-ink);
 }
 
 /* Keep standalone action glyphs independent of the surrounding text baseline. */
@@ -682,8 +682,8 @@ svg[data-glyph="check"] {
 :root, :where(*) { scrollbar-width:none; -ms-overflow-style:none; }
 :where(*)::-webkit-scrollbar { display:none; width:0; height:0; }
 
-.workspace-logo .chronos-logo-mark,
-.brand .chronos-logo-mark {
+.workspace-logo .chrony-logo-mark,
+.brand .chrony-logo-mark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -695,7 +695,7 @@ svg[data-glyph="check"] {
   overflow: visible;
 }
 
-.chronos-logo-mark img {
+.chrony-logo-mark img {
   display: block;
   width: 44px;
   height: 44px;
@@ -709,23 +709,23 @@ svg[data-glyph="check"] {
   gap: 5px;
 }
 
-.brand .chronos-logo-mark {
+.brand .chrony-logo-mark {
   width: 32px;
   height: 32px;
 }
 
-.brand .chronos-logo-mark img {
+.brand .chrony-logo-mark img {
   width: 40px;
   height: 40px;
 }
-.chronos-confirm { box-sizing:border-box; width:min(400px,calc(100% - 32px)); max-width:100%; padding:22px; border:0; border-radius:16px; background:var(--chronos-surface,#fff); color:var(--chronos-ink,#303030); box-shadow:0 12px 48px #30303026; }
-.chronos-confirm::backdrop { background:#30303055; }
-.chronos-confirm h2 { margin:0 0 8px; font-size:18px; font-weight:600; }
-.chronos-confirm p { margin:0; font-size:14px; line-height:1.5; overflow-wrap:anywhere; }
-.chronos-confirm-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:20px; }
-.chronos-confirm-actions button { font:inherit; font-size:14px; font-weight:550; padding:10px 14px; border:0; border-radius:8px; background:#E8EFF6; color:#303030; cursor:pointer; }
-.chronos-confirm-actions .chronos-confirm-primary { background:var(--chronos-accent,#F5BC5A); color:#303030; }
-.chronos-confirm-actions .chronos-confirm-danger { background:var(--chronos-danger,#a33232); color:#fff; }
+.chrony-confirm { box-sizing:border-box; width:min(400px,calc(100% - 32px)); max-width:100%; padding:22px; border:0; border-radius:16px; background:var(--chrony-surface,#fff); color:var(--chrony-ink,#303030); box-shadow:0 12px 48px #30303026; }
+.chrony-confirm::backdrop { background:#30303055; }
+.chrony-confirm h2 { margin:0 0 8px; font-size:18px; font-weight:600; }
+.chrony-confirm p { margin:0; font-size:14px; line-height:1.5; overflow-wrap:anywhere; }
+.chrony-confirm-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:20px; }
+.chrony-confirm-actions button { font:inherit; font-size:14px; font-weight:550; padding:10px 14px; border:0; border-radius:8px; background:#E8EFF6; color:#303030; cursor:pointer; }
+.chrony-confirm-actions .chrony-confirm-primary { background:var(--chrony-accent,#F5BC5A); color:#303030; }
+.chrony-confirm-actions .chrony-confirm-danger { background:var(--chrony-danger,#a33232); color:#fff; }
 
 /* One shared alpha for calendar/event color fills, not the text or controls. */
-:root { --chronos-event-color-share: 30%; }
+:root { --chrony-event-color-share: 30%; }

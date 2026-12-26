@@ -127,13 +127,13 @@ test('session tokens are HttpOnly, hashed at rest, checked for expiry, and revok
   assert.equal(cookie.opts.sameSite, 'lax');
   assert.equal(created.tokenHash, service.hashToken(cookie.token));
   assert.notEqual(created.tokenHash, cookie.token);
-  req.headers.cookie = `chronos_session=${cookie.token}`;
+  req.headers.cookie = `chrony_session=${cookie.token}`;
   await service.findAuthenticatedUser(req);
   assert.equal(lookup.tokenHash, created.tokenHash);
   assert.ok(lookup.expiresAt.$gt instanceof Date);
   await service.revokeSession(req, res);
   assert.equal(revoked.tokenHash, created.tokenHash);
-  assert.equal(cleared.name, 'chronos_session');
+  assert.equal(cleared.name, 'chrony_session');
 });
 
 test('session cookies allow cross-site HTTPS requests and are cleared with matching attributes', async () => {
@@ -191,7 +191,7 @@ test('Gmail SMTP uses STARTTLS on port 587 and sends a fragment-based one-time l
   assert.ok(!emailMessage.text.includes('?token='));
 
   await mail.sendVerificationEmail('jane@example.com', token, 'uk');
-  assert.equal(emailMessage.subject, 'Підтвердьте email у Chronos');
+  assert.equal(emailMessage.subject, 'Підтвердьте email у Chrony');
   await mail.sendIntegrationPairingEmail('jane@example.com', {
     token,
     integrationName: 'Calendar Bot',

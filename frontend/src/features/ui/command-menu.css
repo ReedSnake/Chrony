@@ -12,8 +12,8 @@
   padding: 0 12px;
   border: 0;
   border-radius: 10px;
-  background: var(--chronos-surface);
-  color: var(--chronos-ink);
+  background: var(--chrony-surface);
+  color: var(--chrony-ink);
   box-sizing: border-box;
 }
 
@@ -33,7 +33,7 @@
 }
 
 .workspace-search input::placeholder {
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .workspace-event-search .workspace-search input:is(:focus, :focus-visible) {
@@ -43,7 +43,7 @@
 }
 
 .workspace-search:focus-within > svg {
-  color: var(--chronos-focus);
+  color: var(--chrony-focus);
 }
 
 .workspace-search-dropdown {
@@ -57,7 +57,7 @@
   overflow: auto;
   padding: 5px;
   border-radius: 12px;
-  background: var(--chronos-surface);
+  background: var(--chrony-surface);
   box-shadow: 0 8px 30px #30303020;
   border: 1px solid #3030300d;
 }
@@ -77,7 +77,7 @@
 
 .workspace-topbar .workspace-search-dropdown button[aria-selected=true],
 .workspace-topbar .workspace-search-dropdown button:hover {
-  background: var(--chronos-background);
+  background: var(--chrony-background);
 }
 
 .workspace-search-dropdown button > svg {
@@ -103,18 +103,18 @@
 .workspace-search-dropdown small {
   margin-top: 3px;
   font-size: 12px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .workspace-search-dropdown p {
   padding: 10px;
   margin: 0;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   font-size: 12px;
 }
 
 .workspace-search-dropdown p[role=alert] {
-  color: var(--chronos-danger);
+  color: var(--chrony-danger);
 }
 
 @media (max-width: 540px) {

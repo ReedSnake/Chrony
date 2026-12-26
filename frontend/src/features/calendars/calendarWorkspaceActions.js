@@ -221,7 +221,7 @@ export function createCalendarEventActions({
     const next = { item, mode };
     dragRef.current = next;
     setDragging(next);
-    event.dataTransfer.setData('application/x-chronos-event', eventIdentity(item));
+    event.dataTransfer.setData('application/x-chrony-event', eventIdentity(item));
     event.dataTransfer.effectAllowed = 'move';
   }
 

@@ -5,7 +5,7 @@ import { TablerIcon as Icon } from '../components/layout/TablerIcon';
 import '../styles/public-home.css';
 
 function Wordmark({ to }) {
-  return <Link className="landing-wordmark" to={to} aria-label="Chronos"><img className="landing-rabbit-logo" src="/chronos-logo.png" alt="" width="44" height="44"/><span>chronos<span>.</span></span></Link>;
+  return <Link className="landing-wordmark" to={to} aria-label="Chrony"><img className="landing-rabbit-logo" src="/chrony-logo.png" alt="" width="44" height="44"/><span>chrony<span>.</span></span></Link>;
 }
 
 function PlanningCards({ c }) {

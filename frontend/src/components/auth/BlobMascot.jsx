@@ -306,7 +306,7 @@ export function BlobMascot({ mood = 'idle', compact = false, caret = null, feedi
     };
   },[compact]);
 
-  return <div ref={stage} className="chronos-mascot rabbit-stage" data-pose={activity} data-yaw={pose.yaw.toFixed(3)} data-compact={compact?'true':undefined} aria-hidden="true">
+  return <div ref={stage} className="chrony-mascot rabbit-stage" data-pose={activity} data-yaw={pose.yaw.toFixed(3)} data-compact={compact?'true':undefined} aria-hidden="true">
     <RabbitArt pose={pose}/>
   </div>;
 }

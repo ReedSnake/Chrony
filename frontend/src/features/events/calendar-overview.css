@@ -51,12 +51,12 @@
   align-items: center;
   gap: 10px;
   font-size: 12px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   margin-bottom: 9px;
 }
 
 .overview-progress strong {
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
   font-weight: 550;
 }
 
@@ -76,7 +76,7 @@
   display: block;
   height: 100%;
   border-radius: 99px;
-  background: var(--chronos-ink);
+  background: var(--chrony-ink);
 }
 
 .overview-counts {
@@ -100,7 +100,7 @@
 
 .overview-counts span {
   font-size: 12px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .overview-grid {
@@ -153,7 +153,7 @@
 }
 
 :is(.chrono-calendar, .dashboard-overview) .overview-arrow:hover {
-  background: var(--chronos-background);
+  background: var(--chrony-background);
 }
 
 .overview-schedule {
@@ -178,7 +178,7 @@
 .overview-week small {
   font-size: 12px;
   text-transform: capitalize;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .overview-week strong {
@@ -188,7 +188,7 @@
 
 :is(.chrono-calendar, .dashboard-overview)
   .overview-week button[aria-pressed=true] {
-  background: var(--chronos-ink);
+  background: var(--chrony-ink);
   color: white;
 }
 
@@ -200,14 +200,14 @@
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: var(--chronos-accent);
+  background: var(--chrony-accent);
   position: absolute;
   bottom: 1px;
 }
 
 .overview-date {
   font-size: 12px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   text-transform: capitalize;
 }
 
@@ -257,14 +257,14 @@
   display: grid;
   text-align: left;
   gap: 5px;
-  background: var(--chronos-background);
+  background: var(--chrony-background);
   padding: 10px 11px;
   border-radius: 12px;
   overflow-wrap: anywhere;
 }
 
 .overview-slot button.meeting {
-  background: var(--chronos-ink);
+  background: var(--chrony-ink);
   color: white;
 }
 
@@ -283,13 +283,13 @@
   align-items: center;
   gap: 7px;
   padding: 10px 12px;
-  background: var(--chronos-accent);
+  background: var(--chrony-accent);
   border-radius: 11px;
   align-self: flex-start;
 }
 
 .overview-empty {
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   font-size: 12px;
   line-height: 1.5;
   padding: 12px 0;
@@ -319,7 +319,7 @@
 
 .overview-table-head {
   font-size: 12px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   position: sticky;
   top: 0;
   background: white;
@@ -340,7 +340,7 @@
 
 .overview-table small {
   font-size: 12px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .overview-table button:hover {
@@ -352,7 +352,7 @@
   font-size: 12px;
   padding: 5px 7px;
   border-radius: 99px;
-  background: var(--chronos-background);
+  background: var(--chrony-background);
   overflow-wrap: anywhere;
 }
 
@@ -361,12 +361,12 @@
 }
 
 .overview-status.done {
-  background: var(--chronos-ink);
+  background: var(--chrony-ink);
   color: white;
 }
 
 .overview-meetings {
-  background: var(--chronos-ink);
+  background: var(--chrony-ink);
   color: white;
 }
 
@@ -440,7 +440,7 @@
 .overview-bars button > span {
   height: 100%;
   width: clamp(8px, 2vw, 24px);
-  background: var(--chronos-background);
+  background: var(--chrony-background);
   border-radius: 99px;
   display: flex;
   align-items: flex-end;
@@ -449,23 +449,23 @@
 
 .overview-bars i {
   width: 100%;
-  background: var(--chronos-ink);
+  background: var(--chrony-ink);
   border-radius: 99px;
 }
 
 .overview-bars button[aria-pressed=true] i {
-  background: var(--chronos-accent);
+  background: var(--chrony-accent);
 }
 
 .overview-bars small {
   font-size: 12px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   text-transform: capitalize;
 }
 
 .overview-ring {
   background: conic-gradient(
-    var(--chronos-accent) var(--done),
+    var(--chrony-accent) var(--done),
     #e8eff6 0
   );
   border-radius: 50%;
@@ -494,7 +494,7 @@
 
 .overview-ring small {
   font-size: 12px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .overview-ring-labels {
@@ -515,11 +515,11 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--chronos-accent);
+  background: var(--chrony-accent);
 }
 
 .overview-ring-labels span + span i {
-  background: var(--chronos-background);
+  background: var(--chrony-background);
 }
 
 .workspace-main:has(.chrono-mode-overview) {
@@ -529,7 +529,7 @@
       #f5bc5a43,
       transparent 55%
     ),
-    var(--chronos-background);
+    var(--chrony-background);
 }
 
 .chrono-overview-sources .chrono-filter-pop {
@@ -547,7 +547,7 @@
   width: 100%;
   padding: 8px;
   background: white;
-  border: 1px solid var(--chronos-border);
+  border: 1px solid var(--chrony-border);
   border-radius: 8px;
   color: inherit;
 }
@@ -643,7 +643,7 @@
   min-width: 0;
   font: inherit;
   padding: 8px;
-  border: 1px solid var(--chronos-border);
+  border: 1px solid var(--chrony-border);
   border-radius: 8px;
   background: white;
 }
@@ -683,6 +683,6 @@
     max-height: 310px;
   }
 }
-.chrono-calendar .overview-slot button.meeting,.chrono-calendar .overview-slot>.calendar-event-wrap { background:color-mix(in srgb,var(--event-color,var(--chronos-accent)) var(--chronos-event-color-share),transparent); color:var(--chronos-ink); }
-.chrono-calendar .overview-slot .calendar-event-open { background:transparent; color:var(--chronos-ink); }
-.chrono-calendar .overview-slot :is(strong,small) { color:var(--chronos-ink); }
+.chrono-calendar .overview-slot button.meeting,.chrono-calendar .overview-slot>.calendar-event-wrap { background:color-mix(in srgb,var(--event-color,var(--chrony-accent)) var(--chrony-event-color-share),transparent); color:var(--chrony-ink); }
+.chrono-calendar .overview-slot .calendar-event-open { background:transparent; color:var(--chrony-ink); }
+.chrono-calendar .overview-slot :is(strong,small) { color:var(--chrony-ink); }

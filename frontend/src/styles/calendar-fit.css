@@ -484,7 +484,7 @@
   align-items: center;
   text-align: left;
   width: 100%;
-  border-bottom: 1px solid var(--chronos-border);
+  border-bottom: 1px solid var(--chrony-border);
   border-radius: 0;
 }
 
@@ -512,7 +512,7 @@
 
 .chrono-calendar .fitted-agenda-pages button {
   padding: 4px 8px;
-  background: var(--chronos-background);
+  background: var(--chrony-background);
 }
 
 @media (min-width:701px) and (max-height:760px) {

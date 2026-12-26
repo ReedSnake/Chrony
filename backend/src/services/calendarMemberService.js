@@ -52,7 +52,7 @@ async function createCalendarMember(actorUserId, calendarId, { email, role }) {
   if (role === 'admin') assertCanManageAdminRole(actorRole);
   const user = await User.findOne({ email, emailVerifiedAt: { $ne: null } }).select('name email');
   if (!user) {
-    throw new AppError('A verified Chronos account is required. Send an email invitation instead.', 404, 'CALENDAR_MEMBER_USER_NOT_FOUND');
+    throw new AppError('A verified Chrony account is required. Send an email invitation instead.', 404, 'CALENDAR_MEMBER_USER_NOT_FOUND');
   }
   if (String(calendar.ownerUserId) === String(user._id)) {
     throw new AppError('The calendar owner is already a member', 409, 'CALENDAR_MEMBER_IS_OWNER');

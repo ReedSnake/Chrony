@@ -49,11 +49,11 @@ const options = {
   definition: {
     openapi: '3.0.3',
     info: {
-      title: 'Chronos API',
+      title: 'Chrony API',
       version: '2.0.0-target',
       description: [
-        'Chronos calendar API for the browser frontend and restricted external integrations.',
-        'This is the target API contract defined by docs/chronos-api.md. All timestamps are UTC; clients apply display time zones.',
+        'Chrony calendar API for the browser frontend and restricted external integrations.',
+        'This is the target API contract defined by docs/chrony-api.md. All timestamps are UTC; clients apply display time zones.',
         'Every error has a stable errorCode. A localized message is optional and falls back to English when available.',
       ].join(' '),
     },
@@ -75,13 +75,13 @@ const options = {
         SessionCookie: {
           type: 'apiKey',
           in: 'cookie',
-          name: 'chronos_session',
+          name: 'chrony_session',
           description: 'Secure HttpOnly browser session cookie.',
         },
         ApiKey: {
           type: 'http',
           scheme: 'bearer',
-          bearerFormat: 'Chronos API key',
+          bearerFormat: 'Chrony API key',
           description: 'External-service key. Send only in Authorization: Bearer <api-key>.',
         },
         CalendarLink: {

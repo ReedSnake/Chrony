@@ -29,8 +29,8 @@ export function TaskCompletion({event,large=false}){
 export function useCalendarDrop() {
  const actions=useContext(ActionsContext);
  return (day, minuteFor=null)=>({
-  onDragOver:e=>{if(actions?.dragging && e.dataTransfer.types.includes('application/x-chronos-event') && (minuteFor||actions.dragging.mode==='move')){e.preventDefault();e.dataTransfer.dropEffect='move';}},
-  onDrop:e=>{if(!actions?.dragging||!e.dataTransfer.types.includes('application/x-chronos-event'))return;e.preventDefault();e.stopPropagation();actions.drop?.(day,minuteFor?minuteFor(e):null);}
+  onDragOver:e=>{if(actions?.dragging && e.dataTransfer.types.includes('application/x-chrony-event') && (minuteFor||actions.dragging.mode==='move')){e.preventDefault();e.dataTransfer.dropEffect='move';}},
+  onDrop:e=>{if(!actions?.dragging||!e.dataTransfer.types.includes('application/x-chrony-event'))return;e.preventDefault();e.stopPropagation();actions.drop?.(day,minuteFor?minuteFor(e):null);}
  });
 }
 
@@ -42,7 +42,7 @@ export function CalendarEventButton({event,placement='list',className='',style,c
  const draggable=editable&&canMoveEvent(event);
  const dragProps=editable?{onContextMenu:e=>{e.preventDefault();actions.context?.(event);},onKeyDown:e=>{if(e.key==='F10'&&e.shiftKey){e.preventDefault();actions.context?.(event);}},draggable,onDragStart:e=>{if(!draggable)return;actions.startDrag?.(event,'move',e);},onDragEnd:()=>actions.endDrag?.()}: {};
  const resize=draggable&&event.type==='arrangement'&&placement==='positioned'&&actions.resizeEnabled;
- const color=/^#[0-9a-f]{6}$/i.test(event.color||'')?event.color:'var(--chronos-accent)';
+ const color=/^#[0-9a-f]{6}$/i.test(event.color||'')?event.color:'var(--chrony-accent)';
  const eventStyle={'--event-color':color,...style};
  const content=<>{children}{resize&&<span className="ux-resize-handle" draggable title={t('ui.inline.features.events.calendarEventActions.drag-to-resize-4737bf')} aria-hidden="true" onClick={e=>e.stopPropagation()} onDragStart={e=>{e.stopPropagation();actions.startDrag?.(event,'resize',e);}} onDragEnd={()=>actions.endDrag?.()}/>}</>;
  if(event.type!=='task'||!actions?.canChange(event))return <EventPreviewButton event={event} zone={actions?.zone} className={className||undefined} style={eventStyle} {...props} {...dragProps}>{content}</EventPreviewButton>;

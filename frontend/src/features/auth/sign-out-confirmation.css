@@ -10,10 +10,10 @@
   align-items: start;
   gap: 9px;
   padding: 12px;
-  border: 1px solid var(--chronos-border, #30303018);
+  border: 1px solid var(--chrony-border, #30303018);
   border-radius: 12px;
-  background: var(--chronos-surface, #fff);
-  color: var(--chronos-ink, #303030);
+  background: var(--chrony-surface, #fff);
+  color: var(--chrony-ink, #303030);
   box-shadow: 0 6px 24px #30303019;
 }
 .account-sign-out-icon {
@@ -22,8 +22,8 @@
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: var(--chronos-background, #F1F5F9);
-  color: var(--chronos-ink);
+  background: var(--chrony-background, #F1F5F9);
+  color: var(--chrony-ink);
 }
 .account-sign-out-confirmation h3 {
   margin: 0;
@@ -36,12 +36,12 @@
   margin: 4px 0 0;
   font-size: 12px;
   line-height: 1.45;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   overflow-wrap: anywhere;
 }
 .account-sign-out-confirmation .account-sign-out-error {
   grid-column: 1 / -1;
-  color: var(--chronos-danger);
+  color: var(--chrony-danger);
 }
 .account-sign-out-actions {
   grid-column: 1 / -1;
@@ -58,16 +58,16 @@
   border: 0;
   border-radius: 7px;
   padding: 8px 12px;
-  background: var(--chronos-background, #F1F5F9);
-  color: var(--chronos-ink);
+  background: var(--chrony-background, #F1F5F9);
+  color: var(--chrony-ink);
   cursor: pointer;
 }
 .account-sign-out-actions .account-sign-out-confirm {
-  background: var(--chronos-accent, #F5BC5A);
-  color: var(--chronos-ink);
+  background: var(--chrony-accent, #F5BC5A);
+  color: var(--chrony-ink);
 }
 .account-sign-out-actions button:disabled { opacity: .55; cursor: default; }
-.account-sign-out-actions button:focus-visible { outline: 2px solid var(--chronos-ink); outline-offset: 2px; }
+.account-sign-out-actions button:focus-visible { outline: 2px solid var(--chrony-ink); outline-offset: 2px; }
 @media (max-width: 540px) {
   .account-sign-out-actions button { min-height: 44px; }
 }

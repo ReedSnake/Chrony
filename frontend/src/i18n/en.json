@@ -34,7 +34,7 @@
     "RESEND_VERIFICATION_SENT": "If this is an unverified account, check your email for a verification link.",
     "EMAIL_VERIFIED": "Email verified. You are signed in.",
     "SIGNED_IN": "Signed in successfully.",
-    "PAIRING_REQUEST_SENT": "If the address belongs to a verified Chronos user, an approval email has been sent."
+    "PAIRING_REQUEST_SENT": "If the address belongs to a verified Chrony user, an approval email has been sent."
   },
   "apiErrors": {
     "INVALID_ATTACHMENTS": "Up to 3 files, 5 MB total. Images, PDF, Office, TXT, CSV and ZIP are supported.",
@@ -165,7 +165,7 @@
     "signInBefore": "Please ",
     "signInAfter": " to access your workspace.",
     "loadError": "Unable to load your profile.",
-    "welcome": "Welcome to Chronos, {name}!",
+    "welcome": "Welcome to Chrony, {name}!",
     "description": "Your workspace is ready. Planner features will appear here as they are implemented.",
     "manageAccount": "Manage your account",
     "lookupLabel": "View another user's profile by ID",
@@ -436,8 +436,8 @@
     }
   },
   "calendarShare": {
-    "guestTitle": "Create your Chronos account",
-    "guestDescription": "You can browse this shared calendar without an account. Sign up to create your own calendars, manage tasks and use all Chronos features.",
+    "guestTitle": "Create your Chrony account",
+    "guestDescription": "You can browse this shared calendar without an account. Sign up to create your own calendars, manage tasks and use all Chrony features.",
     "guestRegister": "Create an account",
     "guestContinue": "Continue browsing",
     "invalid": "This calendar link is invalid, expired, or has been revoked.",
@@ -702,7 +702,7 @@
     "notificationText": {
       "welcomeBody": "Thank you for choosing us! Plan your time, create events and focus on what matters. Here’s to more productive days!",
       "system": {
-        "welcome": "Welcome to Chronos!"
+        "welcome": "Welcome to Chrony!"
       },
       "actions": {
         "created": {
@@ -735,7 +735,7 @@
           "reminder": "Reminder due",
           "recurringEvent": "Recurring event approaching"
         },
-        "unknown": "Chronos notification"
+        "unknown": "Chrony notification"
       }
     },
     "inline": {
@@ -1139,7 +1139,7 @@
     "tooLong": "This value is too long.",
     "invalid": "Check the value in this field."
   },
-  "chronosUx": {
+  "chronyUx": {
     "inboxEmptyHint": "New notifications will appear here.",
     "upcomingReminders": "Reminders for the next 7 days",
     "taskDescription": "Add a description…",
@@ -1158,7 +1158,7 @@
     "calendarDurationShort": "Event duration",
     "privateCalendarHint": "Share access after creation.",
     "registerTitle": "Create your account",
-    "registerSubtitle": "Make time for what matters with Chronos.",
+    "registerSubtitle": "Make time for what matters with Chrony.",
     "registerPasswordHint": "At least 10 characters.",
     "registerAlready": "Already have an account?"
   },

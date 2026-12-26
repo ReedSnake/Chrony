@@ -315,7 +315,7 @@
   gap: 12px;
   background: #fff;
   border: 1px solid #3030300a;
-  border-left: 3px solid color-mix(in srgb,var(--task-color) var(--chronos-event-color-share),transparent);
+  border-left: 3px solid color-mix(in srgb,var(--task-color) var(--chrony-event-color-share),transparent);
   border-radius: 8px;
   padding: 12px 11px 10px;
   box-shadow: 0 2px 5px #30303006;
@@ -362,7 +362,7 @@
   display: grid;
   place-items: center;
   border-radius: 9px;
-  background: color-mix(in srgb,var(--task-color) var(--chronos-event-color-share),transparent);
+  background: color-mix(in srgb,var(--task-color) var(--chrony-event-color-share),transparent);
   color: color-mix(in srgb,var(--task-color) 66%,#303030);
 }
 

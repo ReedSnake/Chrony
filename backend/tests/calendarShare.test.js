@@ -57,7 +57,7 @@ test('calendar share tokens use a non-secret lookup prefix and constant-time HMA
 test('share-link creation returns its raw token only in a fragment URL', async () => {
   let stored;
   const service = loadWithMocks('../src/services/calendarShareService.js', {
-    '../config/config': { mail: { frontendUrl: 'https://chronos.example.test/uk' } },
+    '../config/config': { mail: { frontendUrl: 'https://chrony.example.test/uk' } },
     '../models/CalendarShareLink': { create: async (data) => { stored = data; return { _id: 'link-id', ...data, status: 'active', createdAt: null, lastUsedAt: null, revokedAt: null }; } },
     '../utils/calendarShareLink': { createCalendarShareToken: () => ({
       prefix: 'cs_abcdefghijkl', tokenHash: 'ab'.repeat(32), rawToken: 'cs_abcdefghijkl.raw-token',
@@ -102,7 +102,7 @@ test('share-link middleware enforces the requested role and does not expose toke
 
 test('a public share link service never exposes membership-claim operations', () => {
   const service = loadWithMocks('../src/services/calendarShareService.js', {
-    '../config/config': { mail: { frontendUrl: 'https://chronos.example.test' } },
+    '../config/config': { mail: { frontendUrl: 'https://chrony.example.test' } },
     '../models/CalendarShareLink': {},
     '../utils/calendarShareLink': { createCalendarShareToken: () => ({}) },
     './calendarService': { getUserCalendarAccess: async () => ({}) },

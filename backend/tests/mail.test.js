@@ -29,7 +29,7 @@ test('event invitation emails render UTC regardless of calendar or recipient pre
       mail: {
         gmailUser: 'sender@example.test',
         gmailAppPassword: 'test-password',
-        frontendUrl: 'https://chronos.example.test',
+        frontendUrl: 'https://chrony.example.test',
       },
     },
   });
@@ -47,13 +47,13 @@ test('verification emails include the branded HTML, copyable link and plain text
   let message;
   const mail = loadWithMocks('../src/config/mail.js', {
     nodemailer: { createTransport: () => ({ sendMail: async (value) => { message = value; } }) },
-    './config': { mail: { gmailUser: 'sender@example.test', gmailAppPassword: 'test-password', frontendUrl: 'https://chronos.example.test' } },
+    './config': { mail: { gmailUser: 'sender@example.test', gmailAppPassword: 'test-password', frontendUrl: 'https://chrony.example.test' } },
   });
   const token = 'ab'.repeat(32);
-  const link = `https://chronos.example.test/verify-email#token=${token}`;
+  const link = `https://chrony.example.test/verify-email#token=${token}`;
   for (const [locale, subject, button, expiry] of [
-    ['en', 'Confirm your Chronos email', 'Confirm email', '30 minutes'],
-    ['uk', 'Підтвердьте email у Chronos', 'Підтвердити пошту', '30 хвилин'],
+    ['en', 'Confirm your Chrony email', 'Confirm email', '30 minutes'],
+    ['uk', 'Підтвердьте email у Chrony', 'Підтвердити пошту', '30 хвилин'],
   ]) {
     await mail.sendVerificationEmail('recipient@example.test', token, locale);
     assert.equal(message.from, 'sender@example.test');
@@ -73,7 +73,7 @@ test('verification emails include the branded HTML, copyable link and plain text
 function captureMail(mailConfig = {
   gmailUser: 'sender@example.test',
   gmailAppPassword: 'test-password',
-  frontendUrl: 'https://chronos.example.test',
+  frontendUrl: 'https://chrony.example.test',
 }) {
   const messages = [];
   let transportOptions;
@@ -95,7 +95,7 @@ test('Gmail is preferred when both providers are configured and uses STARTTLS', 
     gmailAppPassword: 'gmail-app-password',
     brevoApiKey: 'brevo-api-key',
     fromEmail: 'notifications@example.test',
-    frontendUrl: 'https://chronos.example.test',
+    frontendUrl: 'https://chrony.example.test',
   });
   await fixture.mail.sendVerificationEmail('recipient@example.test', 'verification-token');
   assert.equal(fixture.transportOptions.host, 'smtp.gmail.com');
@@ -105,7 +105,7 @@ test('Gmail is preferred when both providers are configured and uses STARTTLS', 
   assert.deepEqual(fixture.transportOptions.auth, { user: 'gmail-login@example.test', pass: 'gmail-app-password' });
   assert.equal(fixture.messages[0].from, 'notifications@example.test');
   assert.equal(fixture.messages[0].to, 'recipient@example.test');
-  assert.equal(fixture.messages[0].subject, 'Confirm your Chronos email');
+  assert.equal(fixture.messages[0].subject, 'Confirm your Chrony email');
   assert.ok(fixture.messages[0].text.includes('/verify-email#token=verification-token'));
 });
 
@@ -114,7 +114,7 @@ test('Brevo is selected when Gmail is incomplete and a sender address is configu
     gmailUser: 'incomplete-gmail@example.test',
     brevoApiKey: 'brevo-api-key',
     fromEmail: 'notifications@example.test',
-    frontendUrl: 'https://chronos.example.test',
+    frontendUrl: 'https://chrony.example.test',
   });
   let request;
   const originalFetch = global.fetch;
@@ -136,7 +136,7 @@ test('Brevo is selected when Gmail is incomplete and a sender address is configu
   const payload = JSON.parse(request[1].body);
   assert.deepEqual(payload.sender, { email: 'notifications@example.test' });
   assert.deepEqual(payload.to, [{ email: 'recipient@example.test' }]);
-  assert.equal(payload.subject, 'Invitation to Team in Chronos');
+  assert.equal(payload.subject, 'Invitation to Team in Chrony');
   assert.match(payload.htmlContent, /calendar-invite#token=calendar-token/);
   assert.match(payload.textContent, /calendar-invite#token=calendar-token/);
   assert.equal(request[1].signal.aborted, false);
@@ -144,15 +144,15 @@ test('Brevo is selected when Gmail is incomplete and a sender address is configu
 
 test('email configuration errors when neither provider is fully configured', () => {
   for (const mailConfig of [
-    { frontendUrl: 'https://chronos.example.test' },
+    { frontendUrl: 'https://chrony.example.test' },
     {
       gmailUser: 'gmail-login@example.test',
       fromEmail: 'notifications@example.test',
-      frontendUrl: 'https://chronos.example.test',
+      frontendUrl: 'https://chrony.example.test',
     },
     {
       brevoApiKey: 'brevo-api-key',
-      frontendUrl: 'https://chronos.example.test',
+      frontendUrl: 'https://chrony.example.test',
     },
     {
       gmailUser: 'gmail-login@example.test',
@@ -180,7 +180,7 @@ test('a Gmail delivery failure is surfaced without retrying through Brevo', asyn
         gmailAppPassword: 'gmail-app-password',
         brevoApiKey: 'brevo-api-key',
         fromEmail: 'notifications@example.test',
-        frontendUrl: 'https://chronos.example.test',
+        frontendUrl: 'https://chrony.example.test',
       },
     },
   });
@@ -195,7 +195,7 @@ test('Brevo API delivery errors are surfaced without exposing the response body'
   const fixture = captureMail({
     brevoApiKey: 'brevo-api-key',
     fromEmail: 'notifications@example.test',
-    frontendUrl: 'https://chronos.example.test',
+    frontendUrl: 'https://chrony.example.test',
   });
   const originalFetch = global.fetch;
   global.fetch = async () => ({ ok: false, status: 401, text: async () => 'sensitive response' });
@@ -213,14 +213,14 @@ function assertExternalLogo(message) {
   assert.equal(message.attachments, undefined);
   assert.doesNotMatch(message.html, /cid:|data:image/);
   const sources = [...message.html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(sources, ['https://chronos.example.test/chronos-logo.png']);
+  assert.deepEqual(sources, ['https://chrony.example.test/chrony-logo.png']);
   const logoUrl = new URL(sources[0]);
   assert.equal(logoUrl.search, '');
   assert.equal(logoUrl.hash, '');
 }
 
 function assertBranded(message, locale, route, token, button, expiry) {
-  const link = `https://chronos.example.test${route}#token=${encodeURIComponent(token)}`;
+  const link = `https://chrony.example.test${route}#token=${encodeURIComponent(token)}`;
   assert.equal(message.to, 'recipient@example.test');
   assert.ok(message.text.includes(link));
   assert.ok(message.text.includes(expiry));
@@ -310,6 +310,6 @@ test('HTTP development emails keep the text brand and confirmation link without 
   await mail.sendVerificationEmail('recipient@example.test', 'test-token', 'en');
   assert.equal(message.attachments, undefined);
   assert.doesNotMatch(message.html, /<img\b|cid:|data:image/);
-  assert.match(message.html, />Chronos<\/span>/);
+  assert.match(message.html, />Chrony<\/span>/);
   assert.ok(message.html.includes('http://localhost:5173/verify-email#token=test-token'));
 });

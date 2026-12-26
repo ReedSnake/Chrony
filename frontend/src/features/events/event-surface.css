@@ -7,7 +7,7 @@
   margin: auto;
   border-radius: 22px;
   background: white;
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
   box-shadow: 0 20px 65px #30303026;
 }
 
@@ -30,7 +30,7 @@
   align-items: flex-start;
   gap: 16px;
   padding: 24px;
-  background: linear-gradient(120deg,var(--chronos-background),#f5bc5a24);
+  background: linear-gradient(120deg,var(--chrony-background),#f5bc5a24);
   border-radius: 16px 16px 0 0;
 }
 
@@ -61,7 +61,7 @@
 .event-surface-title p {
   margin: 5px 0 0;
   font-size: 12px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   overflow-wrap: anywhere;
 }
 
@@ -81,7 +81,7 @@
 .event-surface-tabs {
   display: flex;
   gap: 18px;
-  border-bottom: 1px solid var(--chronos-border);
+  border-bottom: 1px solid var(--chrony-border);
   padding: 0 24px;
   background: #fff;
 }
@@ -90,7 +90,7 @@
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   padding: 13px 0 !important;
   font-size: 13px !important;
   cursor: pointer;
@@ -98,8 +98,8 @@
 }
 
 .event-surface-tabs button[aria-pressed=true] {
-  color: var(--chronos-ink);
-  border-bottom-color: var(--chronos-accent) !important;
+  color: var(--chrony-ink);
+  border-bottom-color: var(--chrony-accent) !important;
   font-weight: 600;
 }
 
@@ -116,14 +116,14 @@
 .event-surface-body label {
   display: grid;
   gap: 7px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   font-size: 13px;
 }
 
 .event-surface-body input:not([type=checkbox]),.event-surface-body select,.event-surface-body textarea {
   background: white !important;
-  border: 1px solid var(--chronos-border-strong) !important;
-  color: var(--chronos-ink);
+  border: 1px solid var(--chrony-border-strong) !important;
+  color: var(--chrony-ink);
   padding: 10px 12px !important;
   border-radius: 9px !important;
   font: inherit;
@@ -145,7 +145,7 @@
 }
 
 .event-advanced {
-  border-top: 1px solid var(--chronos-border);
+  border-top: 1px solid var(--chrony-border);
   padding-top: 12px;
   font-size: 13px;
 }
@@ -161,21 +161,21 @@
 
 .event-surface-footer {
   padding: 16px 24px;
-  border-top: 1px solid var(--chronos-border);
+  border-top: 1px solid var(--chrony-border);
   justify-content: flex-end;
 }
 
 .event-surface-footer button {
   padding: 10px 16px !important;
-  border: 1px solid var(--chronos-border) !important;
+  border: 1px solid var(--chrony-border) !important;
   border-radius: 9px !important;
-  color: var(--chronos-ink);
-  background: var(--chronos-background);
+  color: var(--chrony-ink);
+  background: var(--chrony-background);
   cursor: pointer;
 }
 
 .event-surface-footer button[type=submit],.event-details .event-surface-footer button:first-child {
-  background: var(--chronos-accent);
+  background: var(--chrony-accent);
 }
 
 .event-participants {
@@ -195,7 +195,7 @@
 .event-participant-avatar {
   width: 32px;
   height: 32px;
-  background: var(--chronos-background);
+  background: var(--chrony-background);
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -211,7 +211,7 @@
 
 .event-participant-text small {
   display: block;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   margin-top: 3px;
 }
 
@@ -219,7 +219,7 @@
   display: flex;
   gap: 8px;
   padding: 12px;
-  border: 1px solid var(--chronos-border);
+  border: 1px solid var(--chrony-border);
   border-radius: 10px;
 }
 
@@ -228,14 +228,14 @@
   align-items: center;
   flex: 1;
   gap: 5px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   font-size: 12px;
 }
 
 .event-stage-track span+span:before {
   content: '';
   height: 1px;
-  background: var(--chronos-border);
+  background: var(--chrony-border);
   flex: 1;
   min-width: 5px;
 }
@@ -246,17 +246,17 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: var(--chronos-background);
+  background: var(--chrony-background);
   font-style: normal;
   flex: none;
 }
 
 .event-stage-track .reached {
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
 }
 
 .event-stage-track .reached i {
-  background: var(--chronos-accent);
+  background: var(--chrony-accent);
 }
 
 .event-notes {
@@ -284,8 +284,8 @@
 
 .event-dialog-error {
   padding: 12px 24px;
-  color: var(--chronos-danger);
-  background: var(--chronos-danger-soft);
+  color: var(--chrony-danger);
+  background: var(--chrony-danger-soft);
   margin: 0;
 }
 
@@ -303,7 +303,7 @@
 }
 
 .event-dialog:has(.event-editor-refined)::backdrop,.dash-modal:has(.event-editor-refined)::backdrop {
-  background: var(--chronos-dialog-backdrop);
+  background: var(--chrony-dialog-backdrop);
   backdrop-filter: blur(4px);
 }
 
@@ -314,7 +314,7 @@
   background: #fff;
   border: 0;
   border-radius: 0;
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
 }
 
 .event-editor-refined .event-surface-header {
@@ -332,7 +332,7 @@
 .event-editor-refined .event-surface-symbol {
   width: 48px;
   height: 48px;
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
   background: #ffffff70;
   border: 1px solid #30303013;
   border-radius: 12px;
@@ -367,7 +367,7 @@
 .event-editor-refined .event-surface-tabs button[aria-pressed=true] {
   background: #fff !important;
   border-color: #30303012 !important;
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
 }
 
 .event-editor-refined .event-surface-body {
@@ -376,7 +376,7 @@
 }
 
 .event-editor-refined .event-surface-body label,.event-field-label {
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   font-size: 12px;
   font-weight: 500;
 }
@@ -386,7 +386,7 @@
   border-radius: 9px !important;
   min-height: 42px;
   background: #fff !important;
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
   padding: 11px 13px !important;
   font-size: 14px !important;
 }
@@ -394,7 +394,7 @@
 .event-editor-refined .event-surface-body input:focus,.event-editor-refined .event-surface-body textarea:focus,.event-editor-refined .event-surface-body select:focus {
   outline: 2px solid #f5bc5a90;
   outline-offset: 0;
-  border-color: var(--chronos-accent) !important;
+  border-color: var(--chrony-accent) !important;
 }
 
 .event-editor-refined .event-title-input {
@@ -420,7 +420,7 @@
   border-radius: 9px;
   padding: 0 12px;
   min-width: 0;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .event-icon-field>svg {
@@ -455,7 +455,7 @@
 .event-attendee-input>svg {
   flex: none;
   margin-top: 12px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .event-editor-refined .event-attendee-input textarea {
@@ -480,7 +480,7 @@
   gap: 6px;
   max-width: 100%;
   font-size: 12px;
-  background: var(--chronos-background);
+  background: var(--chrony-background);
   border-radius: 99px;
   padding: 3px 7px 3px 3px;
 }
@@ -513,7 +513,7 @@
 }
 
 .event-editor-refined .field-note {
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   font-size: 12px;
   line-height: 1.5;
   margin: -9px 0 0;
@@ -525,7 +525,7 @@
 }
 
 .event-editor-refined .event-advanced summary {
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
   font-size: 13px;
   cursor: pointer;
 }
@@ -553,7 +553,7 @@
   width: 16px;
   height: 16px;
   padding: 0;
-  accent-color: var(--chronos-ink);
+  accent-color: var(--chrony-ink);
 }
 
 .event-editor-refined .event-surface-footer {
@@ -578,8 +578,8 @@
 }
 
 .event-editor-refined .event-surface-footer button[type=submit] {
-  background: var(--chronos-accent) !important;
-  border-color: var(--chronos-accent) !important;
+  background: var(--chrony-accent) !important;
+  border-color: var(--chrony-accent) !important;
 }
 
 @media (max-width: 480px) {
@@ -596,8 +596,8 @@
 
 .event-dialog:has(.event-editor-refined),.dash-modal:has(.event-editor-refined),.event-dialog:has(.event-details),.dash-modal:has(.event-details) {
   width: min(490px,calc(100% - 28px));
-  border-radius: var(--chronos-dialog-radius);
-  box-shadow: var(--chronos-dialog-shadow);
+  border-radius: var(--chrony-dialog-radius);
+  box-shadow: var(--chrony-dialog-shadow);
 }
 
 .event-editor-refined .event-surface-header,.tb-dialog .event-editor-refined .event-surface-header,.event-details .event-surface-header {
@@ -955,13 +955,13 @@
 .dash-modal .dash-modal-top {
   padding: 14px 22px 10px;
   margin: 0;
-  border-bottom: 1px solid var(--chronos-border);
+  border-bottom: 1px solid var(--chrony-border);
   align-items: flex-end;
 }
 
 .dash-modal .dash-modal-top select {
   width: 100%;
-  background: var(--chronos-surface);
+  background: var(--chrony-surface);
   min-height: 34px;
 }
 
@@ -987,10 +987,10 @@
   min-width: 0;
   width: auto;
   padding: 7px;
-  border: 1px solid var(--chronos-border);
+  border: 1px solid var(--chrony-border);
   border-radius: 7px;
   background: white;
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
 }
 
 .event-editor-refined .event-calendar-inline {
@@ -1000,14 +1000,14 @@
   flex-wrap: wrap;
   padding-inline: 4px;
   font-size: 12px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .event-calendar-inline select {
   max-width: 100%;
   font: inherit;
-  color: var(--chronos-ink);
-  background: var(--chronos-background);
+  color: var(--chrony-ink);
+  background: var(--chrony-background);
   border: 0;
   border-radius: 8px;
   padding: 5px 9px;
@@ -1035,7 +1035,7 @@
 
 .event-editor-refined .event-task-notes textarea {
   width: 100%;
-  background: var(--chronos-background) !important;
+  background: var(--chrony-background) !important;
 }
 
 .event-editor-refined:is(.event-task-editor,.event-composer) .event-identity {
@@ -1078,7 +1078,7 @@
 }
 
 .event-editor-refined:is(.event-task-editor,.event-composer) .event-close:hover {
-  background: var(--chronos-background) !important;
+  background: var(--chrony-background) !important;
 }
 
 .task-composer-intro {
@@ -1093,7 +1093,7 @@
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
   border-radius: 7px !important;
   font-family: inherit;
 }
@@ -1157,7 +1157,7 @@
   align-items: center;
   gap: 7px;
   font-size: 12px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   font-weight: 500;
   white-space: nowrap;
 }
@@ -1183,7 +1183,7 @@
   padding: 7px 8px !important;
   min-height: 32px;
   box-shadow: none !important;
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
 }
 
 .task-deadline-fields {
@@ -1200,7 +1200,7 @@
   padding: 5px 2px !important;
 }
 
-.event-editor-refined:is(.event-task-editor,.event-composer) .task-deadline-fields .chronos-date-field {
+.event-editor-refined:is(.event-task-editor,.event-composer) .task-deadline-fields .chrony-date-field {
   padding-inline: 5px !important;
 }
 
@@ -1243,7 +1243,7 @@
   margin: 0;
   font-size: 12px;
   list-style: none;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 :is(.event-task-editor,.event-composer) .event-advanced summary::-webkit-details-marker {
@@ -1275,8 +1275,8 @@
 }
 
 .event-editor-refined .event-editor-error {
-  background: var(--chronos-danger-soft);
-  color: var(--chronos-danger);
+  background: var(--chrony-danger-soft);
+  color: var(--chrony-danger);
   padding: 8px 10px;
   margin: 0 18px 8px;
   border-radius: 8px;
@@ -1309,7 +1309,7 @@
   border: 0 !important;
   border-radius: 7px !important;
   background: #F1F5F9 !important;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   font: inherit;
   font-size: 12px !important;
   padding: 7px 10px !important;
@@ -1388,13 +1388,13 @@
 }
 
 .event-editor-refined.structured-composer .task-composer-title[aria-invalid="true"] {
-  outline: 1px solid var(--chronos-danger) !important;
+  outline: 1px solid var(--chrony-danger) !important;
   outline-offset: 0;
 }
 
 .event-editor-refined .event-title-error {
   margin: 3px 2px 2px;
-  color: var(--chronos-danger);
+  color: var(--chrony-danger);
   font-size: 12px;
   line-height: 1.4;
 }
@@ -1495,7 +1495,7 @@
 
 .structured-composer .task-time-chip .event-clock12>span {
   font-size: 12px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .structured-composer .task-calendar-value,.structured-composer .task-status-value {

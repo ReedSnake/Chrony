@@ -53,11 +53,11 @@ export function TasksPage() {
   const boardRef=useRef(null);
   const lastQuery=useRef('');
   const scrollRestored=useRef(false);
-  useEffect(()=>{if(loading||!user?.id||scrollRestored.current||!boardRef.current)return;scrollRestored.current=true;try{const saved=JSON.parse(sessionStorage.getItem('chronos:task-scroll:'+user.id)||'{}');boardRef.current.scrollLeft=saved.left||0;boardRef.current.querySelectorAll('.tb-column-body').forEach((el,i)=>{el.scrollTop=saved.columns?.[i]||0;});}catch{}},[loading,user?.id]);
-  function rememberScroll(){if(!user?.id||!boardRef.current||loading)return;try{sessionStorage.setItem('chronos:task-scroll:'+user.id,JSON.stringify({left:boardRef.current.scrollLeft,columns:Array.from(boardRef.current.querySelectorAll('.tb-column-body'),el=>el.scrollTop)}));}catch{}}
+  useEffect(()=>{if(loading||!user?.id||scrollRestored.current||!boardRef.current)return;scrollRestored.current=true;try{const saved=JSON.parse(sessionStorage.getItem('chrony:task-scroll:'+user.id)||'{}');boardRef.current.scrollLeft=saved.left||0;boardRef.current.querySelectorAll('.tb-column-body').forEach((el,i)=>{el.scrollTop=saved.columns?.[i]||0;});}catch{}},[loading,user?.id]);
+  function rememberScroll(){if(!user?.id||!boardRef.current||loading)return;try{sessionStorage.setItem('chrony:task-scroll:'+user.id,JSON.stringify({left:boardRef.current.scrollLeft,columns:Array.from(boardRef.current.querySelectorAll('.tb-column-body'),el=>el.scrollTop)}));}catch{}}
   useEffect(()=>{
     if(!menu)return;
-    function outside(e){if(!toolbarRef.current?.contains(e.target)&&!e.target.closest?.('.chronos-date-popup'))setMenu(null);}
+    function outside(e){if(!toolbarRef.current?.contains(e.target)&&!e.target.closest?.('.chrony-date-popup'))setMenu(null);}
     function escape(e){if(e.key==='Escape'&&!e.defaultPrevented){toolbarRef.current?.querySelector('[aria-expanded="true"]')?.focus();setMenu(null);}}
     document.addEventListener('pointerdown',outside);document.addEventListener('keydown',escape);
     return()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',escape);};

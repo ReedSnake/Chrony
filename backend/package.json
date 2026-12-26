@@ -1,8 +1,8 @@
 {
-  "name": "chronos-backend",
+  "name": "chrony-backend",
   "version": "1.0.0",
   "private": true,
-  "description": "Chronos API server",
+  "description": "Chrony API server",
   "main": "src/server.js",
   "scripts": {
     "test": "node --test"

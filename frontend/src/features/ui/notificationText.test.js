@@ -48,7 +48,7 @@ test('every supported action kind and target type has a localized title', () => 
         assert.equal(result.title, messages[locale].ui.notificationText.actions[kind][targetType]);
       }
     }
-    assert.ok(messages[locale].chronosUx.notificationTargetUnavailable);
+    assert.ok(messages[locale].chronyUx.notificationTargetUnavailable);
   }
 });
 

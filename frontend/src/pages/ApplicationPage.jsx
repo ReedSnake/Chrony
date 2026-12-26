@@ -70,8 +70,8 @@ export function ApplicationPage() {
     const element=Array.from(mainRef.current.children).find(node=>!node.matches('.workspace-topbar,.workspace-mobile-actions,.workspace-sign-out-error'));
     if(!element||typeof element.animate!=='function')return;
     const rootStyle = getComputedStyle(document.documentElement);
-    const duration = parseFloat(rootStyle.getPropertyValue('--chronos-motion-page')) || 320;
-    const easing = rootStyle.getPropertyValue('--chronos-motion-ease').trim() || 'ease-out';
+    const duration = parseFloat(rootStyle.getPropertyValue('--chrony-motion-page')) || 320;
+    const easing = rootStyle.getPropertyValue('--chrony-motion-ease').trim() || 'ease-out';
     const animation = element.animate([{ opacity: .65 }, { opacity: 1 }], { duration, easing });
     return()=>animation.cancel();
   },[pathname,inWorkspace]);
@@ -99,7 +99,7 @@ export function ApplicationPage() {
       if(!n.read)await notifications.markRead(n.id);
       const target=await resolveNotificationTarget(applicationContainer.calendarService,n,getUserTimeZone(user));
       if(target){setActivity(false);navigate(localizedPath(target.path)+(target.query?'?'+target.query:''));return;}
-      if(n.targetType)setNotificationTargetMessage(t('chronosUx.notificationTargetUnavailable'));
+      if(n.targetType)setNotificationTargetMessage(t('chronyUx.notificationTargetUnavailable'));
       setActivity(true);
     }catch{
       setNotificationTargetMessage(t('ui.inline.features.ui.activityCenter.could-not-update-notifications-d5b613'));
@@ -163,7 +163,7 @@ export function ApplicationPage() {
     const avatar = applicationContainer.userService.imageUrl(user?.avatarUrl);
     return <main className={"workspace"+(collapsed?" ux-sidebar-collapsed":"")}>
       <aside className="workspace-sidebar" onClickCapture={async e=>{const link=e.target.closest('a');if(!link)return;if(accountExitState.busy){e.preventDefault();e.stopPropagation();return;}if(!hasUnsavedChanges())return;const url=new URL(link.href);if(url.origin!==window.location.origin)return;e.preventDefault();e.stopPropagation();if(await confirmAction(t('workspace.discard')))navigate(url.pathname+url.search+url.hash);}}>
-        <Link className="workspace-logo" to={localizedPath('/')}><span className="workspace-logo-icon chronos-logo-mark"><img src="/chronos-logo.png" alt="" width="44" height="44"/></span><span>chronos<span>.</span></span></Link>
+        <Link className="workspace-logo" to={localizedPath('/')}><span className="workspace-logo-icon chrony-logo-mark"><img src="/chrony-logo.png" alt="" width="44" height="44"/></span><span>chrony<span>.</span></span></Link>
         <div className="workspace-collapse-row"><button className="workspace-collapse" type="button" onClick={()=>setCollapsed(v=>!v)} aria-pressed={collapsed} title={t(collapsed?'workspace.expand':'workspace.collapse')} aria-label={t(collapsed?'workspace.expand':'workspace.collapse')}><TablerIcon name={collapsed?'chevron-right':'chevron-left'} size={18}/></button></div>
         <nav className="workspace-nav" aria-label={t('navigation.label')}>
           {items.map(([path, icon, label]) => signedIn
@@ -196,7 +196,7 @@ export function ApplicationPage() {
     <main className={isPublicHome ? "page public-home" : isAuthScreen ? "page auth-screen" : isSupportScreen ? (isSharedScreen ? "page support-screen shared-screen" : "page support-screen") : "page"}>
       <section className="application-shell">
         {!isPublicHome && <header className="application-header">
-          <Link className="brand" to={localizedPath('/')}><span className="brand-mark chronos-logo-mark"><img src="/chronos-logo.png" alt="" width="38" height="38"/></span><span>chronos.</span></Link>
+          <Link className="brand" to={localizedPath('/')}><span className="brand-mark chrony-logo-mark"><img src="/chrony-logo.png" alt="" width="38" height="38"/></span><span>chrony.</span></Link>
           {!isAuthScreen && !isSupportScreen && <nav aria-label={t('navigation.label')} className="navigation">
             <NavLink className={getNavigationClass} to={localizedPath('/')} end>{t('navigation.home')}</NavLink>
             {signedIn && <NavLink className={getNavigationClass} to={localizedPath('/calendars')}>{t('navigation.calendars')}</NavLink>}

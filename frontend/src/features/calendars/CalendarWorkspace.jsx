@@ -77,7 +77,7 @@ export function CalendarWorkspace({ calendarId: suppliedCalendarId, calendarServ
     let saved = '';
     try {
       if (!publicView && user?.id)
-        saved = localStorage.getItem('chronos:planner-day:' + user.id) || '';
+        saved = localStorage.getItem('chrony:planner-day:' + user.id) || '';
     }
     catch { }
     return isCalendarDay(requested) ? requested : isCalendarDay(saved) ? saved : eventDayKey({ startsAt: new Date() }, getUserTimeZone(user));
@@ -315,7 +315,7 @@ export function CalendarWorkspace({ calendarId: suppliedCalendarId, calendarServ
   function setPlannerDate(key, view = eventView) {
     if (!publicView && user?.id && isCalendarDay(key)) {
       try {
-        localStorage.setItem('chronos:planner-day:' + user.id, key);
+        localStorage.setItem('chrony:planner-day:' + user.id, key);
       }
       catch { }
     }
@@ -598,7 +598,7 @@ export function CalendarWorkspace({ calendarId: suppliedCalendarId, calendarServ
                     disabled={item.id === calendarId}
                     onChange={() => setAdditionalCalendars(old => old.includes(item.id) ? old.filter(id => id !== item.id) : [...old, item.id])}
                   />
-                  <i style={{ background: item.color || 'var(--chronos-accent)' }} />
+                  <i style={{ background: item.color || 'var(--chrony-accent)' }} />
                   <button
                     type="button"
                     aria-pressed={item.id === calendarId}
@@ -677,7 +677,7 @@ export function CalendarWorkspace({ calendarId: suppliedCalendarId, calendarServ
                             disabled={item.id === calendarId}
                             onChange={() => setAdditionalCalendars(old => old.includes(item.id) ? old.filter(id => id !== item.id) : [...old, item.id])}
                           />
-                          <i style={{ background: item.color || 'var(--chronos-accent)' }} />
+                          <i style={{ background: item.color || 'var(--chrony-accent)' }} />
                           <span>{item.name}</span>
                         </div>)}
                         <Link to={localizedPath('/calendars')}>{t('calendarView.manageCalendars')}</Link>

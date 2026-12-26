@@ -396,8 +396,8 @@
 
 .event-dialog:has(.ig-dialog) {
   width: min(460px, calc(100% - 28px));
-  border-radius: var(--chronos-dialog-radius);
-  box-shadow: var(--chronos-dialog-shadow);
+  border-radius: var(--chrony-dialog-radius);
+  box-shadow: var(--chrony-dialog-shadow);
 }
 
 .ig-dialog {

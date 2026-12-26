@@ -14,14 +14,14 @@ test('API client forwards active UI language even for API-key pairing requests',
     });
   };
   try {
-    const client = new HttpClient({ baseUrl: 'https://chronos.example/api', timeoutMs: 1000 });
+    const client = new HttpClient({ baseUrl: 'https://chrony.example/api', timeoutMs: 1000 });
     await client.post('/integrations/me/pairing-requests', { email: 'recipient@example.test' }, {
       headers: { Authorization: 'Bearer api-test' },
     });
     assert.equal(calls[0].headers['Accept-Language'], 'uk');
     assert.equal(calls[0].headers.Authorization, 'Bearer api-test');
     assert.equal(calls[0].credentials, 'include');
-    assert.equal(calls[0].url, 'https://chronos.example/api/integrations/me/pairing-requests');
+    assert.equal(calls[0].url, 'https://chrony.example/api/integrations/me/pairing-requests');
   } finally {
     globalThis.fetch = originalFetch;
     globalThis.document = originalDocument;
@@ -36,7 +36,7 @@ test('API client localizes errors by returning a code, not an untrusted server m
     status: 403, headers: { 'Content-Type': 'application/json' },
   });
   try {
-    const client = new HttpClient({ baseUrl: 'https://chronos.example/api', timeoutMs: 1000 });
+    const client = new HttpClient({ baseUrl: 'https://chrony.example/api', timeoutMs: 1000 });
     await assert.rejects(() => client.get('/calendar-share'), (error) =>
       error instanceof HttpError && error.code === 'NO_ACCESS' && error.statusCode === 403);
   } finally {

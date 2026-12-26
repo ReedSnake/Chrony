@@ -6,20 +6,20 @@ export function confirmAction(message, {danger=false}={}) {
   return new Promise(resolve=>{
     const uk=document.documentElement.lang==='uk';
     const dialog=document.createElement('dialog');
-    dialog.className='chronos-confirm';
-    dialog.setAttribute('aria-labelledby','chronos-confirm-title');
+    dialog.className='chrony-confirm';
+    dialog.setAttribute('aria-labelledby','chrony-confirm-title');
     const title=document.createElement('h2');
-    title.id='chronos-confirm-title';
+    title.id='chrony-confirm-title';
     title.textContent=uk?'Підтвердіть дію':'Confirm action';
     const text=document.createElement('p');
     text.textContent=message;
     const actions=document.createElement('div');
-    actions.className='chronos-confirm-actions';
+    actions.className='chrony-confirm-actions';
     const cancel=document.createElement('button');
     cancel.type='button'; cancel.textContent=uk?'Скасувати':'Cancel';
     const ok=document.createElement('button');
     ok.type='button'; ok.textContent=danger?(uk?'Видалити':'Delete'):(uk?'Підтвердити':'Confirm');
-    ok.className=danger?'chronos-confirm-danger':'chronos-confirm-primary';
+    ok.className=danger?'chrony-confirm-danger':'chrony-confirm-primary';
     actions.append(cancel,ok);dialog.append(title,text,actions);
     const previous=document.activeElement;
     let finished=false;

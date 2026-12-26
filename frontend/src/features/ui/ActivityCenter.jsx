@@ -65,7 +65,7 @@ export function ActivityCenter({user,onClose,notifications,initialTargetMessage=
     try{
       const target=await resolveNotificationTarget(applicationContainer.calendarService,n,zone);
       if(target)go(localizedPath(target.path)+(target.query?'?'+target.query:''));
-      else if(n.targetType)setTargetMessage(t('chronosUx.notificationTargetUnavailable'));
+      else if(n.targetType)setTargetMessage(t('chronyUx.notificationTargetUnavailable'));
     }catch{
       setTargetMessage(l('could-not-update-notifications-d5b613'));
     }
@@ -78,7 +78,7 @@ export function ActivityCenter({user,onClose,notifications,initialTargetMessage=
   const l=key=>t('ui.inline.features.ui.activityCenter.'+key);
   const hasInbox=notifications.notifications.length>0;
   const inboxFailed=notifications.error&&!hasInbox;
-  const errorMessage=notifications.errorStatus===404?t('chronosUx.notificationsUnavailable'):l('could-not-update-notifications-d5b613');
+  const errorMessage=notifications.errorStatus===404?t('chronyUx.notificationsUnavailable'):l('could-not-update-notifications-d5b613');
   return <section ref={panel} className="activity-inbox" role="dialog" aria-label={l('notifications-209a92')}>
     <header className="activity-header">
       <h2>{l('notifications-209a92')}{notifications.unreadCount>0&&<span className="activity-unread-count">{notifications.unreadCount}</span>}</h2>
@@ -97,7 +97,7 @@ export function ActivityCenter({user,onClose,notifications,initialTargetMessage=
         <>
           {notifications.error&&<p className="activity-inline-error" role="alert">{errorMessage}</p>}
           {targetMessage&&<p className="activity-inline-error" role="alert">{targetMessage}</p>}
-          {!groups.length?<div className="activity-empty" role="status"><Icon name="bell" size={28}/><strong>{emptyLabel}</strong>{filter==='all'&&<small>{t('chronosUx.inboxEmptyHint')}</small>}</div>:
+          {!groups.length?<div className="activity-empty" role="status"><Icon name="bell" size={28}/><strong>{emptyLabel}</strong>{filter==='all'&&<small>{t('chronyUx.inboxEmptyHint')}</small>}</div>:
           groups.map(group=><section key={group.key} className="activity-group" aria-label={groupLabels[group.key]}>
             <h3>{groupLabels[group.key]}</h3>
             {group.items.map(n=>{
@@ -115,7 +115,7 @@ export function ActivityCenter({user,onClose,notifications,initialTargetMessage=
       {requests.length>0&&<section className="activity-group activity-secondary"><h3>{l('integration-requests-29891c')}</h3>
         {requests.map(r=><button type="button" className="activity-row" key={r.id} onClick={()=>go(localizedPath('/integrations'))}><span className="activity-row-icon"><Icon name="plug" size={18}/></span><span className="activity-row-copy"><strong>{r.integration?.name||t('integrations.unknown')}</strong><small>{l('access-request-4ebdef')}</small></span><Icon name="chevron-right" size={15}/></button>)}
       </section>}
-      {sorted.length>0&&<section className="activity-group activity-secondary"><h3>{t('chronosUx.upcomingReminders')}</h3>
+      {sorted.length>0&&<section className="activity-group activity-secondary"><h3>{t('chronyUx.upcomingReminders')}</h3>
         {sorted.map(e=>{
           const day=eventDayKey(e,zone);
           return <button type="button" className="activity-row" key={e.calendarId+':'+(e.occurrenceId||e.id)} onClick={()=>go(localizedPath('/calendars/view/'+encodeURIComponent(e.calendarId))+'?date='+encodeURIComponent(day)+'&event='+encodeURIComponent(e.occurrenceId||e.id))}><span className="activity-row-icon"><Icon name="clock" size={18}/></span><span className="activity-row-copy"><strong>{e.title}</strong><small>{formatNotificationDate(e.remindAt||e.startsAt,locale,zone,user.settings?.timeFormat)} · {e.calendarName}</small></span><Icon name="chevron-right" size={15}/></button>;
