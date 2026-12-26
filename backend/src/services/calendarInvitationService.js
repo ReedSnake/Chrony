@@ -15,7 +15,7 @@ const {
 const { claimCalendarMembership, getUserCalendarAccess } = require('./calendarService');
 const { canManageCalendarAdminRole } = require('../constants/calendarRoles');
 
-const PENDING_INVITATION_COOKIE = 'chronos_pending_calendar_invitation';
+const PENDING_INVITATION_COOKIE = 'chrony_pending_calendar_invitation';
 const INVITATION_RATE_WINDOW_MS = 15 * 60 * 1000;
 const MAX_INVITATIONS_PER_WINDOW = 100;
 const invitationRateBuckets = new Map();

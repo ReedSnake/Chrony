@@ -55,7 +55,7 @@ export function PlannerGrid({view,days,events,calendars,zone,timeFormat,onSelect
  const isWeekend=d=>[0,6].includes(new Date(d+'T12:00:00Z').getUTCDay());
  useEffect(()=>{const el=viewport.current;if(el){el.scrollTop=0;el.scrollLeft=0;}},[view,dateKey,fullDay]);
  const label=b=>b.point?timeLabel(b.start):timeLabel(b.start)+' – '+timeLabel(b.end);
- function block(b,style){const e=b.event;return <CalendarEventButton event={e} placement="positioned" key={keyOf(e)} className={'planner-block'+(b.point?' point':'')+(e.status==='done'?' done':'')+(e.status==='canceled'?' canceled':'')} style={{...style,'--event-color':e.color||'var(--chronos-accent)'}} title={e.title+' · '+label(b)} onClick={()=>onSelect(e)}><strong>{e.title}</strong><small>{label(b)}</small></CalendarEventButton>}
+ function block(b,style){const e=b.event;return <CalendarEventButton event={e} placement="positioned" key={keyOf(e)} className={'planner-block'+(b.point?' point':'')+(e.status==='done'?' done':'')+(e.status==='canceled'?' canceled':'')} style={{...style,'--event-color':e.color||'var(--chrony-accent)'}} title={e.title+' · '+label(b)} onClick={()=>onSelect(e)}><strong>{e.title}</strong><small>{label(b)}</small></CalendarEventButton>}
  if(view==='timeline'){
   const day=days[0];
   return <div className="planner-viewport timeline-viewport" ref={viewport}><div className="planner-timeline" style={{'--hour-count':hours.length,'--timeline-width':(140+hours.length*58)+'px'}}>
@@ -65,9 +65,9 @@ export function PlannerGrid({view,days,events,calendars,zone,timeFormat,onSelect
     const own=events.filter(e=>e.calendarId===cal.id),{blocks,lanes}=dayBlocks(own,day,zone);
     const holidays=own.filter(e=>e.type==='holiday'&&eventDayKey(e,zone)===day);
     return <div className="planner-lane-pair" key={cal.id} style={{display:'contents'}}>
-     <div className="planner-lane-label"><i style={{background:cal.color||'var(--chronos-accent)'}}/><div><strong>{cal.name}</strong><small>{blocks.length+holidays.length} {t('ui.inline.features.events.plannerGrid.events-00d6ba')}</small></div></div>
+     <div className="planner-lane-label"><i style={{background:cal.color||'var(--chrony-accent)'}}/><div><strong>{cal.name}</strong><small>{blocks.length+holidays.length} {t('ui.inline.features.events.plannerGrid.events-00d6ba')}</small></div></div>
      <div className="planner-lane" style={{height:Math.max(68,lanes*46+16+holidays.length*28)}}>
-      {holidays.map((e,i)=><button type="button" className="planner-block planner-holiday" key={keyOf(e)} style={{left:5,top:i*28+4,width:'calc(100% - 10px)',height:24,'--event-color':e.color||'var(--chronos-accent)'}} onClick={()=>onSelect(e)}>{e.title}</button>)}
+      {holidays.map((e,i)=><button type="button" className="planner-block planner-holiday" key={keyOf(e)} style={{left:5,top:i*28+4,width:'calc(100% - 10px)',height:24,'--event-color':e.color||'var(--chrony-accent)'}} onClick={()=>onSelect(e)}>{e.title}</button>)}
       {blocks.map(b=>block(b,{left:'min('+position(b.start)+'%, calc(100% - 28px))',top:holidays.length*28+b.lane*46+8,width:b.point?'min(105px, max(28px, '+(100-position(b.start))+'%))':'max(20px, '+(position(b.end)-position(b.start))+'%)',height:38}))}
       {day===today&&nowVisible&&<i className="planner-now" style={{left:position(nowMinute)+'%'}}/>}
      </div>

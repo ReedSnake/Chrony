@@ -1,7 +1,7 @@
 export const CALENDAR_VIEWS = Object.freeze(['overview', 'day', 'week', 'month', 'year', 'agenda']);
 export const DEFAULT_CALENDAR_VIEW = 'month';
 
-const preferenceKey = (userId) => `chronos.calendarView.${userId}`;
+const preferenceKey = (userId) => `chrony.calendarView.${userId}`;
 
 export function readCalendarView(userId) {
   if (!userId) return DEFAULT_CALENDAR_VIEW;

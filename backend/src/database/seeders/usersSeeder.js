@@ -11,7 +11,7 @@ const seedUsers = [
 ];
 
 async function seedUsersCollection() {
-  const passwordHash = await bcrypt.hash('ChronosSeedPassword!', 12);
+  const passwordHash = await bcrypt.hash('ChronySeedPassword!', 12);
   const operations = seedUsers.map((user) => ({
     updateOne: {
       filter: { email: user.email },

@@ -19,7 +19,7 @@ function formatLogLevel(label) {
 const logger = pino({
   level: config.logLevel,
   base: {
-    service: 'chronos-api',
+    service: 'chrony-api',
     environment: config.env,
   },
   timestamp: pino.stdTimeFunctions.isoTime,

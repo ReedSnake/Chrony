@@ -3,8 +3,8 @@
   z-index: 2500;
   max-width: min(240px, calc(100vw - 24px));
   transform: translateX(-50%);
-  background: var(--chronos-ink);
-  color: var(--chronos-surface);
+  background: var(--chrony-ink);
+  color: var(--chrony-surface);
   border-radius: 7px;
   padding: 6px 10px;
   font-size: 12px;
@@ -39,7 +39,7 @@
   height: 34px;
   flex: none;
   border-radius: 10px;
-  background: var(--chronos-background);
+  background: var(--chrony-background);
 }
 
 .ux-feedback-skeleton > div > span {
@@ -53,7 +53,7 @@
   height: 9px;
   width: 75%;
   border-radius: 6px;
-  background: var(--chronos-background);
+  background: var(--chrony-background);
 }
 
 .ux-feedback-skeleton b:last-child {
@@ -69,7 +69,7 @@
   gap: 10px;
   min-height: 130px;
   padding: 20px 12px;
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
 }
 
 .ux-feedback-empty strong {
@@ -91,8 +91,8 @@
   display: grid;
   place-items: center;
   border-radius: 13px;
-  background: var(--chronos-background);
-  color: var(--chronos-ink);
+  background: var(--chrony-background);
+  color: var(--chrony-ink);
 }
 
 .ux-mobile-layout-toggle {
@@ -133,7 +133,7 @@
   gap: 5px;
   min-height: 40px;
   padding: 8px 12px;
-  background: var(--chronos-accent);
+  background: var(--chrony-accent);
   border-radius: 9px;
 }
 
@@ -149,7 +149,7 @@
   gap: 4px;
   padding: 9px 0;
   min-height: 52px;
-  background: var(--chronos-background);
+  background: var(--chrony-background);
   border-radius: 9px;
 }
 
@@ -165,7 +165,7 @@
 }
 
 .chrono-calendar .ux-mobile-days button[aria-pressed=true] {
-  background: var(--chronos-ink);
+  background: var(--chrony-ink);
   color: white;
 }
 
@@ -285,7 +285,7 @@
     align-items: center;
     justify-content: center;
     min-height: 40px;
-    background: var(--chronos-surface);
+    background: var(--chrony-surface);
     border: 1px solid #30303016;
     border-radius: 8px;
     padding: 8px 12px;

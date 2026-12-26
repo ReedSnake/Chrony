@@ -1,1 +1,1 @@
-window.__CHRONOS_CONFIG__ = {};
+window.__CHRONY_CONFIG__ = {};

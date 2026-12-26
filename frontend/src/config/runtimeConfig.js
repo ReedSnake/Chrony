@@ -6,7 +6,7 @@ function normalizeApiUrl(value) {
   return value.replace(/\/+$/, '');
 }
 
-const runtimeConfig = globalThis.__CHRONOS_CONFIG__ || {};
+const runtimeConfig = globalThis.__CHRONY_CONFIG__ || {};
 
 export const runtimeConfigValues = Object.freeze({
   apiBaseUrl: normalizeApiUrl(runtimeConfig.apiUrl)

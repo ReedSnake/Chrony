@@ -165,7 +165,7 @@ export function CalendarsPage() {
         {calendar.description && <p className="cm-description">{calendar.description}</p>}
         {calendar.isHolidayCalendar && <p className="cm-description">{t('calendarBasics.holidayNote')} · {calendar.countryCode}</p>}
         {calendar.countryCode&&<div className="cm-card-meta"><span>{calendar.countryCode}</span></div>}
-        <div className="cm-card-actions">{canOpenCalendar(calendar) && <Link className="cm-open" to={localizedPath('/calendars/view/' + calendar.id)}>{t('chronosUx.openCalendar')}<Icon name="arrow-up-right" size={16}/></Link>}
+        <div className="cm-card-actions">{canOpenCalendar(calendar) && <Link className="cm-open" to={localizedPath('/calendars/view/' + calendar.id)}>{t('chronyUx.openCalendar')}<Icon name="arrow-up-right" size={16}/></Link>}
           {calendar.isHolidayCalendar && <button type="button" className={calendar.isArchived ? 'cm-secondary cm-holiday-activate' : 'cm-secondary'} disabled={busy} onClick={() => toggleCalendarArchive(calendar)}><Icon name={calendar.isArchived ? 'eye' : 'eye-off'} size={16}/>{t(calendar.isArchived ? 'calendarBasics.activateHolidays' : 'calendarBasics.hideHolidays')}</button>}
           {canRestoreCalendar(calendar) && <button type="button" className="cm-secondary" disabled={busy} onClick={() => toggleCalendarArchive(calendar)}><Icon name="refresh" size={16}/>{t('calendars.restore')}</button>}
           {canManage(calendar) && <button type="button" className="cm-secondary" onClick={() => openManage(calendar, 'members')}><Icon name="users" size={16}/>{t('ui.inline.pages.calendarsPage.access-aa7d67')}</button>}

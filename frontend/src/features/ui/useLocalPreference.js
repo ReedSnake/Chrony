@@ -13,7 +13,7 @@ function validPreference(value, fallback) {
 export function readPreference(storage, key, fallback) {
   if (!key) return fallback;
   try {
-    const raw = storage.getItem('chronos:' + key);
+    const raw = storage.getItem('chrony:' + key);
     if (raw === null) return fallback;
     const value = JSON.parse(raw);
     return validPreference(value, fallback) ? value : fallback;
@@ -39,7 +39,7 @@ export function useLocalPreference(key, fallback) {
 
   useEffect(() => {
     if (!key || entry.key !== key) return;
-    try { window.localStorage.setItem('chronos:' + key, JSON.stringify(entry.value)); }
+    try { window.localStorage.setItem('chrony:' + key, JSON.stringify(entry.value)); }
     catch { /* Storage can be unavailable in private browsing. */ }
   }, [key, entry]);
 

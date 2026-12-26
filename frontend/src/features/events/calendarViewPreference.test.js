@@ -22,7 +22,7 @@ test('calendar preferences default to month and remember every valid view separa
   }
   saveCalendarView('a', 'invalid');
   assert.equal(readCalendarView('a'), 'agenda');
-  values.set('chronos.calendarView.a', 'removed-view');
+  values.set('chrony.calendarView.a', 'removed-view');
   assert.equal(readCalendarView('a'), 'month');
   saveCalendarView(undefined, 'year');
   assert.equal(readCalendarView(undefined), 'month');
