@@ -118,9 +118,9 @@
 
 /* Keep the outlined buttons in read-only event details; only reset their alignment. */
 .event-details .event-attachments .event-attachment-row > button {
-  border: 1px solid var(--chronos-border-strong);
-  background: var(--chronos-surface);
-  color: var(--chronos-ink);
+  border: 1px solid var(--chrony-border-strong);
+  background: var(--chrony-surface);
+  color: var(--chrony-ink);
 }
 
 .event-attachments .event-attachment-row > button > svg {

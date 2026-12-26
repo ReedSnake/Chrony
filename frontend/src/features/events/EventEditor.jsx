@@ -86,7 +86,7 @@ export function EventEditor({ event = null, calendar, saving, onSave, onCancel, 
   }
 
   const task=draft.type==='task';
-  const dateLabel=date=>date===todayKey(timeZone)?t('ui.dashboard.today'):date?new Intl.DateTimeFormat(locale,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z')):t('chronosUx.chooseDeadline');
+  const dateLabel=date=>date===todayKey(timeZone)?t('ui.dashboard.today'):date?new Intl.DateTimeFormat(locale,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z')):t('chronyUx.chooseDeadline');
   const calendarColor=/^#[0-9a-f]{6}$/i.test(calendar.color||'')?calendar.color:'#F5BC5A';
   const title=task?(isEditing?(t('ui.inline.features.events.eventEditor.edit-task-7e8cf4')):(t('ui.inline.features.events.eventEditor.new-task-4ef11e'))):t(isEditing?'calendarView.event.edit':'calendarView.event.create');
   const emails=[...new Set(draft.attendeesText.split(/[\s,;]+/).filter(Boolean))];

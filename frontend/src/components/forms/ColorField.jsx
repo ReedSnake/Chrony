@@ -47,17 +47,17 @@ export function ColorField({ value, onChange, disabled, label }) {
     update({ ...hsv, s: clamp(hsv.s + delta[0]), v: clamp(hsv.v + delta[1]) });
   }
   return <>
-    <button className="chronos-custom-color-trigger" type="button" ref={popup.trigger}
+    <button className="chrony-custom-color-trigger" type="button" ref={popup.trigger}
       disabled={disabled} aria-label={tr('custom-color') + ': ' + currentColor} title={tr('custom-color')}
       aria-haspopup="dialog" aria-expanded={!!popup.host} aria-controls={popup.host ? popup.id : undefined}
       onClick={open}>
       <span style={{ background: currentColor }} aria-hidden="true"/>
     </button>
     {popup.host && createPortal(<div ref={popup.panel} id={popup.id}
-      className="chronos-form-popup chronos-color-popup" popover="manual" role="dialog" aria-label={label}
+      className="chrony-form-popup chrony-color-popup" popover="manual" role="dialog" aria-label={label}
       style={popup.position} onClick={event => event.stopPropagation()} onKeyDown={event => event.stopPropagation()}>
-      <header className="chronos-color-heading"><strong>{label}</strong><span style={{ background: selected }} aria-hidden="true"/></header>
-      <div className="chronos-color-plane" role="group" tabIndex={0} aria-label={tr('color-area')}
+      <header className="chrony-color-heading"><strong>{label}</strong><span style={{ background: selected }} aria-hidden="true"/></header>
+      <div className="chrony-color-plane" role="group" tabIndex={0} aria-label={tr('color-area')}
         data-popover-focus=""
         style={{ '--picker-hue': 'hsl(' + hsv.h + ' 100% 50%)', '--picker-color': selected }}
         onPointerDown={event => {
@@ -69,13 +69,13 @@ export function ColorField({ value, onChange, disabled, label }) {
         }}
         onPointerMove={event => { if (event.currentTarget.hasPointerCapture(event.pointerId)) pickArea(event); }}
         onKeyDown={areaKeyboard}>
-        <span className="chronos-color-marker" style={{ left: (hsv.s * 100) + '%', top: ((1 - hsv.v) * 100) + '%' }} aria-hidden="true"/>
+        <span className="chrony-color-marker" style={{ left: (hsv.s * 100) + '%', top: ((1 - hsv.v) * 100) + '%' }} aria-hidden="true"/>
       </div>
-      <input className="chronos-color-hue" type="range" min="0" max="359" step="1" value={Math.min(359, Math.round(hsv.h))}
+      <input className="chrony-color-hue" type="range" min="0" max="359" step="1" value={Math.min(359, Math.round(hsv.h))}
         style={{ '--picker-hue': 'hsl(' + hsv.h + ' 100% 50%)' }}
         aria-label={tr('hue')} onChange={event => update({ ...hsv, h: Number(event.target.value) })}/>
-      <div className="chronos-color-footer">
-        <label className="chronos-color-hex-label"><span>HEX</span><input type="text" value={hex} aria-label="HEX" spellCheck={false} autoComplete="off"
+      <div className="chrony-color-footer">
+        <label className="chrony-color-hex-label"><span>HEX</span><input type="text" value={hex} aria-label="HEX" spellCheck={false} autoComplete="off"
           maxLength={7} aria-invalid={!normalizeHex(hex)} onChange={event => editHex(event.target.value)}
           onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); if (normalizeHex(hex)) popup.close(true); } }}/></label>
       </div>
