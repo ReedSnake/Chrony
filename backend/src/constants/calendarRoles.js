@@ -4,7 +4,7 @@ const ROLE_RANK = Object.freeze({ viewer: 1, editor: 2, admin: 3, owner: 4 });
 
 // `admin` is the existing delete-capable calendar role. It also manages share
 // links, email invitations, and direct members when authenticated through a
-// Chronos session.
+// Chrony session.
 const CALENDAR_ROLE_CAPABILITIES = Object.freeze({
   viewer: Object.freeze(['calendar:read']),
   editor: Object.freeze(['calendar:read', 'calendar:write']),

@@ -3,7 +3,7 @@ const AuthSession = require('../models/AuthSession');
 const User = require('../models/User');
 const config = require('../config/config');
 
-const COOKIE_NAME = 'chronos_session';
+const COOKIE_NAME = 'chrony_session';
 const SESSION_DURATION_MS = 7 * 24 * 60 * 60 * 1000;
 
 function hashToken(token) {

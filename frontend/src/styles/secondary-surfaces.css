@@ -42,7 +42,7 @@
   width: 32px;
   height: 32px;
   border-radius: 10px;
-  background: var(--chronos-accent);
+  background: var(--chrony-accent);
 }
 
 .support-screen .locale-switcher select {
@@ -60,8 +60,8 @@
 .flow-surface {
   width: 100%;
   min-width: 0;
-  background: var(--chronos-surface);
-  border-radius: var(--chronos-radius-surface);
+  background: var(--chrony-surface);
+  border-radius: var(--chrony-radius-surface);
   padding: clamp(22px, 4vw, 36px);
   display: grid;
   gap: 18px;
@@ -106,40 +106,40 @@
   width: 46px;
   height: 46px;
   border-radius: 13px;
-  background: var(--chronos-background);
-  color: var(--chronos-ink);
+  background: var(--chrony-background);
+  color: var(--chrony-ink);
 }
 
 .flow-symbol.success {
   background: #e1efe5;
-  color: var(--chronos-success);
+  color: var(--chrony-success);
 }
 
 .flow-symbol.error {
-  background: var(--chronos-danger-soft);
-  color: var(--chronos-danger);
+  background: var(--chrony-danger-soft);
+  color: var(--chrony-danger);
 }
 
 .flow-muted {
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .flow-surface [role=alert] {
-  color: var(--chronos-danger);
-  background: var(--chronos-danger-soft);
+  color: var(--chrony-danger);
+  background: var(--chrony-danger-soft);
   padding: 11px 13px;
-  border-radius: var(--chronos-radius-field);
+  border-radius: var(--chrony-radius-field);
 }
 
 .flow-surface .flow-summary {
   display: grid;
   gap: 8px;
   padding: 17px 0;
-  border-block: 1px solid var(--chronos-border);
+  border-block: 1px solid var(--chrony-border);
 }
 
 .flow-surface .flow-summary p {
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .flow-surface .button-row,
@@ -157,10 +157,10 @@
   justify-content: center;
   gap: 7px;
   min-height: 40px;
-  border: 1px solid var(--chronos-border);
-  background: var(--chronos-subtle);
-  color: var(--chronos-ink);
-  border-radius: var(--chronos-radius-field);
+  border: 1px solid var(--chrony-border);
+  background: var(--chrony-subtle);
+  color: var(--chrony-ink);
+  border-radius: var(--chrony-radius-field);
   font: inherit;
   font-size: 13px;
   font-weight: 580;
@@ -172,12 +172,12 @@
 
 .flow-surface .flow-primary,
 .flow-surface button[type=submit] {
-  background: var(--chronos-accent);
+  background: var(--chrony-accent);
   border-color: transparent;
 }
 
 .flow-surface .flow-danger {
-  color: var(--chronos-danger);
+  color: var(--chrony-danger);
 }
 
 .flow-surface button:disabled {
@@ -186,20 +186,20 @@
 }
 
 .flow-surface a:not(.flow-button) {
-  color: var(--chronos-ink);
+  color: var(--chrony-ink);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .flow-surface .auth-form {
   padding-top: 14px;
-  border-top: 1px solid var(--chronos-border);
+  border-top: 1px solid var(--chrony-border);
   gap: 9px;
 }
 
 .flow-surface label {
   font-size: 13px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .flow-surface :is(input:not([type=checkbox]):not([type=color]), textarea, select) {
@@ -207,10 +207,10 @@
   min-width: 0;
   font: inherit;
   font-size: 14px;
-  color: var(--chronos-ink);
-  background: var(--chronos-subtle);
-  border: 1px solid var(--chronos-border);
-  border-radius: var(--chronos-radius-field);
+  color: var(--chrony-ink);
+  background: var(--chrony-subtle);
+  border: 1px solid var(--chrony-border);
+  border-radius: var(--chrony-radius-field);
   padding: 10px 12px;
 }
 
@@ -236,7 +236,7 @@
   align-items: center;
   gap: 9px;
   padding: 10px 0;
-  border-bottom: 1px solid var(--chronos-border);
+  border-bottom: 1px solid var(--chrony-border);
 }
 
 .flow-permissions li:last-child {
@@ -251,12 +251,12 @@
 }
 
 .flow-surface .calendar-events-panel {
-  border-top: 1px solid var(--chronos-border);
+  border-top: 1px solid var(--chrony-border);
   padding-top: 20px;
 }
 
 .flow-surface .event-list-item {
-  background: var(--chronos-subtle);
+  background: var(--chrony-subtle);
   padding: 13px 14px;
   border-radius: 9px;
   border-left-width: 3px;
@@ -285,21 +285,21 @@
   width: 100%;
   box-shadow: none;
   border: 0;
-  border-radius: var(--chronos-radius-surface);
+  border-radius: var(--chrony-radius-surface);
   text-align: center;
   justify-items: center;
   padding: 30px;
 }
 
 .support-screen .not-found-card .back-link {
-  background: var(--chronos-accent);
+  background: var(--chrony-accent);
   padding: 11px 16px;
 }
 
 .public-profile {
   min-height: 0;
-  background: var(--chronos-surface);
-  border-radius: var(--chronos-radius-surface);
+  background: var(--chrony-surface);
+  border-radius: var(--chrony-radius-surface);
   padding: clamp(14px, 2vw, 24px);
   display: grid;
   gap: 16px;
@@ -401,7 +401,7 @@
   border: 4px solid white;
   border-radius: 50%;
   overflow: hidden;
-  background: var(--chronos-accent);
+  background: var(--chrony-accent);
   font-size: 30px;
   font-weight: 650;
 }
@@ -432,7 +432,7 @@
 .public-profile h2 {
   font-size: 13px;
   font-weight: 550;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   margin: 0 0 10px;
 }
 
@@ -445,7 +445,7 @@
 .public-profile .profile-meta {
   display: grid;
   gap: 0;
-  border-block: 1px solid var(--chronos-border);
+  border-block: 1px solid var(--chrony-border);
 }
 
 .public-profile .profile-meta p {
@@ -457,7 +457,7 @@
 }
 
 .public-profile .profile-meta p + p {
-  border-top: 1px solid var(--chronos-border);
+  border-top: 1px solid var(--chrony-border);
 }
 
 .public-profile .profile-back {
@@ -470,12 +470,12 @@
 }
 
 .public-profile .profile-error {
-  color: var(--chronos-danger);
+  color: var(--chrony-danger);
   font-size: 14px;
 }
 
 :is(.workspace, .support-screen) :is(button, a, input, select, textarea, summary):focus-visible {
-  outline: 2px solid var(--chronos-focus);
+  outline: 2px solid var(--chrony-focus);
   outline-offset: 2px;
 }
 

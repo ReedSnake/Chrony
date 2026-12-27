@@ -18,7 +18,7 @@
 .year-month {
   min-width: 0;
   padding: 8px;
-  border: 1px solid var(--chronos-border);
+  border: 1px solid var(--chrony-border);
   border-radius: 12px;
 }
 
@@ -35,7 +35,7 @@
 }
 
 .chrono-calendar .year-month h3 button:hover {
-  background: var(--chronos-background);
+  background: var(--chrony-background);
 }
 
 .year-month-grid {
@@ -47,7 +47,7 @@
 
 .year-weekday {
   font-size: 12px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   line-height: 20px;
 }
 
@@ -64,21 +64,21 @@
 }
 
 .chrono-calendar .year-day:hover {
-  background: var(--chronos-background);
+  background: var(--chrony-background);
 }
 
 .chrono-calendar .year-day.selected {
-  background: var(--chronos-ink);
+  background: var(--chrony-ink);
   color: white;
 }
 
 .chrono-calendar .year-day.today {
-  box-shadow: inset 0 0 0 1px var(--chronos-ink);
+  box-shadow: inset 0 0 0 1px var(--chrony-ink);
 }
 
 .chrono-calendar .year-day:focus-visible,
 .chrono-calendar .year-month h3 button:focus-visible {
-  outline: 2px solid var(--chronos-ink);
+  outline: 2px solid var(--chrony-ink);
   outline-offset: 1px;
 }
 
@@ -98,7 +98,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--chronos-muted);
+  background: var(--chrony-muted);
 }
 
 .year-day-dots .arrangement,
@@ -132,7 +132,7 @@
   justify-content: center;
   padding-top: 12px;
   font-size: 12px;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .year-legend span {

@@ -112,18 +112,18 @@ async function sendIntegrationPairingEmail(email, { token, integrationName, scop
   const scopeList = localizedScopeList(scopes, selectedLocale);
   const copy = selectedLocale === 'uk'
     ? {
-      subject: `Підтвердьте доступ ${integrationName} до календарів Chronos`,
+      subject: `Підтвердьте доступ ${integrationName} до календарів Chrony`,
       heading: 'Запит на доступ до календарів',
-      intro: 'Інтеграція запитує дозвіл на доступ до ваших календарів Chronos. Перевірте права перед підтвердженням.',
+      intro: 'Інтеграція запитує дозвіл на доступ до ваших календарів Chrony. Перевірте права перед підтвердженням.',
       details: [{ label: 'Інтеграція', value: integrationName }, { label: 'Запитувані права', value: scopeList }],
       button: 'Переглянути запит',
       expiry: 'Посилання дійсне протягом 30 хвилин.',
       ignore: 'Якщо ви не очікували на цей запит, проігноруйте цей лист.',
     }
     : {
-      subject: `Approve ${integrationName} access to your Chronos calendars`,
+      subject: `Approve ${integrationName} access to your Chrony calendars`,
       heading: 'Calendar access request',
-      intro: 'An integration is requesting access to your Chronos calendars. Review the permissions before approving.',
+      intro: 'An integration is requesting access to your Chrony calendars. Review the permissions before approving.',
       details: [{ label: 'Integration', value: integrationName }, { label: 'Requested permissions', value: scopeList }],
       button: 'Review request',
       expiry: 'This link is valid for 30 minutes.',
@@ -142,18 +142,18 @@ async function sendCalendarInvitationEmail(email, { token, calendarName, role },
     : role;
   const copy = selectedLocale === 'uk'
     ? {
-      subject: `Запрошення до календаря ${calendarName} у Chronos`,
+      subject: `Запрошення до календаря ${calendarName} у Chrony`,
       heading: 'Вас запросили до календаря',
-      intro: 'Приєднуйтеся до спільного календаря в Chronos, щоб планувати разом.',
+      intro: 'Приєднуйтеся до спільного календаря в Chrony, щоб планувати разом.',
       details: [{ label: 'Календар', value: calendarName }, { label: 'Права доступу', value: roleLabel }],
       button: 'Переглянути запрошення',
       expiry: 'Відкрийте запрошення до завершення строку дії.',
       ignore: 'Якщо ви не очікували на це запрошення, проігноруйте цей лист.',
     }
     : {
-      subject: `Invitation to ${calendarName} in Chronos`,
+      subject: `Invitation to ${calendarName} in Chrony`,
       heading: 'You’re invited to a calendar',
-      intro: 'Join a shared calendar in Chronos and start planning together.',
+      intro: 'Join a shared calendar in Chrony and start planning together.',
       details: [{ label: 'Calendar', value: calendarName }, { label: 'Access', value: roleLabel }],
       button: 'View invitation',
       expiry: 'Open this invitation before it expires.',
@@ -184,7 +184,7 @@ async function sendEventInvitationEmail(email, {
     ? parsedMeetingUrl.toString()
     : null;
   const copy = uk ? {
-    subject: 'Запрошення на подію Chronos',
+    subject: 'Запрошення на подію Chrony',
     heading: 'Вас запросили на подію',
     intro: 'Перегляньте деталі події та повідомте, чи зможете долучитися.',
     details: [
@@ -201,7 +201,7 @@ async function sendEventInvitationEmail(email, {
     expiry: 'Прийміть або відхиліть запрошення протягом 7 днів.',
     ignore: 'Якщо ви не очікували цього листа, проігноруйте його.',
   } : {
-    subject: 'Chronos event invitation',
+    subject: 'Chrony event invitation',
     heading: 'You’re invited to an event',
     intro: 'Review the event details and let the organizer know whether you can join.',
     details: [

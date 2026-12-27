@@ -4,7 +4,7 @@ services:
     restart: unless-stopped
     command: ["mongod", "--quiet"]
     environment:
-      MONGO_INITDB_DATABASE: ${MONGODB_DATABASE:-chronos}
+      MONGO_INITDB_DATABASE: ${MONGODB_DATABASE:-chrony}
       MONGO_INITDB_ROOT_USERNAME: ${MONGODB_ROOT_USERNAME:?MONGODB_ROOT_USERNAME must be set}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_ROOT_PASSWORD:?MONGODB_ROOT_PASSWORD must be set}
     ports:
@@ -30,8 +30,8 @@ services:
       PUBLIC_API_URL: ${PUBLIC_API_URL:-http://localhost:3000}
       CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:${FRONTEND_PORT:-5173}}
       LOG_LEVEL: ${LOG_LEVEL:-info}
-      MONGODB_URI: mongodb://mongo:27017/${MONGODB_DATABASE:-chronos}
-      MONGODB_DATABASE: ${MONGODB_DATABASE:-chronos}
+      MONGODB_URI: mongodb://mongo:27017/${MONGODB_DATABASE:-chrony}
+      MONGODB_DATABASE: ${MONGODB_DATABASE:-chrony}
       MONGODB_USERNAME: ${MONGODB_ROOT_USERNAME:?MONGODB_ROOT_USERNAME must be set}
       MONGODB_PASSWORD: ${MONGODB_ROOT_PASSWORD:?MONGODB_ROOT_PASSWORD must be set}
       MONGODB_AUTH_SOURCE: admin

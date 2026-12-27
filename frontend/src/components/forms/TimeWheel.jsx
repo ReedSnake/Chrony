@@ -57,9 +57,9 @@ function Wheel({ label, options, value, onChange }) {
     choose(index);
   }
 
-  return <div className="chronos-time-column">
-    <span id={id + '-label'} className="chronos-time-label">{label}</span>
-    <div className="chronos-time-wheel" ref={list} role="listbox" tabIndex={0}
+  return <div className="chrony-time-column">
+    <span id={id + '-label'} className="chrony-time-label">{label}</span>
+    <div className="chrony-time-wheel" ref={list} role="listbox" tabIndex={0}
       aria-labelledby={id + '-label'} aria-activedescendant={id + '-' + selected}
       onScroll={() => { if (ready.current) report(Math.round(list.current.scrollTop / rowHeight())); }}
       onKeyDown={keyboard}>
@@ -80,16 +80,16 @@ export function TimeWheel({ value, setValue, timeFormat = '24h' }) {
   const { hour, minute } = timeParts(value);
   const twelve = timeFormat === '12h';
   const tr = key => t('ui.inline.components.forms.dateField.' + key);
-  return <div className="chronos-time-picker" role="group" aria-label={tr('time')}>
-    <span className="chronos-time-title">{tr('time')}</span>
-    <div className="chronos-time-columns">
+  return <div className="chrony-time-picker" role="group" aria-label={tr('time')}>
+    <span className="chrony-time-title">{tr('time')}</span>
+    <div className="chrony-time-columns">
       <Wheel label={tr('hours')} options={twelve ? hours12 : hours24} value={twelve ? hour % 12 || 12 : hour}
         onChange={next => setValue(current => setPickerHour(current, next, timeFormat))}/>
-      <span className="chronos-time-colon" aria-hidden="true">:</span>
+      <span className="chrony-time-colon" aria-hidden="true">:</span>
       <Wheel label={tr('minutes')} options={minutes} value={minute}
         onChange={next => setValue(current => setPickerMinute(current, next))}/>
     </div>
-    {twelve && <div className="chronos-time-period" role="group" aria-label="AM/PM">
+    {twelve && <div className="chrony-time-period" role="group" aria-label="AM/PM">
       <button type="button" aria-pressed={hour < 12} onClick={() => setValue(current => setPickerPeriod(current, false))}>AM</button>
       <button type="button" aria-pressed={hour >= 12} onClick={() => setValue(current => setPickerPeriod(current, true))}>PM</button>
     </div>}

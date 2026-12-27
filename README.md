@@ -1,5 +1,5 @@
 <div align="center">
-  <h3><img src="frontend/public/chronos-logo.png" alt="" width="42" height="42" align="absmiddle" /> chrony.</h3>
+  <h3><img src="frontend/public/chrony-logo.png" alt="" width="42" height="42" align="absmiddle" /> chrony.</h3>
   <p><strong>Make time for what matters.</strong></p>
   <p>A full-stack time management and productivity platform for personal planning and team collaboration.</p>
   <p>React · Node.js · Express · MongoDB · Docker</p>

@@ -21,7 +21,7 @@ export function CalendarField({ value, options, onChange, label, disabled }) {
     items[next]?.focus();
   }
   return <>
-    <button type="button" className="chronos-calendar-trigger" ref={popup.trigger}
+    <button type="button" className="chrony-calendar-trigger" ref={popup.trigger}
       disabled={disabled || !options.length} aria-label={label + ': ' + (selected?.name || '')}
       aria-haspopup="listbox" aria-expanded={!!popup.host} aria-controls={popup.host ? popup.id : undefined}
       onClick={() => popup.host ? popup.close() : popup.open()}
@@ -32,14 +32,14 @@ export function CalendarField({ value, options, onChange, label, disabled }) {
       }}>
       <span>{selected?.name || label}</span><TablerIcon name="chevron-down" size={14}/>
     </button>
-    {popup.host && createPortal(<div className="chronos-form-popup chronos-status-popup chronos-calendar-popup"
+    {popup.host && createPortal(<div className="chrony-form-popup chrony-status-popup chrony-calendar-popup"
       id={popup.id} ref={popup.panel} role="listbox" aria-label={label} popover="manual" style={popup.position}
       onClick={event => event.stopPropagation()} onKeyDown={event => { event.stopPropagation(); navigate(event); }}>
       {options.map(option => <button type="button" role="option" key={option.id}
-        className="chronos-status-option chronos-calendar-option" aria-selected={option.id === value}
+        className="chrony-status-option chrony-calendar-option" aria-selected={option.id === value}
         tabIndex={option.id === value ? 0 : -1} data-popover-focus={option.id === value ? '' : undefined}
         onClick={() => { onChange(option.id); popup.close(true); }}>
-        <span className="chronos-calendar-option-dot" style={{ background: safeColor(option.color) }} aria-hidden="true"/>
+        <span className="chrony-calendar-option-dot" style={{ background: safeColor(option.color) }} aria-hidden="true"/>
         <span>{option.name}</span>{option.id === value && <TablerIcon name="check" size={14}/>}
       </button>)}
     </div>, popup.host)}

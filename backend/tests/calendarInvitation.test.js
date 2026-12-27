@@ -56,7 +56,7 @@ test('bulk invitations acknowledge queued emails before SMTP completes and track
   const queued = [];
   const updates = [];
   const service = loadWithMocks('../src/services/calendarInvitationService.js', {
-    '../config/config': { auth: { secureCookies: false }, mail: { frontendUrl: 'https://chronos.example.test' } },
+    '../config/config': { auth: { secureCookies: false }, mail: { frontendUrl: 'https://chrony.example.test' } },
     '../config/logger': { warn: () => {}, error: () => {} },
     '../models/Calendar': {},
     '../models/User': { findOne: () => ({ select: async () => null }) },
@@ -102,7 +102,7 @@ test('bulk invitations acknowledge queued emails before SMTP completes and track
 
 test('a single invitation does not duplicate an active invitation', async () => {
   const service = loadWithMocks('../src/services/calendarInvitationService.js', {
-    '../config/config': { auth: { secureCookies: false }, mail: { frontendUrl: 'https://chronos.example.test' } },
+    '../config/config': { auth: { secureCookies: false }, mail: { frontendUrl: 'https://chrony.example.test' } },
     '../models/Calendar': {},
     '../models/User': { findOne: () => ({ select: async () => null }) },
     '../models/CalendarMember': { exists: async () => false },
@@ -127,7 +127,7 @@ test('admins cannot create or revoke admin-role invitations, while owners can re
   let revokeFilter;
   let mailConfigurationChecked = false;
   const adminService = loadWithMocks('../src/services/calendarInvitationService.js', {
-    '../config/config': { auth: { secureCookies: false }, mail: { frontendUrl: 'https://chronos.example.test' } },
+    '../config/config': { auth: { secureCookies: false }, mail: { frontendUrl: 'https://chrony.example.test' } },
     '../config/logger': { warn: () => {}, error: () => {} },
     '../models/Calendar': {},
     '../models/User': {},
@@ -155,7 +155,7 @@ test('admins cannot create or revoke admin-role invitations, while owners can re
   assert.deepEqual(revokeFilter.role, { $ne: 'admin' });
 
   const ownerService = loadWithMocks('../src/services/calendarInvitationService.js', {
-    '../config/config': { auth: { secureCookies: false }, mail: { frontendUrl: 'https://chronos.example.test' } },
+    '../config/config': { auth: { secureCookies: false }, mail: { frontendUrl: 'https://chrony.example.test' } },
     '../config/logger': { warn: () => {}, error: () => {} },
     '../models/Calendar': {},
     '../models/User': {},
@@ -178,7 +178,7 @@ test('remembered invitation only creates membership for the invited email and cl
   let updated;
   let cleared;
   const service = loadWithMocks('../src/services/calendarInvitationService.js', {
-    '../config/config': { auth: { secureCookies: false }, mail: { frontendUrl: 'https://chronos.example.test' } },
+    '../config/config': { auth: { secureCookies: false }, mail: { frontendUrl: 'https://chrony.example.test' } },
     '../models/Calendar': { findById: async () => ({ _id: 'calendar-id' }) },
     '../models/CalendarInvitation': {
       findOne: () => ({ select: async () => ({
@@ -199,7 +199,7 @@ test('remembered invitation only creates membership for the invited email and cl
     },
   });
   const result = await service.claimPendingCalendarInvitation(
-    { headers: { cookie: 'chronos_pending_calendar_invitation=ci_abcdefghijkl.token' }, secure: false },
+    { headers: { cookie: 'chrony_pending_calendar_invitation=ci_abcdefghijkl.token' }, secure: false },
     { clearCookie: (...args) => { cleared = args; } },
     { _id: 'invitee-id', email: 'invitee@example.test' },
   );
@@ -207,13 +207,13 @@ test('remembered invitation only creates membership for the invited email and cl
   assert.equal(claimed.userId, 'invitee-id');
   assert.equal(claimed.link.role, 'editor');
   assert.equal(updated[1].$set.status, 'accepted');
-  assert.equal(cleared[0], 'chronos_pending_calendar_invitation');
+  assert.equal(cleared[0], 'chrony_pending_calendar_invitation');
 });
 
 test('a wrong-email invitation never creates membership', async () => {
   let claimed = false;
   const service = loadWithMocks('../src/services/calendarInvitationService.js', {
-    '../config/config': { auth: { secureCookies: false }, mail: { frontendUrl: 'https://chronos.example.test' } },
+    '../config/config': { auth: { secureCookies: false }, mail: { frontendUrl: 'https://chrony.example.test' } },
     '../models/Calendar': {},
     '../models/CalendarInvitation': {
       findOne: () => ({ select: async () => ({
@@ -229,7 +229,7 @@ test('a wrong-email invitation never creates membership', async () => {
     './calendarService': { getUserCalendarAccess: async () => ({}), claimCalendarMembership: async () => { claimed = true; } },
   });
   const result = await service.claimPendingCalendarInvitation(
-    { headers: { cookie: 'chronos_pending_calendar_invitation=ci_abcdefghijkl.token' }, secure: false },
+    { headers: { cookie: 'chrony_pending_calendar_invitation=ci_abcdefghijkl.token' }, secure: false },
     { clearCookie: () => {} },
     { _id: 'different-user', email: 'different@example.test' },
   );

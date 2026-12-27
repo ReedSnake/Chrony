@@ -15,7 +15,7 @@ export function DateTimeField({ value = '', onChange, label, timeFormat = '24h',
 
   return <DateField value={date} timeValue={time} timeFormat={timeFormat} timeZone={timeZone}
     onDateTimeChange={(nextDate, nextTime) => onChange(nextDate + 'T' + nextTime)}
-    required disabled={disabled} className={'chronos-datetime-trigger' + (today ? ' is-today' : '')}
+    required disabled={disabled} className={'chrony-datetime-trigger' + (today ? ' is-today' : '')}
     aria-label={label + ': ' + dateText + ', ' + timeText}
-    displayText={<><span>{dateText}</span><span className="chronos-datetime-trigger-time">{timeText}</span><TablerIcon name="chevron-down" size={13}/></>}/>;
+    displayText={<><span>{dateText}</span><span className="chrony-datetime-trigger-time">{timeText}</span><TablerIcon name="chevron-down" size={13}/></>}/>;
 }

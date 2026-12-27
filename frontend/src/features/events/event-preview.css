@@ -5,10 +5,10 @@
   display: grid;
   gap: 10px;
   padding: 13px 15px;
-  border: 1px solid var(--chronos-border);
+  border: 1px solid var(--chrony-border);
   border-radius: 13px;
-  background: var(--chronos-surface);
-  color: var(--chronos-ink);
+  background: var(--chrony-surface);
+  color: var(--chrony-ink);
   box-shadow: 0 8px 30px #3030301c;
   font-size: 12px;
   line-height: 1.4;
@@ -39,7 +39,7 @@
 }
 
 .event-preview-heading small {
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
   font-size: 12px;
 }
 
@@ -50,8 +50,8 @@
   height: 32px;
   flex: none;
   border-radius: 50%;
-  background: var(--chronos-background);
-  color: var(--chronos-ink);
+  background: var(--chrony-background);
+  color: var(--chrony-ink);
 }
 
 .event-preview-symbol.task,
@@ -67,14 +67,14 @@
 
 .event-preview-meta svg {
   flex: none;
-  color: var(--chronos-muted);
+  color: var(--chrony-muted);
 }
 
 .event-preview p {
   margin: 0;
   padding-top: 8px;
-  border-top: 1px solid var(--chronos-border);
-  color: var(--chronos-muted);
+  border-top: 1px solid var(--chrony-border);
+  color: var(--chrony-muted);
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;

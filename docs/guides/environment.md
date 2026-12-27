@@ -22,7 +22,7 @@ Copy-Item .env.example .env
 | Frontend production container | `frontend/docker-entrypoint.d/20-runtime-config.sh` reads `API_URL` when the container starts | Compose supplies `API_URL` from `FRONTEND_API_URL`; the script writes a runtime `config.js`. |
 | Frontend started with Vite directly | `frontend/vite.config.js` and `frontend/src/config/runtimeConfig.js` read `VITE_*` values | Vite does not automatically load the repository-root `.env` when started from `frontend/`. Export the value or use a frontend Vite env file. |
 
-The frontend resolves its API base URL in this order: runtime `window.__CHRONOS_CONFIG__.apiUrl`, then `VITE_API_URL`, then `http://localhost:3000/api`. All API URLs must include the `/api` suffix.
+The frontend resolves its API base URL in this order: runtime `window.__CHRONY_CONFIG__.apiUrl`, then `VITE_API_URL`, then `http://localhost:3000/api`. All API URLs must include the `/api` suffix.
 
 ## Values required by Docker Compose
 
@@ -55,10 +55,10 @@ The example values beginning with `replace_` are placeholders. They are not suit
 
 | Variable | Default | Used by | Purpose and how to set it |
 | --- | --- | --- | --- |
-| `MONGODB_URI` | `mongodb://mongo:27017/chronos` in the example; `mongodb://127.0.0.1:27017/chronos` for a direct backend when unset | Backend database connection | Full MongoDB connection URI for a backend running outside the base Compose network, for example `mongodb+srv://...`. It must begin with `mongodb://` or `mongodb+srv://`. The base Compose file deliberately replaces it with the internal `mongo` service URI. |
-| `MONGODB_DATABASE` | `chronos` | Mongo initialization and backend database selection | Database name. Keep the same value for Mongo and backend; use a different name to isolate an environment. |
+| `MONGODB_URI` | `mongodb://mongo:27017/chrony` in the example; `mongodb://127.0.0.1:27017/chrony` for a direct backend when unset | Backend database connection | Full MongoDB connection URI for a backend running outside the base Compose network, for example `mongodb+srv://...`. It must begin with `mongodb://` or `mongodb+srv://`. The base Compose file deliberately replaces it with the internal `mongo` service URI. |
+| `MONGODB_DATABASE` | `chrony` | Mongo initialization and backend database selection | Database name. Keep the same value for Mongo and backend; use a different name to isolate an environment. |
 | `MONGODB_HOST_PORT` | `27017` | Compose MongoDB port mapping | Host port for direct MongoDB access, such as a local database client. Change it if `27017` is occupied; the backend still uses the internal Docker network. |
-| `MONGODB_ROOT_USERNAME` | `chronos_root` | Mongo container and backend Compose credentials | Required by Compose. Set a dedicated non-empty MongoDB administrator username. |
+| `MONGODB_ROOT_USERNAME` | `chrony_root` | Mongo container and backend Compose credentials | Required by Compose. Set a dedicated non-empty MongoDB administrator username. |
 | `MONGODB_ROOT_PASSWORD` | placeholder | Mongo container and backend Compose credentials | Required by Compose. Generate a long unique password and never use the example placeholder. |
 | `MONGODB_USERNAME` / `MONGODB_PASSWORD` | empty | Direct backend configuration | Optional application credentials when not using the base Compose file. Set both or neither; the backend rejects a partial pair. Base Compose derives these from the root credentials instead. |
 | `MONGODB_AUTH_SOURCE` | empty | Direct backend configuration | Authentication database for `MONGODB_USERNAME`, commonly `admin`. Base Compose sets it to `admin`. |
