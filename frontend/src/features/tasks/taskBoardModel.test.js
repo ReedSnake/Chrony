@@ -1,4 +1,4 @@
-import test from 'node:test';
+import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import { weekDates, monthDates, taskRange, apiRange, filterTasks, groupTasks, taskTime, canWriteTask, taskKey, boardDateRange, countBoardFilters, sortBoardTasks } from './taskBoardModel.js';
 

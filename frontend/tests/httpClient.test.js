@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import { test } from 'vitest';
 import { HttpClient, HttpError } from '../src/api/HttpClient.js';
 
 test('API client forwards active UI language even for API-key pairing requests', async () => {

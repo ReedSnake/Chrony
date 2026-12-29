@@ -1,11 +1,11 @@
-import test from 'node:test';
+import { test, onTestFinished } from 'vitest';
 import assert from 'node:assert/strict';
 import { CALENDAR_VIEWS, readCalendarView, saveCalendarView } from './calendarViewPreference.js';
 
 function useStorage(t, storage) {
   const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
   Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: storage });
-  t.after(() => {
+  onTestFinished(() => {
     if (original) Object.defineProperty(globalThis, 'localStorage', original);
     else delete globalThis.localStorage;
   });

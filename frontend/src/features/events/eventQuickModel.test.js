@@ -1,4 +1,4 @@
-import test from 'node:test';
+import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import { moveEventPatch,resizeEventPatch,overlappingMeetings,duplicateEventPayload,canMoveEvent } from './eventQuickModel.js';
 import { freeIntervals,unbookedMinutes,moveWidget } from '../dashboard/dashboardUxModel.js';

@@ -1,4 +1,4 @@
-import test from 'node:test';
+import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import { loadDashboard, summarizeDashboard } from './dashboardData.js';
 import { eventDayKey } from '../events/eventForm.js';

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import { test } from 'vitest';
 import { formatInvitationDate } from '../src/utils/eventInvitation.js';
 
 test('invitation date formatting is pinned to UTC for both locales', () => {

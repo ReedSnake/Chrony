@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import { test } from 'vitest';
 import { CalendarService } from '../src/services/CalendarService.js';
 import { formatSharedEventDate, updateSharedEventFilters } from '../src/features/calendars/sharedEvents.js';
 

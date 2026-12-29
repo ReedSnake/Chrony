@@ -1,4 +1,4 @@
-import test from 'node:test';
+import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import { normalizeWorkHours, planningWindow, isPastEvent, overdueTasks, nextMeeting, overdueWindow, countdownMinutes, selectedInterval } from './planningPreferences.js';
 import { seedEventTime } from './calendarInteractions.js';

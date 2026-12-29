@@ -1,4 +1,4 @@
-import test from 'node:test';
+import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import {resolveNotificationTarget} from './notificationTarget.js';
 test('direct navigation uses the actual event date',async()=>{

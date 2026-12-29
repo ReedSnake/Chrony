@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import { test } from 'vitest';
 import { IntegrationService } from '../src/services/IntegrationService.js';
 import { scopeLabel, scopesLabel, statusLabel } from '../src/features/integrations/labels.js';
 

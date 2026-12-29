@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import { test } from 'vitest';
 import { CalendarService } from '../src/services/CalendarService.js';
 import { alignEventDraftToSelectedDay, defaultEventDraft, buildEventPayload, draftFromEvent, eventDayKey, fromCalendarInput, toCalendarInput } from '../src/features/events/eventForm.js';
 

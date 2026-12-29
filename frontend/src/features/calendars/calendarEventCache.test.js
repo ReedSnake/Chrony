@@ -1,4 +1,4 @@
-import test from 'node:test';
+import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import { createCalendarEventCache } from './calendarEventCache.js';
 test('cache expires and never exposes data to another account',()=>{

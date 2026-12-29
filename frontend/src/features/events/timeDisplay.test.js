@@ -1,4 +1,4 @@
-import test from 'node:test';
+import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import { formatEventTime, formatMinute } from './timeDisplay.js';
 import { fromCalendarInput, toCalendarInput, eventDayKey } from './eventForm.js';
