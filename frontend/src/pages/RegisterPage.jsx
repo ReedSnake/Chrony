@@ -91,8 +91,8 @@ export function RegisterPage() {
   }
 
   return (
-    <InteractiveAuth variant="register" title={t('register.title')} error={error} submitting={submitting} success={status}>
-      {({ visible, setVisible, setFocus }) => <>
+    <InteractiveAuth variant="register" title={t('register.title')}>
+      {({ visible, setVisible }) => <>
 
         <form className="auth-form register-auth-form" onSubmit={handleSubmit} noValidate>
           <label htmlFor="register-name">{t('register.name')}</label>
@@ -100,7 +100,7 @@ export function RegisterPage() {
           <label htmlFor="register-email">{t('common.email')}</label>
           <input id="register-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} required maxLength={254} autoComplete="email" />
           <label htmlFor="register-password">{t('register.password')}</label>
-          <PasswordField id="register-password" visible={visible} setVisible={setVisible} setFocus={setFocus} value={password} onChange={(event) => setPassword(event.target.value)} required minLength={10} autoComplete="new-password" aria-describedby="register-password-hint" />
+          <PasswordField id="register-password" visible={visible} setVisible={setVisible} value={password} onChange={(event) => setPassword(event.target.value)} required minLength={10} autoComplete="new-password" aria-describedby="register-password-hint" />
           <small className="register-password-hint" id="register-password-hint">{t('chronyUx.registerPasswordHint')}</small>
           <div className="register-location-fields">
             <div>

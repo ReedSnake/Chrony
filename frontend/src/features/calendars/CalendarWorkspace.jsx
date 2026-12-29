@@ -371,7 +371,7 @@ export function CalendarWorkspace({ calendarId: suppliedCalendarId, calendarServ
   });
   if (status === 'loading' || loading)
     return <PageTemplate>
-      <BlobMascot mood="loading" compact />
+      <BlobMascot compact />
       <p role="status">{t('common.loading')}</p>
     </PageTemplate>;
   if (!publicView && status !== 'authenticated')

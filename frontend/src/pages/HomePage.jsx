@@ -9,11 +9,11 @@ export function HomePage() {
   const { status, user, error, refresh } = useAuth();
   const { t } = useLocale();
 
-  if (status === 'loading') return <PageTemplate><BlobMascot mood="loading" compact /><p role="status">{t('common.loading')}</p></PageTemplate>;
+  if (status === 'loading') return <PageTemplate><BlobMascot compact /><p role="status">{t('common.loading')}</p></PageTemplate>;
   if (status === 'anonymous') return <PublicHomePage />;
   if (status === 'error') return (
     <PageTemplate>
-      <BlobMascot mood={navigator.onLine ? "error" : "offline"} compact />
+      <BlobMascot compact />
       <p role="alert">{error || t('home.loadError')}</p>
       <button type="button" onClick={() => { void refresh(); }}>{t('common.retry')}</button>
     </PageTemplate>

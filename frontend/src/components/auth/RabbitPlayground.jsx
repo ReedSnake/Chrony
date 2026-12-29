@@ -11,7 +11,7 @@ export function canDropCarrot(rect, x, y) {
     && y >= rect.top + rect.height * .08 && y <= rect.bottom - rect.height * .03;
 }
 
-export function RabbitPlayground({ mood, caret }) {
+export function RabbitPlayground({ turnedAway = false }) {
   const { locale } = useLocale();
   const area = useRef(null);
   const activeDrag = useRef(null);
@@ -19,14 +19,12 @@ export function RabbitPlayground({ mood, caret }) {
   const [drag, setDrag] = useState(null);
   const [feed, setFeed] = useState(null);
   const [eaten, setEaten] = useState([]);
-  const privateMode = mood === 'private' || mood === 'peek';
-  const blocked = privateMode || mood === 'loading';
   const isUk = locale === 'uk';
-  const unavailable = blocked || Boolean(feed);
+  const unavailable = turnedAway || Boolean(feed);
 
   function startFeeding(id) {
     const pose = area.current?.querySelector('.rabbit-stage')?.dataset.pose;
-    if (blocked || activeFeed.current || eaten.includes(id) || ['away', 'turning', 'returning'].includes(pose)) return;
+    if (turnedAway || activeFeed.current || eaten.includes(id) || ['away', 'turning', 'returning'].includes(pose)) return;
     const next = { id, startedAt: performance.now() };
     activeFeed.current = next;
     setFeed(next);
@@ -34,14 +32,14 @@ export function RabbitPlayground({ mood, caret }) {
 
   useEffect(() => {
     if (!feed) return;
-    if (blocked) { activeFeed.current = null; setFeed(null); return; }
+    if (turnedAway) { activeFeed.current = null; setFeed(null); return; }
     const timer = window.setTimeout(() => {
       activeFeed.current = null;
       setEaten(previous => [...previous, feed.id]);
       setFeed(null);
     }, Math.max(0, EAT_MS - (performance.now() - feed.startedAt)));
     return () => window.clearTimeout(timer);
-  }, [feed, blocked]);
+  }, [feed, turnedAway]);
 
   useEffect(() => {
     if (eaten.length !== CARROTS.length) return;
@@ -50,10 +48,10 @@ export function RabbitPlayground({ mood, caret }) {
   }, [eaten.length]);
 
   useEffect(() => {
-    if (!blocked) return;
+    if (!turnedAway) return;
     activeDrag.current = null;
     setDrag(null);
-  }, [blocked]);
+  }, [turnedAway]);
 
   function onDown(event, carrot) {
     if (unavailable || activeDrag.current || event.button !== 0) return;
@@ -84,7 +82,7 @@ export function RabbitPlayground({ mood, caret }) {
 
   return (
     <div className="rabbit-playground" ref={area}>
-      <BlobMascot mood={mood} caret={caret} feeding={feed} dragging={Boolean(drag)} />
+      <BlobMascot turnedAway={turnedAway} feeding={feed} />
       {CARROTS.filter(carrot => !eaten.includes(carrot.id) && feed?.id !== carrot.id).map(carrot => {
         const held = drag?.id === carrot.id;
         const style = held

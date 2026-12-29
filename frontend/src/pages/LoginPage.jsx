@@ -39,14 +39,14 @@ export function LoginPage() {
   }
 
   return (
-    <InteractiveAuth title={t('login.title')} error={error} submitting={submitting}>
-      {({ visible, setVisible, setFocus }) => <>
+    <InteractiveAuth title={t('login.title')}>
+     {({ visible, setVisible }) => <>
 
         <form className="auth-form" onSubmit={handleSubmit} noValidate>
           <label htmlFor="login-email">{t('common.email')}</label>
           <input id="login-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} required autoComplete="email" />
           <label htmlFor="login-password">{t('login.password')}</label>
-          <PasswordField id="login-password" visible={visible} setVisible={setVisible} setFocus={setFocus} value={password} onChange={(event) => setPassword(event.target.value)} required autoComplete="current-password" />
+          <PasswordField id="login-password" visible={visible} setVisible={setVisible} value={password} onChange={(event) => setPassword(event.target.value)} required autoComplete="current-password" />
           <button type="submit" disabled={submitting}>{submitting ? t('login.submitting') : t('login.submit')}</button>
         </form>
         {error && <p className="auth-message auth-message-error" role="alert">{error}</p>}
