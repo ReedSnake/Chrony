@@ -1,9 +1,9 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { normalizeWorkHours, planningWindow, isPastEvent, overdueTasks, nextMeeting, overdueWindow, countdownMinutes, selectedInterval } from './planningPreferences.js';
-import { seedEventTime } from './calendarInteractions.js';
-import { canWriteTask } from '../tasks/taskBoardModel.js';
-import { canMoveEvent } from './eventQuickModel.js';
+import { normalizeWorkHours, planningWindow, isPastEvent, overdueTasks, nextMeeting, overdueWindow, countdownMinutes, selectedInterval } from '@/features/events/planningPreferences.js';
+import { seedEventTime } from '@/features/events/calendarInteractions.js';
+import { canWriteTask } from '@/features/tasks/taskBoardModel.js';
+import { canMoveEvent } from '@/features/events/eventQuickModel.js';
 
 test('invalid working-hour preferences fall back safely',()=>{
   assert.deepEqual(normalizeWorkHours({start:19,end:8}),{start:8,end:20});

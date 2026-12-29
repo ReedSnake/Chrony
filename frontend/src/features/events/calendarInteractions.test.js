@@ -1,6 +1,6 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { isoWeek, weekRowNumber, isCalendarDay, slotMinute, seedEventTime, updateAgendaRange, matchesEvent } from './calendarInteractions.js';
+import { isoWeek, weekRowNumber, isCalendarDay, slotMinute, seedEventTime, updateAgendaRange, matchesEvent } from '@/features/events/calendarInteractions.js';
 
 test('ISO weeks handle year boundaries', () => {
   assert.equal(isoWeek('2021-01-01'), 53);

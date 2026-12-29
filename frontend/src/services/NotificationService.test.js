@@ -1,6 +1,6 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { NotificationService } from './NotificationService.js';
+import { NotificationService } from '@/services/NotificationService.js';
 
 test('notification service accepts the new inbox contract', async () => {
   const inbox = {

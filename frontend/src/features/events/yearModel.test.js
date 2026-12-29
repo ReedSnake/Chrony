@@ -1,6 +1,6 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { yearRange, shiftYear, yearMonths, yearEventsByDay } from './yearModel.js';
+import { yearRange, shiftYear, yearMonths, yearEventsByDay } from '@/features/events/yearModel.js';
 
 test('year range covers all twelve months', () => {
   assert.deepEqual(yearRange('2026-11-25'), { from: '2026-01-01', to: '2026-12-31' });

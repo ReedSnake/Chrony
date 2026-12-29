@@ -8,7 +8,7 @@ import {
   canLeaveCalendar,
   canDeleteCalendarEvent,
   canEditCalendarEvent,
-} from './calendarPermissions.js';
+} from '@/features/calendars/calendarPermissions.js';
 
 const event = { createdBy: { type: 'user', id: 'editor-1' } };
 

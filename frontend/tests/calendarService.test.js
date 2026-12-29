@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'vitest';
-import { CalendarService } from '../src/services/CalendarService.js';
-import { formatSharedEventDate, updateSharedEventFilters } from '../src/features/calendars/sharedEvents.js';
+import { CalendarService } from '@/services/CalendarService.js';
+import { formatSharedEventDate, updateSharedEventFilters } from '@/features/calendars/sharedEvents.js';
 
 function fakeHttp() {
   const calls = [];

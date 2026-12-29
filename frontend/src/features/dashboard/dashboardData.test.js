@@ -1,7 +1,7 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { loadDashboard, summarizeDashboard } from './dashboardData.js';
-import { eventDayKey } from '../events/eventForm.js';
+import { loadDashboard, summarizeDashboard } from '@/features/dashboard/dashboardData.js';
+import { eventDayKey } from '@/features/events/eventForm.js';
 
 const range={days:['2026-11-24','2026-11-25'],today:'2026-11-25'};
 const meeting={id:'a',calendarId:'one',type:'arrangement',status:'scheduled',startsAt:'2026-11-24T23:00:00Z',endsAt:'2026-11-25T02:00:00Z'};

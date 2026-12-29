@@ -1,6 +1,6 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import {resolveNotificationTarget} from './notificationTarget.js';
+import {resolveNotificationTarget} from '@/features/ui/notificationTarget.js';
 test('direct navigation uses the actual event date',async()=>{
  const service={list:async()=>({calendars:[{id:'c'}]}),getEvent:async()=>({event:{type:'task',deadline:'2026-12-14T10:00:00Z'}})};
  const result=await resolveNotificationTarget(service,{id:'notice',targetType:'event',targetId:'e'},'UTC');

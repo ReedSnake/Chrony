@@ -1,6 +1,6 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { timeParts, timeKey, formatPickerTime, setPickerHour, setPickerMinute, setPickerPeriod } from './timePickerModel.js';
+import { timeParts, timeKey, formatPickerTime, setPickerHour, setPickerMinute, setPickerPeriod } from '@/components/forms/timePickerModel.js';
 
 test('24-hour picker preserves hour and exact minutes', () => {
   assert.deepEqual(timeParts('23:59'), { hour: 23, minute: 59 });

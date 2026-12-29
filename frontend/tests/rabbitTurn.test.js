@@ -1,6 +1,6 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { beginRabbitTurn, advanceRabbitTurn, rabbitPoseWeights } from '../src/components/auth/rabbitTurn.js';
+import { beginRabbitTurn, advanceRabbitTurn, rabbitPoseWeights } from '@/components/auth/rabbitTurn.js';
 
 test('normal turn shows all three fixed drawings before reaching the back', () => {
   let frame=advanceRabbitTurn(beginRabbitTurn(0,Math.PI),0);

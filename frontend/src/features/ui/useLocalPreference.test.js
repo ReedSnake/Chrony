@@ -1,6 +1,6 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { readPreference } from './useLocalPreference.js';
+import { readPreference } from '@/features/ui/useLocalPreference.js';
 
 const storage = entries => ({ getItem: key => Object.hasOwn(entries,key) ? entries[key] : null });
 

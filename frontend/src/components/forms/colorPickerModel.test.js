@@ -1,6 +1,6 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { normalizeHex, hexToHsv, hsvToHex } from './colorPickerModel.js';
+import { normalizeHex, hexToHsv, hsvToHex } from '@/components/forms/colorPickerModel.js';
 
 test('color picker round trips the Chrony palette and primary colors', () => {
   for (const hex of ['#F5BC5A', '#303030', '#8EB1D7', '#65A982', '#D68B85', '#A69BC8', '#FF0000', '#00FF00', '#0000FF', '#000000', '#FFFFFF']) {

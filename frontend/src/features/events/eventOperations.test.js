@@ -6,7 +6,7 @@ import {
   loadEventForEditing,
   markInvitationSent,
   persistEvent,
-} from './eventOperations.js';
+} from '@/features/events/eventOperations.js';
 
 test('event operations load, update, create and delete using the selected calendar', async () => {
   const calls = [];

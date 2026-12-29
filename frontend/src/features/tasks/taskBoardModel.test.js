@@ -1,6 +1,6 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { weekDates, monthDates, taskRange, apiRange, filterTasks, groupTasks, taskTime, canWriteTask, taskKey, boardDateRange, countBoardFilters, sortBoardTasks } from './taskBoardModel.js';
+import { weekDates, monthDates, taskRange, apiRange, filterTasks, groupTasks, taskTime, canWriteTask, taskKey, boardDateRange, countBoardFilters, sortBoardTasks } from '@/features/tasks/taskBoardModel.js';
 
 const day = '2026-11-24';
 const tasks = [

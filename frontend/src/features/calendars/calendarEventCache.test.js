@@ -1,6 +1,6 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { createCalendarEventCache } from './calendarEventCache.js';
+import { createCalendarEventCache } from '@/features/calendars/calendarEventCache.js';
 test('cache expires and never exposes data to another account',()=>{
  let now=0;const cache=createCalendarEventCache({ttl:10,now:()=>now});
  cache.write('a','one',[{id:1}]);assert.deepEqual(cache.read('a','one'),[{id:1}]);

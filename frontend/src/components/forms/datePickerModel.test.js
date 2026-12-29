@@ -1,6 +1,6 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { parseDay, dayKey, makeDay, shiftMonth, monthDays, allowedDay, monthAvailable } from './datePickerModel.js';
+import { parseDay, dayKey, makeDay, shiftMonth, monthDays, allowedDay, monthAvailable } from '@/components/forms/datePickerModel.js';
 
 test('date picker rejects impossible dates and preserves leap days', () => {
   assert.equal(parseDay('2025-02-29'), null);

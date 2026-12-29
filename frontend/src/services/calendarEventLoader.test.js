@@ -1,6 +1,6 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { loadCalendarEvents } from './calendarEventLoader.js';
+import { loadCalendarEvents } from '@/services/calendarEventLoader.js';
 
 test('loadCalendarEvents paginates each calendar and preserves query filters', async () => {
   const requests = [];

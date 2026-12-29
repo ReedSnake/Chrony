@@ -1,6 +1,6 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { readLastCalendar, saveLastCalendar, preferredCalendar } from './lastCalendarPreference.js';
+import { readLastCalendar, saveLastCalendar, preferredCalendar } from '@/features/calendars/lastCalendarPreference.js';
 
 const storage = () => {const values=new Map();return {getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v)};};
 const calendars=[{id:'personal',isMain:true,isOwner:true},{id:'custom'},{id:'archived',isArchived:true}];

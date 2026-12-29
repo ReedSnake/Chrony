@@ -1,7 +1,9 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { validateAuthForm } from '../src/components/auth/authValidation.js';
+import { validateAuthForm } from '@/components/auth/authValidation.js';
+import uk from '@/i18n/uk.json';
+import en from '@/i18n/en.json';
+const messagesByLocale = { uk, en };
 
 function missingField(id) {
   return { id, willValidate: true, validity: { valid: false, valueMissing: true },
@@ -11,7 +13,7 @@ function formWith(...elements) {
   return { elements, querySelector: () => null };
 }
 for (const [locale, expected] of [['uk', 'Оберіть країну.'], ['en', 'Select a country.']]) {
-  const messages = JSON.parse(readFileSync(new URL(`../src/i18n/${locale}.json`, import.meta.url), 'utf8'));
+  const messages = messagesByLocale[locale];
   const t = key => messages.authValidation[key.split('.')[1]];
   test(`missing registration country uses localized country message (${locale})`, () => {
     const country = missingField('register-country');

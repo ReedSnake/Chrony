@@ -1,7 +1,7 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { formatEventTime, formatMinute } from './timeDisplay.js';
-import { fromCalendarInput, toCalendarInput, eventDayKey } from './eventForm.js';
+import { formatEventTime, formatMinute } from '@/features/events/timeDisplay.js';
+import { fromCalendarInput, toCalendarInput, eventDayKey } from '@/features/events/eventForm.js';
 
 test('changing display zones preserves the same UTC instant',()=>{
   const instant=fromCalendarInput('2026-11-25T22:00','Europe/Kyiv');

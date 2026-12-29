@@ -1,12 +1,11 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { notificationText, formatNotificationDate } from './notificationText.js';
+import { notificationText, formatNotificationDate } from '@/features/ui/notificationText.js';
+import enMessages from '@/i18n/en.json';
+import ukMessages from '@/i18n/uk.json';
 
-const messages = Object.fromEntries(['en', 'uk'].map((locale) => [
-  locale,
-  JSON.parse(readFileSync(new URL(`../../i18n/${locale}.json`, import.meta.url), 'utf8')),
-]));
+const messages = { en: enMessages, uk: ukMessages };
+
 const translate = (locale) => (key) => key.split('.').reduce((value, segment) => value?.[segment], messages[locale]) ?? key;
 const text = (notification, locale, timeZone = 'UTC', timeFormat = '24h') => (
   notificationText(notification, locale, timeZone, translate(locale), timeFormat)

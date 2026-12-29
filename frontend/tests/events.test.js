@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'vitest';
-import { CalendarService } from '../src/services/CalendarService.js';
-import { alignEventDraftToSelectedDay, defaultEventDraft, buildEventPayload, draftFromEvent, eventDayKey, fromCalendarInput, toCalendarInput } from '../src/features/events/eventForm.js';
+import { CalendarService } from '@/services/CalendarService.js';
+import { alignEventDraftToSelectedDay, defaultEventDraft, buildEventPayload, draftFromEvent, eventDayKey, fromCalendarInput, toCalendarInput } from '@/features/events/eventForm.js';
 
 test('event CRUD routes are correctly scoped to the calendar and to a single series', async () => {
   const calls = [];

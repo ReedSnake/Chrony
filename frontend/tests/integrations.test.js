@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'vitest';
-import { IntegrationService } from '../src/services/IntegrationService.js';
-import { scopeLabel, scopesLabel, statusLabel } from '../src/features/integrations/labels.js';
+import { IntegrationService } from '@/services/IntegrationService.js';
+import { scopeLabel, scopesLabel, statusLabel } from '@/features/integrations/labels.js';
 
 function recorder() {
   const calls = [];

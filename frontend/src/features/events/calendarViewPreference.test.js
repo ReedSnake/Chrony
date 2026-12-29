@@ -1,6 +1,6 @@
 import { test, onTestFinished } from 'vitest';
 import assert from 'node:assert/strict';
-import { CALENDAR_VIEWS, readCalendarView, saveCalendarView } from './calendarViewPreference.js';
+import { CALENDAR_VIEWS, readCalendarView, saveCalendarView } from '@/features/events/calendarViewPreference.js';
 
 function useStorage(t, storage) {
   const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');

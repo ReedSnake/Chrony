@@ -1,6 +1,6 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { mutateTaskStatus } from './useOptimisticTaskStatus.js';
+import { mutateTaskStatus } from '@/features/tasks/useOptimisticTaskStatus.js';
 
 test('mutateTaskStatus applies the new status before saving', async () => {
   const item = { id: 'event-1', calendarId: 'calendar-1', status: 'todo' };

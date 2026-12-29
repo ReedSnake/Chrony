@@ -1,6 +1,6 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { groupNotifications, upcomingReminders } from './notificationInbox.js';
+import { groupNotifications, upcomingReminders } from '@/features/ui/notificationInbox.js';
 
 const now = new Date('2026-11-27T01:00:00Z');
 const rows = [

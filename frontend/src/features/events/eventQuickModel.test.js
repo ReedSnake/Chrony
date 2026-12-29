@@ -1,7 +1,7 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { moveEventPatch,resizeEventPatch,overlappingMeetings,duplicateEventPayload,canMoveEvent } from './eventQuickModel.js';
-import { freeIntervals,unbookedMinutes,moveWidget } from '../dashboard/dashboardUxModel.js';
+import { moveEventPatch,resizeEventPatch,overlappingMeetings,duplicateEventPayload,canMoveEvent } from '@/features/events/eventQuickModel.js';
+import { freeIntervals,unbookedMinutes,moveWidget } from '@/features/dashboard/dashboardUxModel.js';
 
 const meeting={id:'1',calendarId:'cal',type:'arrangement',title:'Meeting',status:'scheduled',startsAt:'2026-11-25T10:00:00.000Z',endsAt:'2026-11-25T11:00:00.000Z',attendees:[{email:'test@example.com'}],color:'#F5BC5A'};
 test('move retains the original elapsed duration in the selected time zone',()=>{

@@ -1,6 +1,6 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { searchEventsByTitle } from './eventSearch.js';
+import { searchEventsByTitle } from '@/features/ui/eventSearch.js';
 
 test('title search uses active calendars, no date range, and ranks exact names first', async () => {
   const calls = [];
